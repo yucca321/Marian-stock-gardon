@@ -3,7 +3,7 @@
 import {writeFile} from 'node:fs/promises';
 const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite(n)?n:null};
 async function get(url,type='json'){try{const r=await fetch(url,{headers:{'user-agent':'marian-garden/1.0'},signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error(r.status);return type==='json'?await r.json():await r.text()}catch(e){console.error(url,e.message);return null}}
-const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/CoinGecko/GoogleNewsRSS',stocks:{},chips:{},chipsDate:null,us:{},crypto:{},news:[],futuresK:[],errors:[]};
+const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/CoinGecko/GoogleNewsRSS',stocks:{},chips:{},chipsDate:null,us:{},crypto:{},news:[],futuresK:[],market:null,errors:[]};
 // TWSE all listed
 let j=await get('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL');
 if(Array.isArray(j))for(const r of j){const c=num(r.ClosingPrice),o=num(r.OpeningPrice);if(r.Code&&c)out.stocks[r.Code]={name:r.Name,price:c,chg:o?+((c/o-1)*100).toFixed(2):null,volume:num(r.TradeVolume)}}
@@ -63,8 +63,13 @@ for(const q of ['台股 大盤','美股 盤後','台積電']){
 if(!out.news.length){for(const u of ['https://feeds.feedburner.com/rsscna/finance','https://money.udn.com/rssfeed/news/1001/5591?ch=money']){const xml=await get(u,'text');if(xml)for(const m of xml.matchAll(/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>[\s\S]*?<link>([\s\S]*?)<\/link>/g)){out.news.push({title:m[1].trim(),url:m[2].trim(),date:'',topic:'財經'});if(out.news.length>=12)break}}}
 out.news=out.news.slice(0,12);
 // Micro TAIEX near-month daily K coordinates: TWII daily + basis 320
-{const y=await get('https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range=6mo&interval=1d');const r=y?.chart?.result?.[0],q=r?.indicators?.quote?.[0];
- if(r&&q){out.futuresK=r.timestamp.map((t,i)=>{const d=new Date(t*1000+8*3600e3);return [String(d.getUTCMonth()+1).padStart(2,'0')+'/'+String(d.getUTCDate()).padStart(2,'0'),Math.round(q.open[i]+320),Math.round(q.high[i]+320),Math.round(q.low[i]+320),Math.round(q.close[i]+320)]}).filter(a=>a.every(v=>v!=null&&!Number.isNaN(v))).slice(-22)}
+{const y=await get('https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range=1y&interval=1d');const r=y?.chart?.result?.[0],q=r?.indicators?.quote?.[0];
+ if(r&&q){const rows=r.timestamp.map((t,i)=>({t,o:q.open[i],h:q.high[i],l:q.low[i],c:q.close[i]})).filter(a=>[a.o,a.h,a.l,a.c].every(v=>v!=null&&!Number.isNaN(v)));
+  out.futuresK=rows.slice(-22).map(a=>{const d=new Date(a.t*1000+8*3600e3);return [String(d.getUTCMonth()+1).padStart(2,'0')+'/'+String(d.getUTCDate()).padStart(2,'0'),Math.round(a.o+320),Math.round(a.h+320),Math.round(a.l+320),Math.round(a.c+320)]});
+  const last=rows.at(-1),prev=rows.at(-2),ld=new Date(last.t*1000+8*3600e3);
+  let chipsYi=0,marginChg=0;for(const [code,c] of Object.entries(out.chips)){const px=out.stocks[code]?.price;if(px&&c.tot)chipsYi+=c.tot*px/1e8;if(c.marginChg)marginChg+=c.marginChg}
+  const usVals=['SPX','NDQ','SOX'].map(k=>out.us[k]?.chg).filter(v=>v!=null);
+  out.market={date:ld.getUTCFullYear()+'-'+String(ld.getUTCMonth()+1).padStart(2,'0')+'-'+String(ld.getUTCDate()).padStart(2,'0'),chg:prev?+((last.c/prev.c-1)*100).toFixed(2):null,closes:rows.map(a=>+a.c.toFixed(2)),highs:rows.map(a=>+a.h.toFixed(2)),lows:rows.map(a=>+a.l.toFixed(2)),chipsYi:+chipsYi.toFixed(1),marginChg,usAvg:usVals.length?+(usVals.reduce((a,b)=>a+b,0)/usVals.length).toFixed(2):null}}
  else out.errors.push('TWII futuresK')}
 await writeFile(new URL('../data.json',import.meta.url),JSON.stringify(out,null,1)+'\n');
 console.log('chips',Object.keys(out.chips).length,out.chipsDate,'stocks',Object.keys(out.stocks).length,'us',Object.keys(out.us).length,'news',out.news.length,'errors',out.errors);
