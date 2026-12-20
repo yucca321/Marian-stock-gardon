@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.20-2018"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.20-2018">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.20-2030"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.20-2030">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -36,7 +36,13 @@ a{color:#14406e}
 table,tbody,tr,td,th{display:block;width:100%}tr{padding:4px 0;border-bottom:1px solid #eef0f4}td,th{border:0;padding:2px 0;white-space:normal}
 th{font-size:12px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
-.post{font-size:13px;line-height:1.45}.post table{width:100%;border-collapse:collapse}.post td,.post th{padding:2px 4px;border-bottom:1px solid #e3e6ec;text-align:right}.post td:first-child,.post th:first-child{text-align:left}.post .judge{color:#5a6274}
+.post{font-size:12.5px;line-height:1.35}.post table{display:table;width:100%;border-collapse:collapse;margin:4px 0 8px;table-layout:auto}
+.post tbody{display:table-row-group}.post tr{display:table-row;padding:0;border:0}
+.post td,.post th{display:table-cell;width:auto;padding:3px 5px;border-bottom:1px solid #e3e6ec;text-align:right;white-space:nowrap;vertical-align:middle}
+.post td:first-child,.post th:first-child{text-align:left;font-weight:700;white-space:nowrap}
+.post td.j,.post th.j{text-align:left;white-space:normal;color:#5a6274}
+.post .judge{color:#5a6274}.post h4{margin:8px 0 2px;font-size:13px}
+.post .condline{margin:2px 0}
 </style></head><body>
 <header><div class="cover"><div class="coverArtWrap"><svg viewBox="0 0 192 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><rect width="192" height="120" fill="#26305a"/><rect y="96" width="192" height="24" fill="#1e4634"/><polyline points="20,82 55,70 90,62 125,50 165,38" fill="none" stroke="#ffd43b" stroke-width="2"/><g fill="#f783ac"><rect x="30" y="70" width="7" height="12"/><rect x="80" y="58" width="7" height="12"/><rect x="130" y="46" width="7" height="12"/></g><g fill="#4dabf7"><rect x="55" y="66" width="7" height="12"/><rect x="105" y="54" width="7" height="12"/></g><rect x="60" y="36" width="22" height="38" fill="#6b4232"/><rect x="63" y="44" width="16" height="14" fill="#ffe3d3"/><polygon points="55,97 71,62 87,97" fill="#ffffff"/><rect x="112" y="38" width="20" height="10" fill="#22242c"/><rect x="113" y="45" width="18" height="14" fill="#ffd9b8"/><rect x="110" y="60" width="24" height="36" fill="#33507a"/><rect x="94" y="54" width="8" height="8" fill="#f783ac"/><text x="96" y="115" text-anchor="middle" font-size="7" fill="#f3c6dd" font-family="monospace" font-weight="bold">MUMU x MARIAN GARDEN</text></svg><canvas id="coverArt" width="192" height="120" role="img" aria-label="Q版穆穆與婚紗瑪麗安在投資花園牽手守護，背景有花與上升K線"></canvas></div><div class="coverText arch"><h1>穆穆與安的投資花園</h1>
 <p class="sub">Marian Investment Garden ・ 純 HTML5 ・ 公開盤後資料 ・ 點標題展開</p>
@@ -171,7 +177,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.20-2018（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.20-2030（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -381,21 +387,23 @@ async function loadPost(s,rows){
   let price5=closes[n-6],chg5=price5?(last.c/price5-1)*100:null;
   let mDiv=c&&c.margin!=null&&c.margin5!=null?`融資 ${fmtN(c.margin)}張（${fmtS(c.marginChg)}）・融券 ${fmtN(c.short)}張・融資背離（近5日）：${chg5>=0&&c.margin>c.margin5?'追價槓桿（價漲融資增）':chg5<0&&c.margin>c.margin5?'價跌融資增，籌碼亂':chg5>=0?'價漲融資退，籌碼穩':'融資退場'}，股價 ${chg5>=0?'+':''}${chg5?.toFixed(2)}%、融資餘額 ${fmtS(c.margin-c.margin5)} 張`:'融資融券：盤後資料待更新';
   el.innerHTML=`${conds.join('<br>')}
-  <div><b>籌碼</b> <small>${c?c.date:''}・估算＝淨股數×收盤</small></div>
-  ${c?`<table><tr><th>法人</th><th>買賣超（張）</th><th>估算（億）</th><th>連買連賣</th></tr>
+  <h4>籌碼 <small>${c?c.date:''}・估算＝淨股數×收盤</small></h4>
+  ${c?`<table><tr><th>法人</th><th>張</th><th>億</th><th>連買賣</th></tr>
   <tr><td>外資</td><td class="${c.f>=0?'up':'down'}">${fmtS(c.f/1000)}</td><td>${est(c.f)}</td><td>${streakTxt(c.fStreak)}</td></tr>
   <tr><td>投信</td><td class="${c.t>=0?'up':'down'}">${fmtS(c.t/1000)}</td><td>${est(c.t)}</td><td>${streakTxt(c.tStreak)}</td></tr>
   <tr><td>自營</td><td class="${c.dl>=0?'up':'down'}">${fmtS(c.dl/1000)}</td><td>${est(c.dl)}</td><td>—</td></tr>
   <tr><td><b>合計</b></td><td class="${c.tot>=0?'up':'down'}"><b>${fmtS(c.tot/1000)}</b></td><td><b>${est(c.tot)}</b></td><td>估量${last.v?(Math.abs(c.tot)/last.v*100).toFixed(2):'—'}%</td></tr></table>
   <div class="judge">${c.tot>0?'法人買超，籌碼偏多':'法人賣超，籌碼偏空'}${c.tStreak>=3?`；投信連買${c.tStreak}天認養，轉賣就走`:c.tStreak<=-3?`；投信連賣${-c.tStreak}天，避開`:''}。</div>
-  <div class="judge">${mDiv}</div>`:'<small>法人籌碼抓不到（上櫃/來源擋住），不編數字</small>'}
-  <div><b>技術</b></div>
-  <div>均線　5:${ma5?.toFixed(2)} 10:${ma10?.toFixed(2)} 20:${ma20?.toFixed(2)} 60:${ma60?ma60.toFixed(2):'資料不足'}<br><span class="judge">→ ${last.c>ma20?'站上月線，守月線':'跌破月線，反彈看月線壓力'}</span></div>
-  <div>布林　上${bUp.toFixed(2)} 中${ma20.toFixed(2)} 下${bLo.toFixed(2)} <span class="judge">→ ${last.c>bUp?'衝出上軌，不追高':last.c<bLo?'跌破下軌，跌深反彈看中軌':'軌道內，看中軌方向'}</span></div>
-  <div>KD/MACD　K${K.toFixed(2)} D${D.toFixed(2)} 柱${hist.toFixed(2)} <span class="judge">→ ${K>D&&hist>0?'同偏多':K<D&&hist<0?'同偏空':'訊號分歧，等確認'}</span></div>
-  <div>週線　週收${last.c} MA4:${wma(4)?.toFixed(2)} MA13:${wma(13)?wma(13).toFixed(2):'資料不足'}<br><span class="judge">→ ${wma(13)&&last.c>wma(13)?'週線偏多，守MA13':'週線盤整／轉折，看月線'}</span></div>
-  <div>量/位階　量比${volRatio?.toFixed(2)}倍 60日位置${pos60?.toFixed(2)}% <span class="judge">→ ${volRatio>2&&last.c<rows[n-2].c?'放量下跌，出貨警戒':volRatio>2?'放量上漲，追蹤續強':'量能平穩'}</span></div>
-  <div>量密集　POC ${pocLo.toFixed(0)}～${pocHi.toFixed(0)} 支撐${(pocLo-bw).toFixed(0)}～${pocLo.toFixed(0)} 壓力${pocHi.toFixed(0)}～${(pocHi+bw).toFixed(0)}<br><span class="judge">→ 回檔看支撐、反彈到壓力減</span></div>`;
+  <table><tr><td>融資券</td><td class="j">${mDiv}</td></tr></table>`:'<small>法人籌碼抓不到（上櫃/來源擋住），不編數字</small>'}
+  <h4>技術</h4><table>
+  <tr><th>項目</th><th>數值</th><th class="j">判斷</th></tr>
+  <tr><td>日均線</td><td>5 ${ma5?.toFixed(2)}<br>10 ${ma10?.toFixed(2)}<br>20 ${ma20?.toFixed(2)}<br>60 ${ma60?ma60.toFixed(2):'不足'}</td><td class="j">${last.c>ma20?'站上月線，守月線':'跌破月線，反彈看月線壓力'}</td></tr>
+  <tr><td>布林</td><td>上 ${bUp.toFixed(2)}<br>中 ${ma20.toFixed(2)}<br>下 ${bLo.toFixed(2)}</td><td class="j">${last.c>bUp?'衝出上軌，不追高':last.c<bLo?'跌破下軌，跌深反彈看中軌':'中軌'+(last.c>ma20?'上，偏多區':'下，偏空區')}</td></tr>
+  <tr><td>KD<br>MACD</td><td>K ${K.toFixed(2)} D ${D.toFixed(2)}<br>柱 ${hist.toFixed(2)}</td><td class="j">${K>D&&hist>0?'同偏多':K<D&&hist<0?'同偏空':'訊號分歧，等確認'}</td></tr>
+  <tr><td>週線</td><td>週收 ${last.c}<br>MA4 ${wma(4)?.toFixed(2)}<br>MA13 ${wma(13)?wma(13).toFixed(2):'不足'}</td><td class="j">${wma(13)&&last.c>wma(13)?'週線偏多，守MA13':'盤整／轉折，看月線'}</td></tr>
+  <tr><td>量/位階</td><td>量比 ${volRatio?.toFixed(2)}倍<br>60日 ${pos60?.toFixed(2)}%</td><td class="j">${volRatio>1.5&&last.c<rows[n-2].c?'放量下跌，出貨警戒':volRatio>1.5?'放量上漲，追蹤續強':'量能平穩'}</td></tr>
+  <tr><td>量密集</td><td>POC ${pocLo.toFixed(0)}～${pocHi.toFixed(0)}<br>支撐 ${(pocLo-bw).toFixed(0)}～${pocLo.toFixed(0)}<br>壓力 ${pocHi.toFixed(0)}～${(pocHi+bw).toFixed(0)}</td><td class="j">回檔看支撐、反彈到壓力減</td></tr>
+  </table>`;
  };
  render(chips);
  if(!chips){try{let c=await fetchChipsClick(s.code);if(c)render(c)}catch(e){}}
@@ -458,8 +466,8 @@ async function loadDaily(){try{let r=await fetch('data.json',{cache:'no-cache'})
  if(d.news&&d.news.length)document.getElementById('newsLive').innerHTML=d.news.map(n=>`<li><a href="${n.url}" target="_blank" rel="noopener">${n.title} ↗</a> <small>${n.topic||''}</small></li>`).join('');
 }catch(e){document.getElementById('upd').textContent='每日自動更新：平日 07:30／16:30（台北）；目前顯示內建快照'}}
 loadDaily();
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.20-2018')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.20-2018');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.20-2018',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.20-2030')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.20-2030');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.20-2030',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 
