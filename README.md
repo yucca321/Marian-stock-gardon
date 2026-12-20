@@ -1,4 +1,4 @@
 # 穆穆與安的投資花園 🌸
-純 HTML5 版：五分頁（今日重點／期貨階梯／找股方法／我的追蹤／新聞觀點）、伸縮標題按 ▶ 展開、結論+多空Top5、刀神三刀流、各方法多空名單、追蹤 localStorage、個股健檢/條件/日K布林KD MACD/籌碼、新聞美股觀點。
-公開資料瀏覽器抓取 TWSE OpenAPI，CORS 擋住時保留 2026-12-18 快照並標示。無 AI 即時分析、無付費分點資料。
-尚未發布 GitHub Pages，待穆穆建立倉庫後上傳。
+純 HTML5 版，已發布 GitHub Pages：https://yucca321.github.io/Marian-stock-gardon/
+
+每日自動更新：GitHub Actions 平日 07:30／16:30（Asia/Taipei）執行 `scripts/update-data.mjs`，抓 TWSE／TPEx／Stooq 美股／CoinGecko／Google News RSS 公開資料產生 `data.json` 並提交；`index.html` 載入 data.json，失敗保留內建快照。含 PWA manifest＋service worker 快取、localStorage 追蹤、伸縮分頁。無 AI 即時分析、無付費分點。
