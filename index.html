@@ -1,0 +1,367 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>穆穆與安的投資花園</title>
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
+header{background:linear-gradient(135deg,#141a2e,#2b2340 60%,#4a2c44);color:#fff;padding:14px}
+.cover{display:flex;gap:14px;align-items:center;max-width:980px;margin:auto}.coverText{flex:1;min-width:0}
+.coverArtWrap{position:relative;width:300px;max-width:46vw;aspect-ratio:16/10;flex:0 0 auto}#coverArt{position:relative;width:100%;height:100%;display:block;image-rendering:pixelated;border:1px solid rgba(232,180,200,.55);border-radius:6px;background:transparent;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+@media(max-width:640px){.cover{gap:10px}.coverArtWrap{width:168px;max-width:44vw}h1{font-size:17px}}
+.arch{max-width:980px;margin:auto;border-left:3px solid #e8b4c8;padding-left:12px}
+h1{margin:0;font-size:20px;letter-spacing:.04em;font-weight:700}h2{font-size:16px;margin:4px 0}h3{font-size:14px;margin:10px 0 6px}
+.sub{color:#c9cede;margin:3px 0;font-size:12.5px}#guard{color:#7a1f3d;font-size:12.5px;font-weight:700;display:inline-block;padding:3px 8px}
+.wrap{max-width:980px;margin:auto;padding:10px}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:10px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(20,26,46,.06)}
+.bubble{border-left:3px solid #c86b8a;background:#fdf7f9}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;position:sticky;top:0;background:#f4f5f7;padding:8px 0;z-index:9}.tabs button{padding:6px 2px;font-size:12.5px;white-space:nowrap;overflow:hidden}
+button{border:1px solid #d8dce6;border-radius:8px;padding:6px 12px;background:#fff;cursor:pointer;font-size:13px;color:#1f2430;flex:0 0 auto}
+button.on{background:#141a2e;color:#fff;border-color:#141a2e;font-weight:700}
+.fold{padding:0;overflow:hidden}.fold>button.head{width:100%;text-align:left;background:#fff;border:0;border-radius:0;padding:11px 14px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fold .body{display:none;padding:10px 14px;border-top:1px solid #eef0f4}.fold.open .body{display:block}.arrow{color:#c86b8a;font-size:12px;transition:.2s}.fold.open .arrow{transform:rotate(90deg)}
+.hl{background:#fff3bf;padding:0 5px;border-radius:4px;font-weight:700}.hlp{background:#ffe3ec;padding:0 5px;border-radius:4px;font-weight:700}.hlb{background:#dbeafe;padding:0 5px;border-radius:4px;font-weight:700}
+.up{color:#c2255c;font-weight:700}.down{color:#1971c2;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.stock{cursor:pointer;margin:0}.stock:hover{border-color:#c86b8a}
+.tag{display:inline-block;background:#eef2f7;border-radius:999px;padding:0 8px;margin:2px 2px 2px 0;font-size:12px}.tag.bad{background:#e7f0fb}.tag.good{background:#ffe3ec}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 6px;border-bottom:1px solid #eef0f4;text-align:left;vertical-align:top;word-break:break-word}
+th{color:#5a6274;font-weight:600;white-space:nowrap}
+section{display:none}section.on{display:block}canvas{width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid #e3e6ec}
+input,select{padding:7px 9px;border-radius:8px;border:1px solid #d8dce6;font-size:13px;max-width:100%}small{color:#6b7280;font-size:12px}
+.gauge{height:8px;background:linear-gradient(90deg,#4dabf7,#e9ecef,#f783ac);border-radius:99px;position:relative}.gauge i{position:absolute;top:-3px;width:4px;height:14px;background:#141a2e;border-radius:2px}
+.lamp{display:inline-block;width:9px;height:9px;border-radius:50%}.g{background:#2f9e44}.y{background:#f08c00}.r{background:#1971c2}
+.detail{display:none;padding:10px 12px}.detail.on{display:block}.dhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dhead h2{margin:0}.cond{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.cond div{border:1px solid #eef0f4;border-radius:8px;padding:6px 8px}.cond b{font-size:12.5px}.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 10px;font-size:12.5px;margin:6px 0}.kv span{white-space:nowrap}
+.env{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:12.5px;background:#dbeafe;color:#14406e}
+.env2{background:#ffe3ec;color:#7a1f3d}.env3{background:#fff3bf;color:#6b4e00}
+a{color:#14406e}
+@media(max-width:640px){body{font-size:13.5px}.wrap{padding:8px}h1{font-size:18px}
+.grid{grid-template-columns:1fr 1fr}.stock{font-size:12.5px}
+table,tbody,tr,td,th{display:block;width:100%}tr{padding:4px 0;border-bottom:1px solid #eef0f4}td,th{border:0;padding:2px 0;white-space:normal}
+th{font-size:12px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="cover"><div class="coverArtWrap"><svg viewBox="0 0 192 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><rect width="192" height="120" fill="#26305a"/><rect y="96" width="192" height="24" fill="#1e4634"/><polyline points="20,82 55,70 90,62 125,50 165,38" fill="none" stroke="#ffd43b" stroke-width="2"/><g fill="#f783ac"><rect x="30" y="70" width="7" height="12"/><rect x="80" y="58" width="7" height="12"/><rect x="130" y="46" width="7" height="12"/></g><g fill="#4dabf7"><rect x="55" y="66" width="7" height="12"/><rect x="105" y="54" width="7" height="12"/></g><rect x="60" y="36" width="22" height="38" fill="#6b4232"/><rect x="63" y="44" width="16" height="14" fill="#ffe3d3"/><polygon points="55,97 71,62 87,97" fill="#ffffff"/><rect x="112" y="38" width="20" height="10" fill="#22242c"/><rect x="113" y="45" width="18" height="14" fill="#ffd9b8"/><rect x="110" y="60" width="24" height="36" fill="#33507a"/><rect x="94" y="54" width="8" height="8" fill="#f783ac"/><text x="96" y="115" text-anchor="middle" font-size="7" fill="#f3c6dd" font-family="monospace" font-weight="bold">MUMU x MARIAN GARDEN</text></svg><canvas id="coverArt" width="192" height="120" role="img" aria-label="Q版穆穆與婚紗瑪麗安在投資花園牽手守護，背景有花與上升K線"></canvas></div><div class="coverText arch"><h1>穆穆與安的投資花園</h1>
+<p class="sub">Marian Investment Garden ・ 純 HTML5 ・ 公開盤後資料 ・ 點標題展開</p>
+<p id="guard" class="hlp"></p></div></div></header>
+<div class="wrap"><nav class="tabs" id="tabs"></nav>
+
+<section id="today">
+<div class="card bubble"><b>安先講結論</b> <span class="env">空方環境</span> <span class="env env2">偏反彈</span> <span class="env env3">開高不追</span><br>
+三刀流空頭排列、月線未站回、外資期貨淨空104,631口＝<b>環境仍空方</b>；但美股收紅、現貨法人買超、融資退場、12月季節落後＝<b>短線偏反彈，不是偏續弱</b>：<span class="hl">空方環境裡找做多機會，只做回檔守支撐的反彈，不追跳空</span>。<br>
+做多看：回檔 <span class="hl">39,375–39,500守住轉強</span> 才搶反彈，目標39,700–40,000（那是壓力測試區、不是追買區）。做空看：衝 <span class="hlp">39,700–40,000站不穩＋轉弱</span> 才短空；跌破39,375站不回轉<b>偏續弱</b>，反彈多單先退。站穩39,763並回測不破，環境才升級為<span class="env env2">空方環境／偏轉多</span>。</div>
+
+<div class="card fold open"><button class="head" onclick="fold(this)"><span> 大盤多空儀表（2026-12-18 盤後快照）</span><span class="arrow">▶</span></button><div class="body">
+<div class="gauge"><i style="left:42%"></i></div><p>環境判讀 <span class="env">空方環境／偏反彈</span>（短線分數+22只代表反彈力道，不代表趨勢轉多；費半弱、外資淨空、三刀流空方壓住上檔）</p>
+<table>
+<tr><th>加權→判斷</th><td>38,437.38 <span class="up">+0.44%</span> → 紅盤但開高走低，<b>不追高</b></td><th>夜盤→判斷</th><td>39,571／微台 39,595 → 已反映美股利多，<b>開高防震盪</b></td></tr>
+<tr><th>外資期貨淨空</th><td><span class="hlp">104,631 口</span>（前日 101,935，增 2,696）</td><th>投信期貨→判斷</th><td>淨多100,549口 → 與外資對作，<b>下檔有撐、上檔受壓</b></td></tr>
+<tr><th>三大法人現貨</th><td colspan="3">外資買超 <span class="up">207.71 億</span>、投信賣超 <span class="down">20.51 億</span>、自營買超 17.81 億 → <b>現貨偏多、投信作帳不全面</b>，選股不追指數</td></tr>
+<tr><th>散戶多空比</th><td>小台 23.09%／微台 29.49%（偏多→反向留意）</td><th>Put/Call→判斷</th><td>38.01% → 偏多擁擠，<b>防反向震盪</b></td></tr>
+<tr><th>融資券→判斷</th><td>融資-25.62億、融券+1,404張 → 槓桿退，<b>回檔較健康</b></td><th>正2/反1→判斷</th><td>00631L +126,882／00632R -108,930 → <b>法人指數曝險偏多</b></td></tr><tr><th>月線→判斷</th><td>約38,970 → 站回才轉強，<b>未站回偏多只短線</b></td><th>匯率→判斷</th><td>33.105 → 未升破33.04確認流入，<b>不作追多理由</b></td></tr>
+</table>
+<p><button onclick="fetchPublic()"> 抓 TWSE 公開資料更新</button> <small>瀏覽器直接抓；來源擋 CORS 時保留快照並標示，不編數字。</small></p><div id="fetchResult"></div>
+</div></div>
+
+<div class="card fold open"><button class="head" onclick="fold(this)"><span>大盤環境分類（先定環境、再找機會）</span><span class="arrow">▶</span></button><div class="body">
+<table>
+<tr><th>空方環境／偏續弱</th><td>跌破支撐站不回、指標續弱 → 不搶反彈，等止跌訊號；反彈到壓力才空</td></tr>
+<tr><th>空方環境／偏反彈</th><td><span class="hl">目前</span>：趨勢空但籌碼/季節/外盤給反彈力 → 回檔守支撐做多、衝壓力站不穩短空，行情常在悲觀中產生</td></tr>
+<tr><th>空方環境／偏轉多</th><td>站穩關鍵壓力並回測不破、指標轉強 → 提高做多比重，空單退場</td></tr>
+<tr><th>多方環境／偏續強</th><td>均線多頭、回檔守支撐 → 順勢做多，不逆勢空</td></tr>
+<tr><th>多方環境／偏回檔</th><td>漲多乖離、指標背離 → 多單落袋、等回檔，不追高；逆勢空只小口嚴停損</td></tr>
+<tr><th>多方環境／偏轉空</th><td>跌破關鍵支撐站不回 → 多單退場，改等反彈空</td></tr>
+</table><p><small>升級/降級只看觸發價與指標，不因單日紅黑改環境。</small></p></div></div>
+<div class="card fold open"><button class="head" onclick="fold(this)"><span>做帳行情＋每月漲跌機率 → 判斷</span><span class="arrow">▶</span></button><div class="body">
+<table>
+<tr><th>12月季節</th><td>上漲機率約<span class="hl">80%</span>、平均約<span class="hl">+2.18%</span> → <b>方向偏多</b></td></tr>
+<tr><th>已漲多少</th><td>本月已漲 <input id="mtd" type="number" step="0.1" value="-6.5" style="width:80px"> % <button onclick="seasonJudge()">判斷</button> <span id="seasonOut"></span></td></tr>
+<tr><th>投信作帳</th><td>投信現貨賣超20.51億、期貨淨多100,549口 → <b>作帳選股不選指數</b>：只留投信連買強勢股，弱勢破線股不因作帳攤平</td></tr>
+<tr><th>集團/法人作帳</th><td>外資買超207.71億但期貨淨空104,631口 → <b>現貨護盤＋期貨避險</b>，開高易震盪，不追高</td></tr>
+</table><p><small>規則：機率高≠還能追。已漲≥平均漲幅→預期報酬已兌現，不宜追高；已漲＜平均且回看守住→才偏多。</small></p>
+</div></div>
+<div class="card fold"><button class="head" onclick="fold(this)"><span> 週一四情境推演</span><span class="arrow">▶</span></button><div class="body"><div class="grid">
+<div class="card"><b> 開高走高</b><br>觸發：站穩 <span class="hl">39,700–39,763</span> 且 15/30 分轉強<br>動作：反彈多單續抱；站穩 40,000 看 40,500<br>失效：跌回 39,500</div>
+<div class="card"><b> 開高走低</b><br>觸發：衝壓力站不穩、30 分轉弱<br>動作：短空，目標 <span class="hl">39,500／39,375</span><br>失效：站穩 39,850</div>
+<div class="card"><b> 開低走高</b><br>觸發：殺到 39,375–39,500 守住轉強<br>動作：短支撐＋轉強搶反彈（空方環境的做多機會）<br>失效：跌破 39,375 站不回</div>
+<div class="card"><b> 開低走低</b><br>觸發：跌破 <span class="hl">39,500</span> 反彈站不回<br>動作：轉偏續弱，反彈多單退場，不追空支撐<br>失效：站回 39,700</div>
+</div></div></div>
+
+<div class="card fold"><button class="head" onclick="fold(this)"><span> 安的多空 Top5（空方環境：多方只做回檔反彈、空方為避開/反彈空）</span><span class="arrow">▶</span></button><div class="body">
+<h3>▲ 多方 Top5</h3><div class="grid" id="topLong"></div>
+<h3>▼ 空方／避開 Top5</h3><div class="grid" id="topShort"></div>
+<p><small>點個股一頁看完。</small></p></div></div>
+</section>
+
+<section id="futures">
+<div class="card fold open"><button class="head" onclick="fold(this)"><span> 當日多空支撐壓力（前收盤判讀）</span><span class="arrow">▶</span></button><div class="body">
+<p>基準：加權前收 <span class="hl">38,437.38</span>、夜盤期貨收 <span class="hl">39,571</span>（基差約+320）。已結束數據判讀，非即時盯盤 </p>
+<table><tr><th>方向</th><th>看哪裡</th><th>條件</th></tr>
+<tr><td><span class="hlp">▲ 偏多</span></td><td>39,700–39,763 → <b>40,000</b> → 40,500</td><td>站穩39,763且回看不破；40,000為SC牆/整數關</td></tr>
+<tr><td>中性</td><td>39,375–39,700</td><td>區間震盪，不追價</td></tr>
+<tr><td><span class="hlb">▼ 偏空</span></td><td>39,375 → 39,000 → 38,850／38,400</td><td>跌破39,500反彈站不回；38,970月線失守轉弱</td></tr></table>
+<p>季節/作帳：12月上漲機率約<span class="hl">80%</span>、平均約+2.18% → 方向偏多；本月至今約-6.5%、落後季節平均＝跌深反彈空間在，但環境未轉多，<span class="hlp">只等回檔守住做反彈、不追跳空</span>；若之後已漲≥+2.18%，改判預期兌現、不宜追高。</p>
+<p>結算因素：12月期貨已結算、主力1月；週選W4 Call 39,000/40,000/41,000、Put 38,000/37,000，月選SC 40,000/42,000。近結算易釘住整數關，牆邊不追。</p>
+</div></div>
+<div class="card fold open"><button class="head" onclick="fold(this)"><span> 日／週／月均線支撐壓力（12/18盤後）</span><span class="arrow">▶</span></button><div class="body">
+<p>看長作短：長期判環境、短期選買賣點；斜率＝力道。價在上升均線上＝支撐，價在下降均線下＝解套賣壓。期貨價＝現貨均線＋基差約320。<span class="hl">同一條均線，角色隨環境變：先定環境，再決定它今天是支撐、壓力，還是升級/降級的確認線。</span></p>
+<table><tr><th>均線</th><th>現貨／期貨</th><th>位置・乖離→判斷／動作／失效</th></tr>
+<tr><th>5日・週動能</th><td>37,340／37,660</td><td>價上、首度翻揚，乖離<span class="hl">+2.9%</span>→短多修復但乖離偏大，<b>不追、等回測</b>；回測守住續反彈，收破轉偏續弱</td></tr>
+<tr><th>10日・短分界</th><td>37,889／38,209</td><td>價上，乖離+1.4%→短線多方守門，<b>回檔守此搶反彈</b>；收破且站不回，短多失效退場</td></tr>
+<tr><th>20日・月生命線</th><td>38,970／39,290</td><td>價下，乖離<span class="hlp">-1.4%</span>→中短仍空、月線是第一壓力；<b>站回＋回測不破才升級偏轉多</b>，衝不過站不穩短空</td></tr>
+<tr><th>60日・季機構線</th><td>43,282／43,602</td><td>價下，乖離-11.2%→中期空方未改，<b>反彈只短打不抱波段</b>；站回季線才談中期翻多</td></tr>
+<tr><th>120日・半年線</th><td>約44,227／44,547</td><td>價下，乖離-13.1%→長線壓力遠在上方，<b>不因跌深就重倉抄底</b>；先看月線、年線逐級收復</td></tr>
+<tr><th>240日・年線</th><td>約40,349／40,669</td><td>價下，乖離-4.7%→長多門檻未過，<b>40,000–40,669是壓力帶不是追買區</b>；站穩年線才偏續強</td></tr></table>
+<h3>環境決定均線角色：今天該盯哪條</h3>
+<table><tr><th>環境</th><th>短均 5/10日</th><th>月線20日</th><th>季/年線60/240日</th><th>觀測重點</th></tr>
+<tr><th>空方／偏續弱</th><td>反彈壓力，站不回不搶</td><td>主壓力，反彈空區</td><td>遠方壓力，只判環境</td><td>盯5/10日是否止跌翻揚；未翻揚前均線全是壓力</td></tr>
+<tr style="background:#ffe3ec"><th>空方／偏反彈 <span class="hlp">目前</span></th><td><span class="hl">回檔支撐</span>，守住搶反彈</td><td><span class="hlp">升級確認線</span>，站回+回測不破才偏轉多</td><td>波段壓力，反彈只短打</td><td><b>盯10日守不守（反彈命門）＋月線攻不攻得下（升級門）</b>；跌破10日站不回降偏續弱</td></tr>
+<tr><th>空方／偏轉多</th><td>回測支撐，加碼區</td><td>由壓力轉支撐，守住續抱</td><td>下一道壓力，逐級收復</td><td>盯月線回測不破＋短均金叉發散；跌回月線下取消升級</td></tr>
+<tr><th>多方／偏續強</th><td>順勢支撐，回檔買點</td><td>主支撐，守住不空</td><td>長線支撐，環境確認</td><td>盯5/10日回測量縮守住；乖離過大不追、等回均線</td></tr>
+<tr><th>多方／偏回檔</th><td>先看支撐、破了轉壓力</td><td>關鍵支撐，守住仍多方</td><td>最後防線</td><td>盯月線守不守＋乖離收斂；多單落袋，逆勢空只小口</td></tr>
+<tr><th>多方／偏轉空</th><td>反彈壓力，減碼區</td><td>由支撐轉壓力，站不回退場</td><td>跌破季線確認轉空</td><td>盯月線/季線站不回；反彈到均線是賣點不是買點</td></tr></table>
+<p><b>排列判斷：</b>5日＞10日短多修復，但20日＜240日＜60日＜120日，<span class="hlp">中長空頭排列未翻</span>＝<span class="env">空方環境／偏反彈</span>。葛蘭碧：價站上短均但壓在月線下＝反彈遇壓，先看月線攻防；短均糾結翻揚＋放量站回月線，才升級偏轉多；跌破10日站不回，降偏續弱。多方環境時反之：回測上升月線守住做多、跌破季線才轉空。</p>
+</div></div>
+<div class="card fold open"><button class="head" onclick="fold(this)"><span> 籌碼納入判斷（12/18盤後）</span><span class="arrow">▶</span></button><div class="body">
+<table>
+<tr><th>三大法人</th><td>上市+上櫃合計買超<span class="hl">285.7億</span>（外資+272.0、投信-0.2、自營+13.9） → 現貨偏多、期貨避險壓上檔</td></tr>
+<tr><th>期貨</th><td>外資淨空<span class="hlp">104,631口</span>、投信淨多100,549口 → 對作，壓抑追高</td></tr>
+<tr><th>融資券</th><td>上市融資<span class="hlb">-25.62億/-56,938張</span>、融券+1,404張；上櫃融資+0.67億 → 槓桿退，偏健康</td></tr>
+<tr><th>0050正2/反1</th><td>00631L法人<span class="up">買超126,882張</span>、00632R<span class="down">賣超108,930張</span>、0050買超28,807張 → 指數曝險回補偏多</td></tr>
+<tr><th>散戶/P-C</th><td>小台多空比23.09%、微台29.49%、P/C 38.01% → 散戶偏多，反向留意</td></tr></table>
+<p><b>綜合：</b><span class="env">空方環境／偏反彈</span> 開高不追。做多等回檔39,375–39,500守住；做空等衝39,700–40,000站不穩；跌破39,375轉偏續弱。</p>
+</div></div>
+<div class="card fold"><button class="head" onclick="fold(this)"><span> 刀神三刀流環境</span><span class="arrow">▶</span></button><div class="body">
+<p>60分小藍20T約37,738／小綠60T約38,803／小橘240T約42,291：<span class="hlp">空頭排列</span>。站回小綠轉中性，小橘斜率未翻正前偏多只做短線。</p>
+</div></div>
+</section>
+
+<section id="methods"><div id="methodList"></div>
+<div class="card"><small> 每個方法只留能產出多方/空方名單的公開條件；產不出判斷的資料已捨棄。</small></div>
+</section>
+
+<section id="track">
+<div class="card fold open"><button class="head" onclick="fold(this)"><span> 我的追蹤</span><span class="arrow">▶</span></button><div class="body">
+<p><input id="addCode" placeholder="代號如 2330"> <button onclick="addTrack()">＋加入追蹤</button>
+<select id="sortSel" onchange="renderTrack()"><option value="code">依代號</option><option value="chgAsc">漲跌低→高</option><option value="chgDesc">漲跌高→低</option><option value="long">多方分數</option></select></p>
+<p><small>條件變動自動轉組：多方分數≥空方歸多方，空方＞多方歸空方；選股與追蹤同步。存在這台裝置 localStorage，不上傳。預設含影片 17 檔觀察（12/18 快照）。</small></p>
+</div></div>
+<div class="card fold open"><button class="head" onclick="fold(this)"><span>▲ 多方追蹤 <span id="longCount"></span></span><span class="arrow">▶</span></button><div class="body"><div class="grid" id="trackLong"></div></div></div>
+<div class="card fold open"><button class="head" onclick="fold(this)"><span>▼ 空方追蹤 <span id="shortCount"></span></span><span class="arrow">▶</span></button><div class="body"><div class="grid" id="trackShort"></div></div></div>
+</section>
+
+<section id="news">
+<div class="card fold open"><button class="head" onclick="fold(this)"><span> 美股收盤＋盤後（12/18）</span><span class="arrow">▶</span></button><div class="body">
+<table><tr><td>道瓊</td><td class="up">+1.23%</td><td>標普</td><td class="up">+1.46%</td><td>那指</td><td class="up">+1.92%</td></tr>
+<tr><td>費半</td><td class="up">+0.14%</td><td>台積電ADR</td><td class="down">355.06 -0.56%</td><td>VIX→判斷</td><td>17.39 → 恐慌低，<b>不作避險追空理由</b></td></tr>
+<tr><td>輝達</td><td class="up">141.22 +2.50%</td><td>美光</td><td class="down">806.37 -6.22%</td><td>盤後</td><td>台積電ADR約357（+0.55%）</td></tr></table>
+<p>判讀：指數偏多、半導體分化，台股<span class="hl">開高防震盪</span>。</p>
+<p><a href="https://wantrich.chinatimes.com/news/20261219900018-420201" target="_blank" rel="noopener">美股連3紅、美光拖累費半 ↗</a>・<a href="https://www.ffrich.com/%e5%9c%8b%e5%a4%96%e6%96%b0%e8%81%9e/us-stock-market-recap-2026-12-18/" target="_blank" rel="noopener">美股盤後重點 ↗</a></p>
+</div></div>
+<div class="card fold open"><button class="head" onclick="fold(this)"><span> 虛擬貨幣（12/20）</span><span class="arrow">▶</span></button><div class="body">
+<table><tr><td>BTC</td><td>約46,375–47,096 <span class="down">週末回落</span></td><td>ETH</td><td>約1,548–1,564</td></tr></table>
+<p>判讀：BTC站不回47,000、47,500未確認，風險偏好未全面回來；跌破46,500偏空留意。</p>
+<p><a href="https://cubelv.com/share/41e8fdc2019eeea2fb5ca2e2/12-20-%E6%97%A5-%E6%AF%94%E7%89%B9%E5%B9%A3%E5%9B%9E%E5%88%B0-4-71-%E8%90%AC-etf-%E7%B5%95%E6%9D%9F%E5%85%AD%E5%A4%A9%E6%B5%81%E5%87%BA-%E6%81%90%E6%87%BC%E6%8C%87%E6%95%B8%E5%8D%87%E5%88%B0" target="_blank" rel="noopener">加密貨幣日報 ↗</a></p>
+</div></div>
+<div class="card fold"><button class="head" onclick="fold(this)"><span> 重要新聞（附連結）</span><span class="arrow">▶</span></button><div class="body"><ul>
+<li><a href="https://vocus.cc/article/6b27a79cfd89780001dbd1e4" target="_blank" rel="noopener">下週注意：夜盤39,571、外資空單未退 ↗</a></li>
+<li><a href="https://cubelv.com/share/5501cd33df841f0684fb13ca/12-18-%E4%BA%94-%E5%8A%A0%E6%AC%8A%E6%BC%B2-0-44-%E4%B8%8A%E5%B8%82%E6%AB%83%E6%B3%95%E4%BA%BA%E8%B2%B7%E8%B6%85-285-7-%E5%84%84%E5%85%83" target="_blank" rel="noopener">12/18法人與融資券排行 ↗</a></li>
+<li><a href="https://www.stockfeel.com.tw/%e4%bd%9c%e5%b8%b3%e8%a1%8c%e6%83%85-%e6%8a%95%e4%bf%a1%e4%bd%9c%e5%b8%b3-%e9%9b%86%e5%9c%98%e4%bd%9c%e5%b8%b3/" target="_blank" rel="noopener">年底作帳與12月機率 ↗</a></li>
+<li>12/23晚 美國Q3 GDP終值＋11月核心PCE；12/24美股提早收、12/25休市 → <b>節前降風險、不抱重倉過節</b></li>
+<li>日銀升息至1.5%、台灣央行重貼現率2.125% → 已公布，<b>無新增衝擊才不追空</b>；日圓急升才轉避險</li></ul>
+<p><button onclick="fetchPublic()"> 更新公開資料</button></p><div id="newsFetch"></div>
+</div></div>
+</section>
+
+<div class="card detail" id="detail"></div>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 </small></footer>
+</div>
+<script>
+const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
+const stocks=[
+S("2317","鴻海",222.5,3.01,6,0,["投信連買","站上月線","量增"],"法人偏多","回看月線","跌破月線","前高"),
+S("3035","文曄",0,0,6,1,["投信連7日"],"投信連買","拉回支撐","跌破5MA","前高"),
+S("3532","台勝科",0,0,5,1,["多方選股"],"法人留意","支撐","破線","壓力"),
+S("6669","緯穎",0,0,5,1,["強勢"],"法人留意","不追高拉回","跌破10MA","前高"),
+S("3702","大聯大",0,0,5,1,["投信連8日"],"投信連買","拉回","破5MA","前高"),
+S("2408","南亞科",0,0,1,6,["記憶體弱","破線"],"法人賣","反彈空/避開","站回月線","前低"),
+S("2344","華邦電",101.5,-9.78,1,7,["跌破月線107.15","週線空頭","融資背離","量123,077張"],"投信連買但價弱","避開","站回月線","低檔區"),
+S("6213","聯茂",468.5,0,2,5,["風險最高"],"留意","減碼優先","跌破461","428"),
+S("2330","台積電",2125,1.67,1,3,["跌破月線2144.03"],"投信-2,789張、法人合計估+97.17億、融資27,964張近5日+666張","守支撐再看","破前低","月線"),
+S("2327","國巨",348,0,2,4,["反彈減碼"],"留意","反彈減","跌破337.5","330"),
+S("2454","聯發科",3605,0,5,2,["持股最穩"],"留意","守3,580","收破3,570減碼","3,718"),
+S("3037","欣興",626,0,4,3,["守支撐"],"留意","619-626","跌破597減碼","656-660"),
+S("0050","元大台灣50",0,0,4,2,["觀察"],"—","拉回","破月線","前高"),
+S("6770","力積電",0,0,2,4,["觀察"],"—","等訊號","破線","—"),
+S("5314","世紀",0,0,3,3,["觀察"],"—","等訊號","破線","—"),
+S("6488","環球晶",0,0,3,3,["等512-521"],"—","512-521","跌破473不攤","—"),
+S("5013","強新",0,0,3,3,["觀察"],"—","等訊號","破線","—"),
+S("2221","大甲",0,0,3,3,["觀察"],"—","等訊號","破線","—"),
+S("2308","台達電",0,0,4,2,["觀察"],"—","拉回","破月線","前高"),
+S("2382","廣達",0,0,6,1,["投信連9日"],"投信連買","拉回","破5MA","前高")];
+const byCode=c=>stocks.find(x=>x.code==c)||S(c,"追蹤中",0,0,0,0,["待公開資料更新"],"待更新","-","-","-");
+const sideOf=s=>s.short>s.long?'short':'long';
+function applyConditions(s,rows){if(!rows||rows.length<30)return false;let closes=rows.map(r=>r.c),n=rows.length,last=rows[n-1],prev=rows[n-2];
+let ma5=sma(closes,5,n-1),ma10=sma(closes,10,n-1),ma20=sma(closes,20,n-1),ma20p=sma(closes,20,n-6);
+let vol5=rows.slice(n-6,n-1).reduce((a,r)=>a+r.v,0)/5;
+let K=50,D=50,kp=50,dp=50;rows.forEach((r,i)=>{let seg=rows.slice(Math.max(0,i-8),i+1),hh=Math.max(...seg.map(v=>v.h)),ll=Math.min(...seg.map(v=>v.l));let rsv=hh==ll?50:(r.c-ll)/(hh-ll)*100;kp=K;dp=D;K=2/3*K+1/3*rsv;D=2/3*D+1/3*K});
+let e12=closes[0],e26=closes[0],dif=closes.map(v=>{e12+=(v-e12)*2/13;e26+=(v-e26)*2/27;return e12-e26});let d0=dif[0],dea=dif.map(v=>{d0+=(v-d0)*2/10;return d0});let hist=dif[n-1]-dea[n-1],histP=dif[n-2]-dea[n-2];
+let hi20=Math.max(...rows.slice(n-20).map(r=>r.h)),lo20=Math.min(...rows.slice(n-20).map(r=>r.l));
+let L=[last.c>ma20,ma5>ma10,ma10>ma20,ma20>ma20p,last.v>vol5&&last.c>prev.c,hist>histP,K>D&&kp<=dp||K>D,K<80,last.c>lo20*1.03,last.c<hi20*0.98];
+let Sh=[last.c<ma20,ma5<ma10,ma10<ma20,ma20<ma20p,last.v>vol5&&last.c<prev.c,hist<histP,K<D,K>80||K<20&&K<D,last.c<lo20*1.01,last.c>hi20*0.98&&hist<histP];
+let old=sideOf(s);s.long=L.filter(Boolean).length;s.short=Sh.filter(Boolean).length;s.price=+last.c.toFixed(2);s.chg=prev.c?+((last.c/prev.c-1)*100).toFixed(2):0;
+return sideOf(s)!==old}
+const guards=["安守著穆穆，今天也不追高喔 ","包紮的溫柔在這裡，停損先寫好 ","怕忘記你，所以安把階梯都寫下來了 ","慢慢賺回來，安陪你迎向終點 "];
+document.getElementById('guard').textContent=guards[new Date().getDate()%guards.length];
+function fold(btn){btn.parentElement.classList.toggle('open')}
+const tabs=[["today","今日重點"],["futures","期貨階梯"],["methods","找股方法"],["news","新聞觀點"],["track","我的追蹤"]];
+const nav=document.getElementById('tabs');
+tabs.forEach(([id,label],i)=>{let b=document.createElement('button');b.textContent=label;if(!i)b.className='on';
+b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');
+nav.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');window.scrollTo({top:0,behavior:'smooth'})};nav.appendChild(b)});
+document.getElementById('today').classList.add('on');
+let tracked=["2330","0050","2344","6770","5314","2317","2454","6488","3532","5013","2408","2221","6669","2327","2308","3037","6213"];try{let _t=JSON.parse(localStorage.getItem('marianTrack')||'null');if(Array.isArray(_t))tracked=_t}catch(e){}
+function isTracked(c){return tracked.includes(c)}
+function trackBtn(s){return isTracked(s.code)?`<button onclick="event.stopPropagation();untrack('${s.code}')">－移除追蹤</button>`:`<button onclick="event.stopPropagation();track('${s.code}')">＋加入追蹤</button>`}
+function card(s){return `<div class="card stock" onclick="detail('${s.code}')"><b>${s.code} ${s.name}</b> ${s.price?`<span class="hl">${s.price}</span> <span class="${s.chg>=0?'up':'down'}">${s.chg>0?'+':''}${s.chg}%</span>`:'<small>待盤後更新</small>'}<br>多方 <span class="hlp">${s.long}/10</span>・空方 <span class="hlb">${s.short}/10</span><br>${s.tags.map(t=>`<span class="tag ${s.short>s.long?'bad':'good'}">${t}</span>`).join('')}<br><small>進場 ${s.entry}｜停損 ${s.stop}｜目標 ${s.target}</small><br>${trackBtn(s)}</div>`}
+function renderLists(){let openIdx=[...document.querySelectorAll('#methodList .fold')].map((e,i)=>e.classList.contains('open')?i:-1).filter(i=>i>=0);
+document.getElementById('topLong').innerHTML=stocks.filter(s=>sideOf(s)=='long').sort((a,b)=>(b.long-b.short)-(a.long-a.short)).slice(0,5).map(card).join('')||'<small>目前無多方</small>';
+document.getElementById('topShort').innerHTML=stocks.filter(s=>sideOf(s)=='short').sort((a,b)=>(b.short-b.long)-(a.short-a.long)).slice(0,5).map(card).join('')||'<small>目前無空方</small>';
+const methods=[
+[" 權證小哥（公開版）","投信連買3天以上、主投同買、月線斜率>1%、靠近月線主力買",["2382","3702","3035","2317"],["2344","2408"]],
+[" 無聊詹（公開版）","葛蘭碧突破/低接/破線、均線糾結翻揚、突破頸線帶量",["2317","6669","3532"],["2344","6213"]],
+[" 艦長 SOP 七步","先判大盤環境→族群→個股籌碼技術→停損",["2317","2454"],["2408"]],
+[" 阿斯匹靈三大法人","三大法人同買、投信中短線、外資長線",["2317","3035"],["2330"]],
+[" 法人初夜・投信","投信久未買突然買超，公開盤後篩選",["3035","3702"],["2344"]],
+[" 融資背離／券資比","價跌融資增=籌碼亂；高券資比留意回補",["6669"],["2344","6213"]],
+[" 朱家泓破線","跌破月線/週線空頭避開，站回才看",["2454"],["2344","2408","2327"]],
+[" 穆穆＋安多空公式","短壓力+轉弱+拉高=短空；短支撐+轉強+殺低=搶反彈",["2317","2382"],["6213","2408"]]];
+document.getElementById('methodList').innerHTML=methods.map(m=>`<div class="card fold"><button class="head" onclick="fold(this)"><span>${m[0]}</span><span class="arrow">▶</span></button><div class="body"><p>${m[1]}</p><h3>▲ 多方選股</h3><div class="grid">${[...new Set([...m[2],...m[3]])].map(byCode).filter(s=>sideOf(s)=='long').map(card).join('')||'<small>條件變動後目前無多方</small>'}</div><h3>▼ 空方／避開</h3><div class="grid">${[...new Set([...m[2],...m[3]])].map(byCode).filter(s=>sideOf(s)=='short').map(card).join('')||'<small>條件變動後目前無空方</small>'}</div></div></div>`).join('');document.querySelectorAll('#methodList .fold').forEach((e,i)=>{if(openIdx.includes(i))e.classList.add('open')})}
+renderLists();
+function save(){try{localStorage.setItem('marianTrack',JSON.stringify(tracked))}catch(e){}}
+function renderTrack(){let arr=[...tracked].map(byCode);let v=document.getElementById('sortSel').value;
+if(v=='chgAsc')arr.sort((a,b)=>a.chg-b.chg);if(v=='chgDesc')arr.sort((a,b)=>b.chg-a.chg);if(v=='long')arr.sort((a,b)=>b.long-a.long);if(v=='code')arr.sort((a,b)=>a.code.localeCompare(b.code));
+let longs=arr.filter(s=>s.long>=s.short),shorts=arr.filter(s=>s.short>s.long);
+document.getElementById('longCount').textContent='('+longs.length+'檔)';
+document.getElementById('shortCount').textContent='('+shorts.length+'檔)';
+document.getElementById('trackLong').innerHTML=longs.map(card).join('')||'<small>還沒有多方追蹤喔</small>';
+document.getElementById('trackShort').innerHTML=shorts.map(card).join('')||'<small>還沒有空方追蹤喔</small>';}
+function refreshTrackUI(){renderLists();renderTrack();let b=document.getElementById('detailTrackBtn');if(b&&b.dataset.code){let s=byCode(b.dataset.code);b.outerHTML=trackBtn(s).replace('<button','<button id="detailTrackBtn" data-code="'+s.code+'"')}}
+function track(c){if(!tracked.includes(c))tracked.push(c);save();refreshTrackUI();alert('已加入追蹤  '+c)}
+function untrack(c){tracked=tracked.filter(x=>x!=c);save();refreshTrackUI()}
+function addTrack(){let c=document.getElementById('addCode').value.trim();if(c)track(c)}
+renderTrack();
+const condLong=["站上月線","投信連買","三大法人同買","量增突破","MACD柱轉強","KD金叉","週線多頭","融資未背離","月線斜率向上","低檔守支撐"];
+const condShort=["跌破月線","法人連賣","週線空頭","融資背離","MACD柱萎縮","KD死叉","量增下跌","反彈站不回壓力","高檔爆量","破前低"];
+function detail(code){let s=byCode(code);let d=document.getElementById('detail');d.classList.add('on');
+let verdict=s.long>=6?'偏多':s.short>=5?'偏空/避開':'中性等訊號';
+d.innerHTML=`<div class="dhead"><h2>${s.code} ${s.name}</h2><span class="hl">${verdict}</span><span>多 <b class="hlp">${s.long}/10</b> 空 <b class="hlb">${s.short}/10</b></span>${s.price?`<span><b>${s.price}</b> <span class="${s.chg>=0?'up':'down'}">${s.chg>0?'+':''}${s.chg}%</span></span>`:''}<span>${s.tags.map(t=>`<span class="tag ${s.short>s.long?'bad':'good'}">${t}</span>`).join('')}</span></div>
+<div class="cond"><div><b>▲多方</b><br>${condLong.map((c,i)=>`<span class="tag ${i<s.long?'good':''}">${i<s.long?'✓':'·'}${c}</span>`).join('')}</div>
+<div><b>▼空方</b><br>${condShort.map((c,i)=>`<span class="tag ${i<s.short?'bad':''}">${i<s.short?'✓':'·'}${c}</span>`).join('')}</div></div>
+<canvas id="k" width="920" height="620"></canvas><div id="kmsg"><small>抓 TWSE 日K中…</small></div>
+<div class="kv"><span>籌碼 <b>${s.chips}</b></span><span>進場 <b class="hl">${s.entry}</b></span><span>停損 <b class="hlp">${s.stop}</b></span><span>目標 <b class="hlb">${s.target}</b></span></div>
+<p style="margin:4px 0">${trackBtn(s).replace('<button','<button id="detailTrackBtn" data-code="'+s.code+'"')} <button onclick="document.getElementById('detail').classList.remove('on')">收起</button></p>`;
+d.scrollIntoView({behavior:'smooth'});loadK(s)}
+const num=v=>parseFloat(String(v).replace(/,/g,''));
+async function loadK(s){let msg=document.getElementById('kmsg');let rows=[];
+try{let now=new Date();
+for(let m=5;m>=0;m--){let dt=new Date(now.getFullYear(),now.getMonth()-m,1);
+let ds=`${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,'0')}01`;
+let r=await fetch(`https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=${ds}&stockNo=${s.code}`);
+let j=await r.json();if(j.data)rows.push(...j.data)}
+rows=rows.map(a=>({d:a[0],v:num(a[1]),o:num(a[3]),h:num(a[4]),l:num(a[5]),c:num(a[6])})).filter(a=>isFinite(a.c)&&a.c>0);
+if(rows.length<30)throw new Error('no data');
+let moved=applyConditions(s,rows);drawK(s,rows.slice(-90));renderLists();renderTrack();if(moved)detail(s.code);
+let last=rows[rows.length-1];
+msg.innerHTML=`<small>TWSE上市日K ${rows[0].d}–${last.d}・收${last.c}・量${Math.round(last.v/1000).toLocaleString()}張・布林20/2σ・KD9・MACD12/26/9</small>`;
+}catch(e){let c=document.getElementById('k');if(c){let x=c.getContext('2d');x.clearRect(0,0,920,620);x.fillStyle='#5a6274';x.font='22px sans-serif';x.fillText('日K抓不到（上櫃或來源擋住），不畫假K',40,80)}
+if(msg)msg.innerHTML=`<small>快照 ${s.price||'—'} ${s.chg||0}%（12/18）；日K待公開資料，不以假圖充數。</small>`}}
+function sma(a,n,i){if(i<n-1)return null;let t=0;for(let k=i-n+1;k<=i;k++)t+=a[k];return t/n}
+function drawK(s,rows){let c=document.getElementById('k');if(!c)return;let x=c.getContext('2d'),W=920,H=620,L=64,R=14;
+x.clearRect(0,0,W,H);x.font='13px sans-serif';
+let closes=rows.map(r=>r.c),n=rows.length,pw=W-L-R,step=pw/n,bw=Math.max(2,step*.62);
+let ma=closes.map((_,i)=>sma(closes,20,i));
+let sd=closes.map((_,i)=>{if(i<19)return null;let m=ma[i];return Math.sqrt(closes.slice(i-19,i+1).reduce((t,v)=>t+(v-m)**2,0)/20)});
+let up=ma.map((m,i)=>m==null?null:m+2*sd[i]),lo=ma.map((m,i)=>m==null?null:m-2*sd[i]);
+// KD
+let K=50,D=50,kd=rows.map((r,i)=>{let seg=rows.slice(Math.max(0,i-8),i+1),hh=Math.max(...seg.map(v=>v.h)),ll=Math.min(...seg.map(v=>v.l));
+let rsv=hh==ll?50:(r.c-ll)/(hh-ll)*100;K=2/3*K+1/3*rsv;D=2/3*D+1/3*K;return[K,D]});
+// MACD
+let e12=closes[0],e26=closes[0],dif=closes.map(v=>{e12+=(v-e12)*2/13;e26+=(v-e26)*2/27;return e12-e26});
+let dea0=dif[0],dea=dif.map(v=>{dea0+=(v-dea0)*2/10;return dea0}),hist=dif.map((v,i)=>v-dea[i]);
+function panel(y0,y1,label){x.strokeStyle='#e3e6ec';x.strokeRect(L,y0,pw,y1-y0);x.fillStyle='#5a6274';x.fillText(label,6,y0+16);
+x.strokeStyle='#f1f3f5';for(let i=1;i<4;i++){let y=y0+(y1-y0)*i/4;x.beginPath();x.moveTo(L,y);x.lineTo(W-R,y);x.stroke()}}
+// price panel
+let pmin=Math.min(...rows.map(r=>r.l),...lo.filter(v=>v)),pmax=Math.max(...rows.map(r=>r.h),...up.filter(v=>v)),pad=(pmax-pmin)*.06;pmin-=pad;pmax+=pad;
+let py=v=>300-(v-pmin)/(pmax-pmin)*280;
+panel(10,300,'日K');x.fillStyle='#5a6274';
+[0,.25,.5,.75,1].forEach(f=>{let v=pmin+(pmax-pmin)*f;x.fillText(v.toFixed(v<100?1:0),8,py(v)+4)});
+rows.forEach((r,i)=>{let cx=L+step*i+step/2,col=r.c>=r.o?'#d6336c':'#1c7ed6';x.strokeStyle=col;x.fillStyle=col;
+x.beginPath();x.moveTo(cx,py(r.h));x.lineTo(cx,py(r.l));x.stroke();
+let y1=py(Math.max(r.o,r.c)),y2=py(Math.min(r.o,r.c));x.fillRect(cx-bw/2,y1,bw,Math.max(1,y2-y1))});
+[[up,'#9775fa'],[ma,'#f08c00'],[lo,'#ffa94d']].forEach(([a,col])=>{x.strokeStyle=col;x.beginPath();let st=false;
+a.forEach((v,i)=>{if(v==null)return;let cx=L+step*i+step/2;st?x.lineTo(cx,py(v)):x.moveTo(cx,py(v));st=true});x.stroke()});
+x.fillStyle='#9775fa';x.fillText('布林上',L+6,26);x.fillStyle='#f08c00';x.fillText('MA20',L+58,26);x.fillStyle='#ffa94d';x.fillText('布林下',L+104,26);
+// volume
+let vmax=Math.max(...rows.map(r=>r.v));panel(308,398,'量');
+rows.forEach((r,i)=>{let cx=L+step*i+step/2,h=r.v/vmax*78;x.fillStyle=r.c>=r.o?'rgba(214,51,108,.55)':'rgba(28,126,214,.55)';x.fillRect(cx-bw/2,398-h,bw,h)});
+x.fillStyle='#5a6274';x.fillText(Math.round(vmax/1000).toLocaleString()+'張',6,326);
+// KD
+panel(406,496,'KD');let ky=v=>496-v/100*82;
+[20,50,80].forEach(v=>{x.strokeStyle='#e9ecef';x.beginPath();x.moveTo(L,ky(v));x.lineTo(W-R,ky(v));x.stroke();x.fillStyle='#5a6274';x.fillText(v,34,ky(v)+4)});
+[[0,'#1971c2','K'],[1,'#f08c00','D']].forEach(([idx,col,lab])=>{x.strokeStyle=col;x.beginPath();
+kd.forEach((v,i)=>{let cx=L+step*i+step/2;i?x.lineTo(cx,ky(v[idx])):x.moveTo(cx,ky(v[idx]))});x.stroke();
+x.fillStyle=col;x.fillText(lab+' '+kd[n-1][idx].toFixed(1),L+6+idx*64,422)});
+// MACD
+let mmax=Math.max(...dif.map(Math.abs),...hist.map(Math.abs))*1.15||1,my=v=>562-v/mmax*42;
+panel(504,604,'MACD');x.strokeStyle='#adb5bd';x.beginPath();x.moveTo(L,my(0));x.lineTo(W-R,my(0));x.stroke();
+hist.forEach((v,i)=>{let cx=L+step*i+step/2;x.fillStyle=v>=0?'rgba(214,51,108,.6)':'rgba(28,126,214,.6)';
+x.fillRect(cx-bw/2,Math.min(my(0),my(v)),bw,Math.max(1,Math.abs(my(v)-my(0))))});
+[[dif,'#1971c2','DIF'],[dea,'#f08c00','DEA']].forEach(([a,col,lab])=>{x.strokeStyle=col;x.beginPath();
+a.forEach((v,i)=>{let cx=L+step*i+step/2;i?x.lineTo(cx,my(v)):x.moveTo(cx,my(v))});x.stroke();
+x.fillStyle=col;x.fillText(lab+' '+a[n-1].toFixed(2),L+6+(lab=='DEA'?86:0),520)});
+// date axis
+x.fillStyle='#5a6274';[0,Math.floor(n/2),n-1].forEach(i=>{let cx=L+step*i+step/2;x.fillText(rows[i].d,Math.min(cx-34,W-90),618)});
+}
+function seasonJudge(){let v=parseFloat(document.getElementById('mtd').value||0);let avg=2.18;let left=(avg-v).toFixed(2);
+document.getElementById('seasonOut').innerHTML=v>=avg?`<span class="hlp">已漲${v}% ≥ 平均${avg}% → 預期已兌現，不宜追高；等回檔守住再做反彈</span>`:`<span class="hl">已漲${v}% ＜ 平均${avg}%，季節落後約${left}個百分點 → 跌深反彈空間在，但環境未轉多，只等回檔守住做反彈，仍設停損</span>`}
+seasonJudge();
+async function fetchPublic(){let msg='安正在抓公開資料…';['fetchResult','newsFetch'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=msg});
+try{let r=await fetch('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL');let j=await r.json();
+(Array.isArray(j)?j:[]).forEach(r=>{let s=stocks.find(x=>x.code==r.Code);if(s){let c=parseFloat(r.ClosingPrice),o=parseFloat(r.OpeningPrice);if(isFinite(c)&&c>0){s.price=c;if(isFinite(o)&&o>0)s.chg=+((c/o-1)*100).toFixed(2)}}});renderLists();renderTrack();
+let t=`<span class="hl">已抓到 TWSE 公開資料 ${Array.isArray(j)?j.length:''} 筆</span> ${new Date().toLocaleString('zh-TW')}`;
+['fetchResult','newsFetch'].forEach(id=>{let e=document.getElementById(id);if(e)e.innerHTML=t});
+let u=document.getElementById('upd');if(u)u.textContent='公開資料抓取 '+new Date().toLocaleString('zh-TW')}catch(e){
+let t='<span class="hl">公開來源暫時擋住瀏覽器抓取（CORS）</span>，保留 2026-12-18 快照，不編數字喔 ';
+['fetchResult','newsFetch'].forEach(id=>{let e=document.getElementById(id);if(e)e.innerHTML=t})}}
+
+// Pixel cover: canvas dot-matrix art, SVG fallback behind if canvas fails
+function drawCover(){try{const c=document.getElementById('coverArt');if(!c)return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+const P=(a,b,w,h,col)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
+// sky bands + stars
+['#141a2e','#1b2340','#26305a','#3a3a6e','#5a4a7a'].forEach((col,i)=>P(0,i*14,192,14,col));
+for(let i=0;i<70;i++){P((i*37)%190,(i*23)%58,1,1,i%3?'#c9cede':'#f3c6dd')}
+// arch frame
+P(6,6,180,2,'#e8b4c8');P(6,6,2,104,'#e8b4c8');P(184,6,2,104,'#e8b4c8');P(6,108,180,2,'#e8b4c8');
+// rising candlestick chart (garden trellis)
+const candles=[[18,78],[34,72],[50,76],[66,64],[82,68],[98,56],[114,60],[130,48],[146,52],[162,40]];
+candles.forEach(([cx,cy],i)=>{const up=i%3!==2,col=up?'#f783ac':'#4dabf7';P(cx+3,cy-8,1,24,'#c9cede');P(cx,cy,7,12,col)});
+x.strokeStyle='#ffd43b';x.lineWidth=1;x.beginPath();candles.forEach(([cx,cy],i)=>i?x.lineTo(cx+3,cy+2):x.moveTo(cx+3,cy+2));x.stroke();
+// garden ground + flowers
+P(0,96,192,24,'#1e4634');P(0,96,192,3,'#2f9e44');
+for(let i=0;i<34;i++){const fx=(i*29)%186+3,fy=100+(i*13)%16;P(fx,fy,2,2,['#f783ac','#ffd43b','#a5d8ff','#fff'][i%4]);P(fx,fy+2,1,3,'#2f9e44')}
+// Q Marian (left): veil, brown hair, blue inner, white dress, gem, rose
+P(58,34,26,4,'rgba(255,255,255,.85)');P(56,38,4,34,'rgba(255,255,255,.7)');P(82,38,4,34,'rgba(255,255,255,.7)');
+P(60,36,22,10,'#6b4232');P(58,44,6,30,'#6b4232');P(78,44,6,30,'#6b4232');P(62,46,3,24,'#4dabf7');P(77,46,3,24,'#4dabf7');
+P(63,44,16,14,'#ffe3d3');P(60,42,22,5,'#6b4232'); // bangs
+P(66,51,3,4,'#1971c2');P(74,51,3,4,'#1971c2');P(65,56,3,2,'#f3a6c0');P(75,56,3,2,'#f3a6c0');P(70,57,3,1,'#c2255c');
+P(64,59,14,4,'#fff');P(69,60,4,4,'#1971c2'); // gem
+P(60,63,22,10,'#fff');P(55,73,32,24,'#fff');P(52,94,38,4,'#f3c6dd');P(66,73,10,24,'#fdf7f9');
+P(82,66,10,4,'#ffe3d3');P(90,64,5,5,'#f783ac');P(91,63,3,2,'#c2255c'); // arm+rose
+// Q Mumu (right): dark hair, shirt, pants
+P(112,38,20,9,'#22242c');P(110,45,4,12,'#22242c');P(130,45,4,12,'#22242c');
+P(113,45,18,14,'#ffd9b8');P(116,51,3,4,'#22242c');P(125,51,3,4,'#22242c');P(120,57,4,1,'#a35b3a');
+P(110,60,24,16,'#33507a');P(118,60,8,16,'#e7f0fb');P(102,64,9,4,'#ffd9b8'); // arm to Marian
+P(112,76,9,20,'#2b2f3a');P(123,76,9,20,'#2b2f3a');P(110,96,11,3,'#141a2e');P(123,96,11,3,'#141a2e');
+// joined hands + pixel heart
+P(94,66,9,4,'#ffd9b8');const heart=[[97,52],[100,52],[96,54],[101,54],[97,57],[100,57],[98,59]];heart.forEach(([hx,hy])=>P(hx,hy,3,3,'#f783ac'));
+// pixel title strip
+P(38,110,116,8,'rgba(20,26,46,.88)');x.fillStyle='#f3c6dd';x.font='bold 7px monospace';x.textAlign='center';x.fillText('MUMU x MARIAN GARDEN',96,116);}catch(e){const c=document.getElementById('coverArt');if(c)c.style.display='none'}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',drawCover);else drawCover();window.addEventListener('load',drawCover);
+</script></body></html>
