@@ -267,37 +267,44 @@ let r=await fetch(`https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=jso
 let j=await r.json();if(j.data)rows.push(...j.data)}
 rows=rows.map(a=>({d:a[0],v:num(a[1]),o:num(a[3]),h:num(a[4]),l:num(a[5]),c:num(a[6])})).filter(a=>isFinite(a.c)&&a.c>0);
 if(rows.length<30)throw new Error('no data');
-let moved=applyConditions(s,rows);drawK(s,rows.slice(-90));renderLists();renderTrack();if(moved)detail(s.code);
+let moved=applyConditions(s,rows);drawK(s,rows);renderLists();renderTrack();if(moved)detail(s.code);
 let last=rows[rows.length-1];
-msg.innerHTML=`<small>TWSE上市日K ${rows[0].d}–${last.d}・收${last.c}・量${Math.round(last.v/1000).toLocaleString()}張・布林20/2σ・KD9・MACD12/26/9</small>`;
+msg.innerHTML=`<small>TWSE上市日K 近60根 ${rows[Math.max(0,rows.length-60)].d}–${last.d}・收${last.c}・量${Math.round(last.v/1000).toLocaleString()}張・日均線MA5/10/20/60・布林20/2σ・KD9・MACD12/26/9</small>`;
 }catch(e){let c=document.getElementById('k');if(c){let x=c.getContext('2d');x.clearRect(0,0,920,620);x.fillStyle='#5a6274';x.font='22px sans-serif';x.fillText('日K抓不到（上櫃或來源擋住），不畫假K',40,80)}
 if(msg)msg.innerHTML=`<small>快照 ${s.price||'—'} ${s.chg||0}%（12/18）；日K待公開資料，不以假圖充數。</small>`}}
 function sma(a,n,i){if(i<n-1)return null;let t=0;for(let k=i-n+1;k<=i;k++)t+=a[k];return t/n}
-function drawK(s,rows){let c=document.getElementById('k');if(!c)return;let x=c.getContext('2d'),W=920,H=620,L=64,R=14;
+function drawK(s,allRows){let c=document.getElementById('k');if(!c)return;let x=c.getContext('2d'),W=920,H=620,L=64,R=14;
 x.clearRect(0,0,W,H);x.font='13px sans-serif';
-let closes=rows.map(r=>r.c),n=rows.length,pw=W-L-R,step=pw/n,bw=Math.max(2,step*.62);
-let ma=closes.map((_,i)=>sma(closes,20,i));
-let sd=closes.map((_,i)=>{if(i<19)return null;let m=ma[i];return Math.sqrt(closes.slice(i-19,i+1).reduce((t,v)=>t+(v-m)**2,0)/20)});
-let up=ma.map((m,i)=>m==null?null:m+2*sd[i]),lo=ma.map((m,i)=>m==null?null:m-2*sd[i]);
-// KD
-let K=50,D=50,kd=rows.map((r,i)=>{let seg=rows.slice(Math.max(0,i-8),i+1),hh=Math.max(...seg.map(v=>v.h)),ll=Math.min(...seg.map(v=>v.l));
+// Compute indicators on full history, display only last 60 candles (larger candles)
+let allCloses=allRows.map(r=>r.c);
+let maAll={5:allCloses.map((_,i)=>sma(allCloses,5,i)),10:allCloses.map((_,i)=>sma(allCloses,10,i)),20:allCloses.map((_,i)=>sma(allCloses,20,i)),60:allCloses.map((_,i)=>sma(allCloses,60,i))};
+let sdAll=allCloses.map((_,i)=>{if(i<19)return null;let m=maAll[20][i];return Math.sqrt(allCloses.slice(i-19,i+1).reduce((t,v)=>t+(v-m)**2,0)/20)});
+let upAll=maAll[20].map((m,i)=>m==null?null:m+2*sdAll[i]),loAll=maAll[20].map((m,i)=>m==null?null:m-2*sdAll[i]);
+let K=50,D=50,kdAll=allRows.map((r,i)=>{let seg=allRows.slice(Math.max(0,i-8),i+1),hh=Math.max(...seg.map(v=>v.h)),ll=Math.min(...seg.map(v=>v.l));
 let rsv=hh==ll?50:(r.c-ll)/(hh-ll)*100;K=2/3*K+1/3*rsv;D=2/3*D+1/3*K;return[K,D]});
-// MACD
-let e12=closes[0],e26=closes[0],dif=closes.map(v=>{e12+=(v-e12)*2/13;e26+=(v-e26)*2/27;return e12-e26});
-let dea0=dif[0],dea=dif.map(v=>{dea0+=(v-dea0)*2/10;return dea0}),hist=dif.map((v,i)=>v-dea[i]);
+let e12=allCloses[0],e26=allCloses[0],difAll=allCloses.map(v=>{e12+=(v-e12)*2/13;e26+=(v-e26)*2/27;return e12-e26});
+let dea0=difAll[0],deaAll=difAll.map(v=>{dea0+=(v-dea0)*2/10;return dea0}),histAll=difAll.map((v,i)=>v-deaAll[i]);
+let off=Math.max(0,allRows.length-60),rows=allRows.slice(off),closes=allCloses.slice(off),n=rows.length,pw=W-L-R,step=pw/n,bw=Math.max(3,step*.62);
+let ma={};[5,10,20,60].forEach(k=>ma[k]=maAll[k].slice(off));
+let up=upAll.slice(off),lo=loAll.slice(off),kd=kdAll.slice(off),dif=difAll.slice(off),dea=deaAll.slice(off),hist=histAll.slice(off);
 function panel(y0,y1,label){x.strokeStyle='#e3e6ec';x.strokeRect(L,y0,pw,y1-y0);x.fillStyle='#5a6274';x.fillText(label,6,y0+16);
 x.strokeStyle='#f1f3f5';for(let i=1;i<4;i++){let y=y0+(y1-y0)*i/4;x.beginPath();x.moveTo(L,y);x.lineTo(W-R,y);x.stroke()}}
-// price panel
-let pmin=Math.min(...rows.map(r=>r.l),...lo.filter(v=>v)),pmax=Math.max(...rows.map(r=>r.h),...up.filter(v=>v)),pad=(pmax-pmin)*.06;pmin-=pad;pmax+=pad;
+let pmin=Math.min(...rows.map(r=>r.l),...lo.filter(v=>v),...[5,10,20,60].flatMap(k=>ma[k].filter(v=>v))),pmax=Math.max(...rows.map(r=>r.h),...up.filter(v=>v),...[5,10,20,60].flatMap(k=>ma[k].filter(v=>v))),pad=(pmax-pmin)*.06;pmin-=pad;pmax+=pad;
 let py=v=>300-(v-pmin)/(pmax-pmin)*280;
 panel(10,300,'日K');x.fillStyle='#5a6274';
 [0,.25,.5,.75,1].forEach(f=>{let v=pmin+(pmax-pmin)*f;x.fillText(v.toFixed(v<100?1:0),8,py(v)+4)});
 rows.forEach((r,i)=>{let cx=L+step*i+step/2,col=r.c>=r.o?'#d6336c':'#1c7ed6';x.strokeStyle=col;x.fillStyle=col;
 x.beginPath();x.moveTo(cx,py(r.h));x.lineTo(cx,py(r.l));x.stroke();
 let y1=py(Math.max(r.o,r.c)),y2=py(Math.min(r.o,r.c));x.fillRect(cx-bw/2,y1,bw,Math.max(1,y2-y1))});
-[[up,'#9775fa'],[ma,'#f08c00'],[lo,'#ffa94d']].forEach(([a,col])=>{x.strokeStyle=col;x.beginPath();let st=false;
-a.forEach((v,i)=>{if(v==null)return;let cx=L+step*i+step/2;st?x.lineTo(cx,py(v)):x.moveTo(cx,py(v));st=true});x.stroke()});
-x.fillStyle='#9775fa';x.fillText('布林上',L+6,26);x.fillStyle='#f08c00';x.fillText('MA20',L+58,26);x.fillStyle='#ffa94d';x.fillText('布林下',L+104,26);
+function line(a,col,width){x.strokeStyle=col;x.lineWidth=width||1.5;x.beginPath();let st=false;
+a.forEach((v,i)=>{if(v==null)return;let cx=L+step*i+step/2;st?x.lineTo(cx,py(v)):x.moveTo(cx,py(v));st=true});x.stroke();x.lineWidth=1}
+line(up,'rgba(151,117,250,.55)',1);line(lo,'rgba(255,169,77,.55)',1);
+// Daily MAs: MA5/10/20/60 drawn + text values (text fallback if a MA has insufficient history)
+let maDefs=[[5,'#e8590c'],[10,'#2b8a3e'],[20,'#1971c2'],[60,'#862e9c']];
+maDefs.forEach(([k,col])=>line(ma[k],col,k==20?2:1.6));
+x.font='bold 13px sans-serif';let lx=L+6;
+maDefs.forEach(([k,col])=>{let v=ma[k][n-1];let label='MA'+k+' '+(v==null?'資料不足':v.toFixed(v<100?2:1));x.fillStyle=col;x.fillText(label,lx,26);lx+=x.measureText(label).width+14});
+x.font='12px sans-serif';x.fillStyle='#9775fa';x.fillText('布林上/下',lx,26);x.font='13px sans-serif';
 // volume
 let vmax=Math.max(...rows.map(r=>r.v));panel(308,398,'量');
 rows.forEach((r,i)=>{let cx=L+step*i+step/2,h=r.v/vmax*78;x.fillStyle=r.c>=r.o?'rgba(214,51,108,.55)':'rgba(28,126,214,.55)';x.fillRect(cx-bw/2,398-h,bw,h)});
