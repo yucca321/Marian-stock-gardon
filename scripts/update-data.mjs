@@ -3,7 +3,7 @@
 import {writeFile} from 'node:fs/promises';
 const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite(n)?n:null};
 async function get(url,type='json'){try{const r=await fetch(url,{headers:{'user-agent':'marian-garden/1.0'},signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error(r.status);return type==='json'?await r.json():await r.text()}catch(e){console.error(url,e.message);return null}}
-const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/CoinGecko/GoogleNewsRSS',stocks:{},us:{},crypto:{},news:[],errors:[]};
+const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/CoinGecko/GoogleNewsRSS',stocks:{},chips:{},chipsDate:null,us:{},crypto:{},news:[],errors:[]};
 // TWSE all listed
 let j=await get('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL');
 if(Array.isArray(j))for(const r of j){const c=num(r.ClosingPrice),o=num(r.OpeningPrice);if(r.Code&&c)out.stocks[r.Code]={name:r.Name,price:c,chg:o?+((c/o-1)*100).toFixed(2):null,volume:num(r.TradeVolume)}}
@@ -12,6 +12,32 @@ else out.errors.push('TWSE STOCK_DAY_ALL');
 let t=await get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes');
 if(Array.isArray(t))for(const r of t){const code=r.SecuritiesCompanyCode||r.Code,c=num(r.Close||r.ClosingPrice);if(code&&c&&!out.stocks[code])out.stocks[code]={name:r.CompanyName||r.Name,price:c,chg:null,volume:num(r.TradingShares||r.TradeVolume)}}
 else out.errors.push('TPEx quotes');
+
+// Per-stock post-market chips: TWSE T86 (streaks, ~14 trading days) + MI_MARGN, TPEx 3insti+margin
+const ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+let cand=[];{let d=new Date();while(cand.length<20){if(d.getDay()>0&&d.getDay()<6)cand.push(ymd(d));d.setDate(d.getDate()-1)}}
+let t86days=[];
+for(const ds of cand){if(t86days.length>=14)break;
+ const j=await get(`https://www.twse.com.tw/fund/T86?response=json&date=${ds}&selectType=ALLBUT0999`);
+ if(j?.data?.length)t86days.push({date:ds,data:j.data})}
+if(t86days.length){out.chipsDate=t86days[0].date;
+ const streak=(code,idx)=>{let s=0;for(const day of t86days){const r=day.data.find(a=>a[0]==code);if(!r)break;const v=(num(r[idx])||0)+(idx==4?(num(r[7])||0):0);if(!v)break;
+  if(!s)s=v>0?1:-1;else if((v>0)==(s>0))s+=s>0?1:-1;else break}return s};
+ for(const r of t86days[0].data){out.chips[r[0]]={date:t86days[0].date,f:(num(r[4])||0)+(num(r[7])||0),t:num(r[10]),dl:num(r[11]),tot:num(r[18]),fStreak:streak(r[0],4),tStreak:streak(r[0],10)}}
+ // margin latest + 5 trading days ago
+ const marg=async ds=>{const j=await get(`https://www.twse.com.tw/exchangeReport/MI_MARGN?response=json&date=${ds}&selectType=ALL`);return j?.tables?.[1]?.data||null};
+ const m0=await marg(t86days[0].date),m5=t86days[5]?await marg(t86days[5].date):null;
+ if(m0)for(const r of m0){const c=out.chips[r[0]];if(c){c.margin=num(r[6]);c.marginChg=(num(r[6])||0)-(num(r[5])||0);c.short=num(r[12]);c.shortChg=(num(r[12])||0)-(num(r[11])||0)}}
+ if(m5)for(const r of m5){const c=out.chips[r[0]];if(c)c.margin5=num(r[6])}
+}else out.errors.push('TWSE T86');
+// TPEx chips (latest only; streaks unavailable -> null)
+let tp=await get('https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading');
+if(Array.isArray(tp))for(const r of tp){const code=r.SecuritiesCompanyCode;if(!code||out.chips[code])continue;
+ const g=k=>num(r[Object.keys(r).find(x=>x.trim()===k)||'']);
+ out.chips[code]={date:String(r.Date||''),f:g('Foreign Investors include Mainland Area Investors (Foreign Dealers excluded)-Difference'),t:g('Securities Investment Trust Companies-Difference'),dl:g('Dealers-Difference'),tot:g('Total Difference'),fStreak:null,tStreak:null}}
+let tm=await get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance');
+if(Array.isArray(tm))for(const r of tm){const c=out.chips[r.SecuritiesCompanyCode];if(c&&c.margin==null){c.margin=num(r.MarginPurchaseBalance);c.marginChg=(num(r.MarginPurchaseBalance)||0)-(num(r.MarginPurchaseBalancePreviousDay)||0);c.short=num(r.ShortSaleBalance);c.shortChg=(num(r.ShortSaleBalance)||0)-(num(r.ShortSaleBalancePreviousDay)||0)}}
+
 // US indices via Stooq daily csv (last two rows -> chg%)
 await Promise.all(Object.entries({DJI:'^dji',SPX:'^spx',NDQ:'^ndq',SOX:'^sox',TSM:'tsm.us',NVDA:'nvda.us',MU:'mu.us',VIX:'^vix'}).map(async([k,sym])=>{
  const csv=await get(`https://stooq.com/q/d/l/?s=${encodeURIComponent(sym)}&i=d`,'text');
@@ -37,4 +63,4 @@ for(const q of ['台股 大盤','美股 盤後','台積電']){
 if(!out.news.length){for(const u of ['https://feeds.feedburner.com/rsscna/finance','https://money.udn.com/rssfeed/news/1001/5591?ch=money']){const xml=await get(u,'text');if(xml)for(const m of xml.matchAll(/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>[\s\S]*?<link>([\s\S]*?)<\/link>/g)){out.news.push({title:m[1].trim(),url:m[2].trim(),date:'',topic:'財經'});if(out.news.length>=12)break}}}
 out.news=out.news.slice(0,12);
 await writeFile(new URL('../data.json',import.meta.url),JSON.stringify(out,null,1)+'\n');
-console.log('stocks',Object.keys(out.stocks).length,'us',Object.keys(out.us).length,'news',out.news.length,'errors',out.errors);
+console.log('chips',Object.keys(out.chips).length,out.chipsDate,'stocks',Object.keys(out.stocks).length,'us',Object.keys(out.us).length,'news',out.news.length,'errors',out.errors);

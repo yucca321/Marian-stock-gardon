@@ -36,6 +36,7 @@ a{color:#14406e}
 table,tbody,tr,td,th{display:block;width:100%}tr{padding:4px 0;border-bottom:1px solid #eef0f4}td,th{border:0;padding:2px 0;white-space:normal}
 th{font-size:12px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
+.post{font-size:13px;line-height:1.45}.post table{width:100%;border-collapse:collapse}.post td,.post th{padding:2px 4px;border-bottom:1px solid #e3e6ec;text-align:right}.post td:first-child,.post th:first-child{text-align:left}.post .judge{color:#5a6274}
 </style></head><body>
 <header><div class="cover"><div class="coverArtWrap"><svg viewBox="0 0 192 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><rect width="192" height="120" fill="#26305a"/><rect y="96" width="192" height="24" fill="#1e4634"/><polyline points="20,82 55,70 90,62 125,50 165,38" fill="none" stroke="#ffd43b" stroke-width="2"/><g fill="#f783ac"><rect x="30" y="70" width="7" height="12"/><rect x="80" y="58" width="7" height="12"/><rect x="130" y="46" width="7" height="12"/></g><g fill="#4dabf7"><rect x="55" y="66" width="7" height="12"/><rect x="105" y="54" width="7" height="12"/></g><rect x="60" y="36" width="22" height="38" fill="#6b4232"/><rect x="63" y="44" width="16" height="14" fill="#ffe3d3"/><polygon points="55,97 71,62 87,97" fill="#ffffff"/><rect x="112" y="38" width="20" height="10" fill="#22242c"/><rect x="113" y="45" width="18" height="14" fill="#ffd9b8"/><rect x="110" y="60" width="24" height="36" fill="#33507a"/><rect x="94" y="54" width="8" height="8" fill="#f783ac"/><text x="96" y="115" text-anchor="middle" font-size="7" fill="#f3c6dd" font-family="monospace" font-weight="bold">MUMU x MARIAN GARDEN</text></svg><canvas id="coverArt" width="192" height="120" role="img" aria-label="Q版穆穆與婚紗瑪麗安在投資花園牽手守護，背景有花與上升K線"></canvas></div><div class="coverText arch"><h1>穆穆與安的投資花園</h1>
 <p class="sub">Marian Investment Garden ・ 純 HTML5 ・ 公開盤後資料 ・ 點標題展開</p>
@@ -255,6 +256,7 @@ d.innerHTML=`<div class="dhead"><h2>${s.code} ${s.name}</h2><span class="hl">${v
 <div class="cond"><div><b>▲多方</b><br>${condLong.map((c,i)=>`<span class="tag ${i<s.long?'good':''}">${i<s.long?'✓':'·'}${c}</span>`).join('')}</div>
 <div><b>▼空方</b><br>${condShort.map((c,i)=>`<span class="tag ${i<s.short?'bad':''}">${i<s.short?'✓':'·'}${c}</span>`).join('')}</div></div>
 <canvas id="k" width="920" height="620"></canvas><div id="kmsg"><small>抓 TWSE 日K中…</small></div>
+<div id="post" class="post"><small>盤後籌碼/技術載入中…</small></div>
 <div class="kv"><span>籌碼 <b>${s.chips}</b></span><span>進場 <b class="hl">${s.entry}</b></span><span>停損 <b class="hlp">${s.stop}</b></span><span>目標 <b class="hlb">${s.target}</b></span></div>
 <p style="margin:4px 0">${trackBtn(s).replace('<button','<button id="detailTrackBtn" data-code="'+s.code+'"')} <button onclick="document.getElementById('detail').classList.remove('on')">收起</button></p>`;
 d.scrollIntoView({behavior:'smooth'});loadK(s)}
@@ -267,7 +269,7 @@ let r=await fetch(`https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=jso
 let j=await r.json();if(j.data)rows.push(...j.data)}
 rows=rows.map(a=>({d:a[0],v:num(a[1]),o:num(a[3]),h:num(a[4]),l:num(a[5]),c:num(a[6])})).filter(a=>isFinite(a.c)&&a.c>0);
 if(rows.length<30)throw new Error('no data');
-let moved=applyConditions(s,rows);drawK(s,rows);renderLists();renderTrack();if(moved)detail(s.code);
+let moved=applyConditions(s,rows);drawK(s,rows);loadPost(s,rows);renderLists();renderTrack();if(moved)detail(s.code);
 let last=rows[rows.length-1];
 msg.innerHTML=`<small>TWSE上市日K 近60根 ${rows[Math.max(0,rows.length-60)].d}–${last.d}・收${last.c}・量${Math.round(last.v/1000).toLocaleString()}張・日均線MA5/10/20/60・布林20/2σ・KD9・MACD12/26/9</small>`;
 }catch(e){let c=document.getElementById('k');if(c){let x=c.getContext('2d');x.clearRect(0,0,920,620);x.fillStyle='#5a6274';x.font='22px sans-serif';x.fillText('日K抓不到（上櫃或來源擋住），不畫假K',40,80)}
@@ -326,6 +328,71 @@ x.fillStyle=col;x.fillText(lab+' '+a[n-1].toFixed(2),L+6+(lab=='DEA'?86:0),520)}
 // date axis
 x.fillStyle='#5a6274';[0,Math.floor(n/2),n-1].forEach(i=>{let cx=L+step*i+step/2;x.fillText(rows[i].d,Math.min(cx-34,W-90),618)});
 }
+
+const fmtN=v=>v==null||!isFinite(v)?'—':Math.round(v).toLocaleString();
+const fmtS=v=>v==null||!isFinite(v)?'—':(v>0?'+':'')+Math.round(v).toLocaleString();
+async function fetchChipsClick(code){
+ // on-click public post-market: TWSE T86 + MI_MARGN, last ~12 trading days for streaks
+ let days=[];let d=new Date();
+ while(days.length<12){let ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  if(d.getDay()>0&&d.getDay()<6)days.push(ds); d.setDate(d.getDate()-1)}
+ let res=await Promise.all(days.map(async ds=>{try{let r=await fetch(`https://www.twse.com.tw/fund/T86?response=json&date=${ds}&selectType=ALLBUT0999`);let j=await r.json();
+  let row=(j.data||[]).find(a=>a[0]==code);return row?{date:ds,f:num(row[4])+num(row[7]),t:num(row[10]),dl:num(row[11]),tot:num(row[18])}:null}catch(e){return null}}));
+ res=res.filter(Boolean); if(!res.length)return null;
+ let streak=k=>{let s=0;for(let r of res){if(!r[k])break;if(s==0)s=r[k]>0?1:-1;else if((r[k]>0)==(s>0))s+=s>0?1:-1;else break}return s};
+ let c={...res[0],fStreak:streak('f'),tStreak:streak('t')};
+ try{let ds=res[0].date;let r=await fetch(`https://www.twse.com.tw/exchangeReport/MI_MARGN?response=json&date=${ds}&selectType=ALL`);let j=await r.json();
+  let row=(j.tables?.[1]?.data||[]).find(a=>a[0]==code);
+  if(row){c.margin=num(row[6]);c.marginChg=num(row[6])-num(row[5]);c.short=num(row[12]);c.shortChg=num(row[12])-num(row[11])}
+  // margin 5 trading days ago approx: use res[5] date
+  if(res[5]){let r2=await fetch(`https://www.twse.com.tw/exchangeReport/MI_MARGN?response=json&date=${res[5].date}&selectType=ALL`);let j2=await r2.json();
+   let row2=(j2.tables?.[1]?.data||[]).find(a=>a[0]==code);if(row2)c.margin5=num(row2[6])}
+ }catch(e){}
+ return c}
+async function loadPost(s,rows){
+ let el=document.getElementById('post');if(!el||!rows||rows.length<25)return;
+ let closes=rows.map(r=>r.c),n=rows.length,last=rows[n-1];
+ let ma=k=>sma(closes,k,n-1),ma5=ma(5),ma10=ma(10),ma20=ma(20),ma60=ma(60);
+ let sd=Math.sqrt(closes.slice(n-20,n).reduce((t,v)=>t+(v-ma20)**2,0)/20),bUp=ma20+2*sd,bLo=ma20-2*sd;
+ let K=50,D=50;rows.forEach((r,i)=>{let seg=rows.slice(Math.max(0,i-8),i+1),hh=Math.max(...seg.map(v=>v.h)),ll=Math.min(...seg.map(v=>v.l));let rsv=hh==ll?50:(r.c-ll)/(hh-ll)*100;K=2/3*K+1/3*rsv;D=2/3*D+1/3*K});
+ let e12=closes[0],e26=closes[0],dif=closes.map(v=>{e12+=(v-e12)*2/13;e26+=(v-e26)*2/27;return e12-e26});let d0=dif[0],dea=dif.map(v=>{d0+=(v-d0)*2/10;return d0});let hist=dif[n-1]-dea[n-1];
+ // weekly closes (last close per ISO-ish week chunk by date string week grouping approx: every 5 trading days from end)
+ let wk=[];for(let i=n-1;i>=0;i-=5)wk.unshift(closes[i]);let wma=k=>wk.length>=k?wk.slice(-k).reduce((a,b)=>a+b,0)/k:null;
+ let vol5=rows.slice(n-6,n-1).reduce((a,r)=>a+r.v,0)/5,volRatio=vol5?last.v/vol5:null;
+ let seg60=rows.slice(-60),hi60=Math.max(...seg60.map(r=>r.h)),lo60=Math.min(...seg60.map(r=>r.l)),pos60=hi60>lo60?(last.c-lo60)/(hi60-lo60)*100:null;
+ // volume profile POC 60d, 12 bins
+ let bins=Array(12).fill(0);seg60.forEach(r=>{let i=Math.min(11,Math.max(0,Math.floor((r.c-lo60)/(hi60-lo60||1)*12)));bins[i]+=r.v});
+ let pocI=bins.indexOf(Math.max(...bins)),bw=(hi60-lo60)/12,pocLo=lo60+pocI*bw,pocHi=pocLo+bw;
+ let chips=(window.dailyChips&&window.dailyChips[s.code])||null;
+ let render=c=>{
+  let est=v=>c&&v!=null?fmtS(v/1000*last.c/10000):'—'; // 張*價/10000=億 (v shares/1000=張)
+  let streakTxt=v=>!v?'—':(v>0?'連買'+v+'天':'連賣'+(-v)+'天');
+  let conds=[];
+  if(c&&c.f>0&&c.t>0)conds.push(`✓ <b>法人同買（外資+投信同日買超）</b><br><small>外資 ${fmtN(c.f)} 股・投信 ${fmtN(c.t)} 股</small>`);
+  if(last.c>ma20)conds.push(`✓ <b>站上布林中軌</b><br><small>收 ${last.c} vs 中軌 ${ma20.toFixed(2)}（上軌 ${bUp.toFixed(2)}）</small>`);
+  let price5=closes[n-6],chg5=price5?(last.c/price5-1)*100:null;
+  let mDiv=c&&c.margin!=null&&c.margin5!=null?`融資 ${fmtN(c.margin)}張（${fmtS(c.marginChg)}）・融券 ${fmtN(c.short)}張・融資背離（近5日）：${chg5>=0&&c.margin>c.margin5?'追價槓桿（價漲融資增）':chg5<0&&c.margin>c.margin5?'價跌融資增，籌碼亂':chg5>=0?'價漲融資退，籌碼穩':'融資退場'}，股價 ${chg5>=0?'+':''}${chg5?.toFixed(2)}%、融資餘額 ${fmtS(c.margin-c.margin5)} 張`:'融資融券：盤後資料待更新';
+  el.innerHTML=`${conds.join('<br>')}
+  <div><b>籌碼</b> <small>${c?c.date:''}・估算＝淨股數×收盤</small></div>
+  ${c?`<table><tr><th>法人</th><th>買賣超（張）</th><th>估算（億）</th><th>連買連賣</th></tr>
+  <tr><td>外資</td><td class="${c.f>=0?'up':'down'}">${fmtS(c.f/1000)}</td><td>${est(c.f)}</td><td>${streakTxt(c.fStreak)}</td></tr>
+  <tr><td>投信</td><td class="${c.t>=0?'up':'down'}">${fmtS(c.t/1000)}</td><td>${est(c.t)}</td><td>${streakTxt(c.tStreak)}</td></tr>
+  <tr><td>自營</td><td class="${c.dl>=0?'up':'down'}">${fmtS(c.dl/1000)}</td><td>${est(c.dl)}</td><td>—</td></tr>
+  <tr><td><b>合計</b></td><td class="${c.tot>=0?'up':'down'}"><b>${fmtS(c.tot/1000)}</b></td><td><b>${est(c.tot)}</b></td><td>估量${last.v?(Math.abs(c.tot)/last.v*100).toFixed(2):'—'}%</td></tr></table>
+  <div class="judge">${c.tot>0?'法人買超，籌碼偏多':'法人賣超，籌碼偏空'}${c.tStreak>=3?`；投信連買${c.tStreak}天認養，轉賣就走`:c.tStreak<=-3?`；投信連賣${-c.tStreak}天，避開`:''}。</div>
+  <div class="judge">${mDiv}</div>`:'<small>法人籌碼抓不到（上櫃/來源擋住），不編數字</small>'}
+  <div><b>技術</b></div>
+  <div>均線　5:${ma5?.toFixed(2)} 10:${ma10?.toFixed(2)} 20:${ma20?.toFixed(2)} 60:${ma60?ma60.toFixed(2):'資料不足'}<br><span class="judge">→ ${last.c>ma20?'站上月線，守月線':'跌破月線，反彈看月線壓力'}</span></div>
+  <div>布林　上${bUp.toFixed(2)} 中${ma20.toFixed(2)} 下${bLo.toFixed(2)} <span class="judge">→ ${last.c>bUp?'衝出上軌，不追高':last.c<bLo?'跌破下軌，跌深反彈看中軌':'軌道內，看中軌方向'}</span></div>
+  <div>KD/MACD　K${K.toFixed(2)} D${D.toFixed(2)} 柱${hist.toFixed(2)} <span class="judge">→ ${K>D&&hist>0?'同偏多':K<D&&hist<0?'同偏空':'訊號分歧，等確認'}</span></div>
+  <div>週線　週收${last.c} MA4:${wma(4)?.toFixed(2)} MA13:${wma(13)?wma(13).toFixed(2):'資料不足'}<br><span class="judge">→ ${wma(13)&&last.c>wma(13)?'週線偏多，守MA13':'週線盤整／轉折，看月線'}</span></div>
+  <div>量/位階　量比${volRatio?.toFixed(2)}倍 60日位置${pos60?.toFixed(2)}% <span class="judge">→ ${volRatio>2&&last.c<rows[n-2].c?'放量下跌，出貨警戒':volRatio>2?'放量上漲，追蹤續強':'量能平穩'}</span></div>
+  <div>量密集　POC ${pocLo.toFixed(0)}～${pocHi.toFixed(0)} 支撐${(pocLo-bw).toFixed(0)}～${pocLo.toFixed(0)} 壓力${pocHi.toFixed(0)}～${(pocHi+bw).toFixed(0)}<br><span class="judge">→ 回檔看支撐、反彈到壓力減</span></div>`;
+ };
+ render(chips);
+ if(!chips){try{let c=await fetchChipsClick(s.code);if(c)render(c)}catch(e){}}
+}
+
 function seasonJudge(){let v=parseFloat(document.getElementById('mtd').value||0);let avg=2.18;let left=(avg-v).toFixed(2);
 document.getElementById('seasonOut').innerHTML=v>=avg?`<span class="hlp">已漲${v}% ≥ 平均${avg}% → 預期已兌現，不宜追高；等回檔守住再做反彈</span>`:`<span class="hl">已漲${v}% ＜ 平均${avg}%，季節落後約${left}個百分點 → 跌深反彈空間在，但環境未轉多，只等回檔守住做反彈，仍設停損</span>`}
 seasonJudge();
@@ -375,7 +442,7 @@ P(38,110,116,8,'rgba(20,26,46,.88)');x.fillStyle='#f3c6dd';x.font='bold 7px mono
 async function loadDaily(){try{let r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw 0;let d=await r.json();
  let when=new Date(d.updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
  document.getElementById('upd').textContent='每日自動更新：平日 07:30／16:30（台北）・資料更新 '+when+(d.errors&&d.errors.length?'・部分來源暫缺，保留快照':'');
- if(d.stocks)stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg}});
+ window.dailyChips=d.chips||{};window.dailyDate=d.chipsDate||'';if(d.stocks)stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg}});
  renderLists();renderTrack();
  if(d.us&&Object.keys(d.us).length){document.getElementById('usTitle').textContent=' 美股收盤（每日更新）';
   document.getElementById('usLive').innerHTML='<table>'+Object.entries(d.us).map(([k,v])=>`<tr><th>${k}</th><td>${v.close??'—'}</td><td class="${v.chg>=0?'up':'down'}">${v.chg==null?'':(v.chg>0?'+':'')+v.chg+'%'}</td><td><small>${v.date||''}</small></td></tr>`).join('')+'</table>'}
