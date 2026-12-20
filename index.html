@@ -232,6 +232,7 @@ const methods=[
 [" 法人初夜・投信","投信久未買突然買超，公開盤後篩選",["3035","3702"],["2344"]],
 [" 融資背離／券資比","價跌融資增=籌碼亂；高券資比留意回補",["6669"],["2344","6213"]],
 [" 朱家泓破線","跌破月線/週線空頭避開，站回才看",["2454"],["2344","2408","2327"]],
+[" 小哥天花板／地板","月線乖離95%天花板、5%地板；跌破地板＋量>20日均量2倍搶反彈（分10等份、買黑不買紅、3天有賺就跑）；碰天花板不追高、減碼不放空防軋",["2344","2408","2330"],["2317","6669"]],
 [" 穆穆＋安多空公式","短壓力+轉弱+拉高=短空；短支撐+轉強+殺低=搶反彈",["2317","2382"],["6213","2408"]]];
 document.getElementById('methodList').innerHTML=methods.map(m=>`<div class="card fold"><button class="head" onclick="fold(this)"><span>${m[0]}</span><span class="arrow">▶</span></button><div class="body"><p>${m[1]}</p><h3>▲ 多方選股</h3><div class="grid">${[...new Set([...m[2],...m[3]])].map(byCode).filter(s=>sideOf(s)=='long').map(card).join('')||'<small>條件變動後目前無多方</small>'}</div><h3>▼ 空方／避開</h3><div class="grid">${[...new Set([...m[2],...m[3]])].map(byCode).filter(s=>sideOf(s)=='short').map(card).join('')||'<small>條件變動後目前無空方</small>'}</div></div></div>`).join('');document.querySelectorAll('#methodList .fold').forEach((e,i)=>{if(openIdx.includes(i))e.classList.add('open')})}
 renderLists();
@@ -253,6 +254,7 @@ const condShort=["跌破月線","法人連賣","週線空頭","融資背離","MA
 function detail(code){let s=byCode(code);let d=document.getElementById('detail');d.classList.add('on');
 let verdict=s.long>=6?'偏多':s.short>=5?'偏空/避開':'中性等訊號';
 d.innerHTML=`<div class="dhead"><h2>${s.code} ${s.name}</h2><span class="hl">${verdict}</span><span>多 <b class="hlp">${s.long}/10</b> 空 <b class="hlb">${s.short}/10</b></span>${s.price?`<span><b>${s.price}</b> <span class="${s.chg>=0?'up':'down'}">${s.chg>0?'+':''}${s.chg}%</span></span>`:''}<span>${s.tags.map(t=>`<span class="tag ${s.short>s.long?'bad':'good'}">${t}</span>`).join('')}</span></div>
+<div id="maBar" class="kv" style="font-weight:700"><span>日均線 MA5/10/20/60 載入中…</span></div>
 <div class="cond"><div><b>▲多方</b><br>${condLong.map((c,i)=>`<span class="tag ${i<s.long?'good':''}">${i<s.long?'✓':'·'}${c}</span>`).join('')}</div>
 <div><b>▼空方</b><br>${condShort.map((c,i)=>`<span class="tag ${i<s.short?'bad':''}">${i<s.short?'✓':'·'}${c}</span>`).join('')}</div></div>
 <canvas id="k" width="920" height="620"></canvas><div id="kmsg"><small>抓 TWSE 日K中…</small></div>
@@ -271,8 +273,14 @@ rows=rows.map(a=>({d:a[0],v:num(a[1]),o:num(a[3]),h:num(a[4]),l:num(a[5]),c:num(
 if(rows.length<30)throw new Error('no data');
 let moved=applyConditions(s,rows);drawK(s,rows);loadPost(s,rows);renderLists();renderTrack();if(moved)detail(s.code);
 let last=rows[rows.length-1];
+let _cl=rows.map(r=>r.c),_n=rows.length,_ma=k=>sma(_cl,k,_n-1),_m5=_ma(5),_m10=_ma(10),_m20=_ma(20),_m60=_ma(60);
+let _dev=_cl.map((v,i)=>i>=19?(v-sma(_cl,20,i))/sma(_cl,20,i):null).filter(v=>v!=null);
+let _pos=_dev.filter(v=>v>0).sort((a,b)=>a-b),_neg=_dev.filter(v=>v<0).sort((a,b)=>a-b);
+let _ceil=_pos.length?_m20*(1+_pos[Math.floor(_pos.length*.95)]):null,_floor=_neg.length?_m20*(1+_neg[Math.floor(_neg.length*.05)]):null;
+let _mb=document.getElementById('maBar');if(_mb)_mb.innerHTML=`<span>日均線</span><span>MA5 <b>${_m5?.toFixed(2)}</b></span><span>MA10 <b>${_m10?.toFixed(2)}</b></span><span>MA20月線 <b class="hl">${_m20?.toFixed(2)}</b></span><span>MA60季線 <b>${_m60?_m60.toFixed(2):'資料不足'}</b></span><span>乖離月線 <b>${((last.c/_m20-1)*100).toFixed(2)}%</b></span><span>天花板 <b class="hlp">${_ceil?.toFixed(2)}</b></span><span>地板 <b class="hlb">${_floor?.toFixed(2)}</b></span><span class="judge">${_floor&&last.c<=_floor?'跌破地板：爆量才搶反彈':_ceil&&last.c>=_ceil?'碰天花板：不追高、減碼':last.c>_m20?'站上月線，守月線':'月線下，反彈看月線壓力'}</span>`;
 msg.innerHTML=`<small>TWSE上市日K 近60根 ${rows[Math.max(0,rows.length-60)].d}–${last.d}・收${last.c}・量${Math.round(last.v/1000).toLocaleString()}張・日均線MA5/10/20/60・布林20/2σ・KD9・MACD12/26/9</small>`;
 }catch(e){let c=document.getElementById('k');if(c){let x=c.getContext('2d');x.clearRect(0,0,920,620);x.fillStyle='#5a6274';x.font='22px sans-serif';x.fillText('日K抓不到（上櫃或來源擋住），不畫假K',40,80)}
+let _mb2=document.getElementById('maBar');if(_mb2)_mb2.innerHTML='<span>日均線 MA5/10/20/60：公開日K抓不到，數值待盤後更新，不編數字</span>';
 if(msg)msg.innerHTML=`<small>快照 ${s.price||'—'} ${s.chg||0}%（12/18）；日K待公開資料，不以假圖充數。</small>`}}
 function sma(a,n,i){if(i<n-1)return null;let t=0;for(let k=i-n+1;k<=i;k++)t+=a[k];return t/n}
 function drawK(s,allRows){let c=document.getElementById('k');if(!c)return;let x=c.getContext('2d'),W=920,H=620,L=64,R=14;
