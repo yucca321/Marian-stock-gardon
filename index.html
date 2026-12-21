@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.21-1110"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.21-1110">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.21-1120"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.21-1120">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -213,7 +213,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.21-1110（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.21-1120（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -246,12 +246,16 @@ S("00918","大華優利高填息30",0,0,3,3,["ETF填息觀察","12月已除息�
 S("006208","富邦台50",0,0,3,3,["ETF填息A備選","市值型"],"台積電權重約六成","公告後評估","失效條件見ETF填息","填息先出一半"),
 S("3045","台灣大",0,0,3,3,["ETF填息B成分","00713成分"],"被動買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
 S("1216","統一",0,0,3,3,["ETF填息B成分","00713成分"],"被動買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
-S("2891","第一金",0,0,3,3,["ETF填息B成分","00713成分"],"被動買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
+S("2892","第一金",0,0,3,3,["ETF填息B成分","00713成分"],"被動買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
 S("2912","統一超",0,0,3,3,["ETF填息B成分","00713成分"],"被動買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
 S("4904","遠傳",0,0,3,3,["ETF填息B成分","00713成分"],"被動買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
 S("3260","威剛",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
 S("2376","技嘉",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
-S("2451","創見",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出")];
+S("2451","創見",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
+S("3036","文曄",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
+S("2548","華固",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
+S("2851","中再保",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
+S("8926","台汽電",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出")];
 const byCode=c=>stocks.find(x=>x.code==c)||S(c,"追蹤中",0,0,0,0,["待公開資料更新"],"待更新","-","-","-");
 const sideOf=s=>s.short>s.long?'short':'long';
 function applyConditions(s,rows){if(!rows||rows.length<30)return false;let closes=rows.map(r=>r.c),n=rows.length,last=rows[n-1],prev=rows[n-2];
@@ -290,7 +294,7 @@ const methods=[
 [" 朱家泓破線","跌破月線/週線空頭避開，站回才看",["2454"],["2344","2408","2327"]],
 [" 小哥天花板／地板","月線乖離95%天花板、5%地板；跌破地板＋量>20日均量2倍搶反彈（分10等份、買黑不買紅、3天有賺就跑）；碰天花板不追高、減碼不放空防軋",["2344","2408","2330"],["2317","6669"]],
 [" 穆穆＋安多空公式","短壓力+轉弱+拉高=短空；短支撐+轉強+殺低=搶反彈",["2317","2382"],["6213","2408"]],
-[" ETF填息（B成分權值股）","等1月公告觸發：多檔ETF同週除息/換股被動買盤，成分依重疊權重排序（權重待公告與持股快照更新）；條件距除息5-15天或貼息<息值、配息率≥1.5%、近8次填息率≥75%中位數≤15天、站上月線乖離<5%、量增1.2倍、折溢價±1%內、大盤不弱。12月這波只觀察不追尾巴",["3045","1216","2891","2912","4904","3702","3035","3260","2376","2451"],["00919","00713","00918"]]];
+[" ETF填息（B成分權值股）","等1月公告觸發：多檔ETF同週除息/換股被動買盤，成分依重疊權重排序（權重待公告與持股快照更新）；條件距除息5-15天或貼息<息值、配息率≥1.5%、近8次填息率≥75%中位數≤15天、站上月線乖離<5%、量增1.2倍、折溢價±1%內、大盤不弱。12月這波只觀察不追尾巴",["3045","1216","2892","2912","4904","3702","3036","3260","2376","2451","2548","2851","8926"],["00919","00713","00918"]]];
 {let votes={};methods.forEach(m=>{[...new Set([...m[2],...m[3]])].forEach(c=>{votes[c]=(votes[c]||0)+1})});
 let ranked=Object.entries(votes).map(([c,v])=>({s:byCode(c),v})).filter(x=>x.s).sort((a,b)=>b.v-a.v);
 let vcard=x=>card(x.s).replace('</div>','<br><small>'+x.v+' 個方法選中</small></div>');
@@ -622,8 +626,8 @@ window.FUTLEVELS.res.forEach(a=>line(a[0],a[1],'#e03131'));window.FUTLEVELS.sup.
 }
 drawFutK();
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.21-1110')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.21-1110');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.21-1110',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.21-1120')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.21-1120');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.21-1120',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 
