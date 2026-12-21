@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-0045"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-0045">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-0100"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-0100">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -117,12 +117,12 @@ th{font-size:12px}}
 <div class="card futLive" id="futLiveCard" aria-live="polite">
 <div class="futLiveTop"><b>台指期近一・夜盤／盤中價格</b><span class="futFresh" id="futLiveFresh">載入中…</span></div>
 <div class="futLivePrice" id="futLivePrice">價格載入中…</div>
-<div class="futLiveMeta" id="futLiveMeta">資料時間 <span class="t">載入中…</span> 台北・來源 intraday.json（台指期近一來源：夜盤鉅亨公開報價優先、玩股網 WTXP&／期交所備援；日盤期交所優先，GitHub Actions 每5分鐘）・延遲計算中</div>
+<div class="futLiveMeta" id="futLiveMeta">資料時間 <span class="t">載入中…</span> 台北・來源 intraday.json（台指期近一來源：夜盤鉅亨公開報價優先、玩股網 WTXP&／期交所備援；日盤期交所優先，頁面直接抓鉅亨公開報價每60秒，intraday.json備援）・延遲計算中</div>
 <div class="futLiveNote" id="futLiveNote">抓不到時會標明停在最後資料時間，不假裝即時、不編數字。頁面版本時間不是資料時間。</div><div class="card" id="wantgooRef"><b>玩股網期權參考（公開頁面・點開看）</b><br><small>挑能轉判斷的：<a href="https://www.wantgoo.com/futures" target="_blank" rel="noopener">期權總覽：三大法人期貨未平倉・選擇權P/C比・周選擇權支撐壓力・CDP/三關價/Pivot ↗</a>（來源玩股網，數值JS即時載入、伺服器抓取常被擋，故只放連結不編數字；花園樞紐/支撐壓力已用公開盤後資料計算）。捨：付費/會員文章、需登入自選、抓不到值的即時五檔。</small></div>
 </div>
 <div class="card"><b>台指期近一（1月）・日盤圖／夜盤圖</b>
 <div><button type="button" id="futDayBtn" onclick="showFutChart('day')">日盤圖</button> <button type="button" id="futNightBtn" onclick="showFutChart('night')">夜盤圖</button> <small id="futChartAuto">依台北時段自動顯示：日盤08:45–13:45顯示日盤圖、夜盤15:00–05:00顯示夜盤圖，也可手動切換。</small></div>
-<div class="legend"><span><i></i>壓力（紅）</span><span class="sup"><i></i>支撐（藍）</span><span>數值在右邊</span></div>
+<div class="legend"><span><i></i>壓力（紅）</span><span class="sup"><i></i>支撐（藍）</span><span id="futZone">位置判斷載入中…</span></div>
 <div id="futDayPanel"><b>日盤圖（台指期近一）</b><canvas id="futKDay" width="760" height="560" role="img" aria-label="台指期近一日盤圖，紅線壓力藍線支撐"></canvas><small id="futKMetaDay">日盤來源：期交所MIS TXF優先、鉅亨/玩股網WTXP&備援；載入中…</small></div>
 <div id="futNightPanel"><b>夜盤圖（台指期近一盤後）</b><canvas id="futKNight" width="760" height="560" role="img" aria-label="台指期近一夜盤圖，紅線壓力藍線支撐"></canvas><small id="futKMetaNight">夜盤來源：鉅亨台指期近一公開報價優先、玩股網WTXP&/期交所備援；載入中…</small></div>
 <small id="futKMeta" style="display:none"></small>
@@ -230,7 +230,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-0045（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-0100（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -606,7 +606,7 @@ function renderFutLive(d,fetchErr){
  let priceEl=document.getElementById('futLivePrice'),metaEl=document.getElementById('futLiveMeta'),noteEl=document.getElementById('futLiveNote'),freshEl=document.getElementById('futLiveFresh');
  if(!priceEl||!metaEl)return;
  if(!d||!d.updatedAt){priceEl.textContent='台指期近一價格暫缺（抓不到資料）';
-  metaEl.innerHTML='資料時間 <span class="t">抓不到</span> 台北・來源 intraday.json（台指期近一來源：夜盤鉅亨公開報價優先、玩股網 WTXP&／期交所備援；日盤期交所優先，GitHub Actions 每5分鐘）・延遲不明';
+  metaEl.innerHTML='資料時間 <span class="t">抓不到</span> 台北・來源 intraday.json（台指期近一來源：夜盤鉅亨公開報價優先、玩股網 WTXP&／期交所備援；日盤期交所優先，頁面直接抓鉅亨公開報價每60秒，intraday.json備援）・延遲不明';
   if(noteEl)noteEl.textContent='目前抓不到 intraday.json，每5分鐘自動重試；不編數字、不假裝即時。';
   if(freshEl){freshEl.textContent='抓不到・重試中';freshEl.className='futFresh stale'}return}
  let f0=d.futures;let when=fmtTP((f0&&f0.dataTime)||d.updatedAt),delay=futDelay((f0&&f0.dataTime)||d.updatedAt),stale=delay>15;
@@ -633,7 +633,7 @@ async function loadIntraday(){
   let bar=document.getElementById('liveBar');
   try{
     let r=await fetch('intraday.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
-    let d=await r.json();window.LIVE=d;window._futFetchErr=false;renderFutLive(d,false);
+    let d=await r.json();if(window.LIVE&&window.LIVE.futures&&window.LIVE.futures.dataTime&&(!d.futures||!d.futures.dataTime||new Date(window.LIVE.futures.dataTime)>new Date(d.futures.dataTime))){d.futures=window.LIVE.futures;d.updatedAt=window.LIVE.updatedAt;d.session=window.LIVE.session;d.source=window.LIVE.source}window.LIVE=d;window._futFetchErr=false;renderFutLive(d,false);updateFutZone(d.futures?d.futures.price:null);
     let when=fmtTP(d.updatedAt);
     let stale=(Date.now()-new Date(d.updatedAt))>15*60000;
     // stocks: price/chg/volume, then re-render screening+tracking (post-market chip conditions unchanged)
@@ -669,7 +669,29 @@ async function loadIntraday(){
     }
   }catch(e){window._futFetchErr=true;renderFutLive(window.LIVE,true);if(bar)bar.innerHTML='<small>盤中／夜盤資料暫時抓不到'+(window.LIVE&&window.LIVE.updatedAt?'，資料停在 <b>'+fmtTP(window.LIVE.updatedAt)+'</b> 台北（延遲約'+futDelay(window.LIVE.updatedAt)+'分鐘）':'')+'，保留最後值與盤後判讀，不編數字。日盤08:45–13:45、夜盤15:00–05:00每5分鐘自動重試。</small>'}
 }
-loadIntraday();
+
+function updateFutZone(price){let el=document.getElementById('futZone');if(!el)return;if(price==null||!window.FUTLEVELS){el.textContent='紅線壓力區・藍線支撐區';return}
+ let res=window.FUTLEVELS.res.map(a=>a[0]).filter(v=>v>=price).sort((a,b)=>a-b)[0];
+ let sup=window.FUTLEVELS.sup.map(a=>a[0]).filter(v=>v<=price).sort((a,b)=>b-a)[0];
+ let dr=res!=null?res-price:1e9,ds=sup!=null?price-sup:1e9;
+ el.innerHTML=dr<=150?'<b style="color:#e03131">目前靠近壓力區（紅線）</b>':ds<=150?'<b style="color:#1971c2">目前靠近支撐區（藍線）</b>':'目前在支撐與壓力之間（紅線壓力・藍線支撐）';}
+// Direct browser fetch: Cnyes public quote allows CORS (verified 2026-12-22), so page does not depend on GitHub Actions schedule.
+async function loadCnyesDirect(){try{
+ let r=await fetch('https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES',{cache:'no-store'});if(!r.ok)throw 0;
+ let j=await r.json(),q=(j.data||[])[0];if(!q||!(+q['6']>10000))throw 0;
+ let epoch=+q['200007'],dataTime=epoch?new Date(epoch*1000).toISOString():new Date().toISOString();
+ let tp=tpNow(),m=tp.getHours()*60+tp.getMinutes(),sess=(m>=900||m<=300)?'night':'day';
+ let f={name:'台指期近一',code:'TXF',contract:'TXF',price:+q['6'],prev:+q['21']||null,chg:+q['56'],chgPoints:+q['11'],open:+q['19'],high:+q['12'],low:+q['13'],volume:+q['800001']||null,time:new Date(dataTime).toLocaleTimeString('en-GB',{timeZone:'Asia/Taipei',hour12:false}),dataTime,session:sess,source:'鉅亨網台指期近一公開報價（Refinitiv）'+(sess==='night'?'（夜盤）':'')+'・頁面直接抓取'};
+ let prev=window.LIVE||{};
+ if(prev.futures&&prev.futures.dataTime&&new Date(prev.futures.dataTime)>new Date(dataTime))return;
+ let d={...prev,updatedAt:dataTime,session:sess,source:f.source,futures:f,errors:[]};
+ if(d.index&&d.index.price)d.basis=Math.round(f.price-d.index.price);
+ window.LIVE=d;window._futFetchErr=false;renderFutLive(d,false);updateFutZone(f.price);
+ let bar=document.getElementById('liveBar');if(bar)bar.innerHTML=`<small>${sess==='night'?'夜盤資料':'盤中資料'} <b>${fmtTP(dataTime)}</b>（台北・來源 ${f.source}・頁面每60秒直接更新，不等排程）<br>台指期近一${sess==='night'?'夜盤':''} <b>${f.price.toLocaleString()}</b>（成交 ${f.time}） <span class="${f.chg>=0?'up':'down'}">${f.chg>0?'+':''}${f.chg}%</span>${d.basis!=null?'・基差 <b>'+(d.basis>0?'+':'')+d.basis+'</b>':''}<br>盤後籌碼維持每日更新。</small>`;
+ if(window.FUTK&&window.FUTK.length){let md=new Date(dataTime).toLocaleDateString('en-US',{timeZone:'Asia/Taipei',month:'2-digit',day:'2-digit'});let rows=window.FUTK.slice();let candle=[md,Math.round(f.open||f.price),Math.round(f.high||f.price),Math.round(f.low||f.price),Math.round(f.price)];if(rows[rows.length-1][0]===md)rows[rows.length-1]=candle;else rows.push(candle);window.FUTK=rows.slice(-22);drawFutK();futKMeta(f.source,fmtTP(dataTime))}
+}catch(e){/* keep intraday.json fallback, renderFutLive already labels stale */}}
+loadIntraday();loadCnyesDirect();
+setInterval(()=>{if(!document.hidden)loadCnyesDirect()},60*1000);
 setInterval(()=>{if(!document.hidden&&inTrading())loadIntraday()},5*60*1000);
 setInterval(()=>{if(window.LIVE)renderFutLive(window.LIVE,window._futFetchErr)},60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&inTrading())loadIntraday()});
@@ -686,8 +708,8 @@ x.strokeStyle='#eef0f4';x.fillStyle='#6b7280';for(let v=Math.ceil(lo/1000)*1000;
 let step=pw/rows.length,bw=Math.max(8,step*0.55);
 rows.forEach((r,i)=>{let cx=L+step*i+step/2,up=r[4]>=r[1],col=up?'#e03131':'#1971c2';x.strokeStyle=col;x.fillStyle=col;x.lineWidth=2;x.beginPath();x.moveTo(cx,Y(r[2]));x.lineTo(cx,Y(r[3]));x.stroke();let y1=Y(Math.max(r[1],r[4])),y2=Y(Math.min(r[1],r[4]));x.fillRect(cx-bw/2,y1,bw,Math.max(3,y2-y1));
 if(i%5==0||i==rows.length-1){x.fillStyle='#6b7280';x.font='20px sans-serif';x.fillText(r[0],cx-24,H-16);x.font='22px sans-serif'}});
-function line(v,label,col){let y=Y(v);x.strokeStyle=col;x.lineWidth=3;x.setLineDash([10,6]);x.beginPath();x.moveTo(L,y);x.lineTo(L+pw,y);x.stroke();x.setLineDash([]);x.fillStyle=col;x.font='bold 23px sans-serif';x.fillText(v.toLocaleString(),L+pw+8,y);if(label){x.font='19px sans-serif';x.fillText(label,L+pw+8,y+24)}}
-window.FUTLEVELS.res.forEach(a=>line(a[0],a[1],'#e03131'));window.FUTLEVELS.sup.forEach(a=>line(a[0],a[1],'#1971c2'));
+function line(v,label,col,zone){let y=Y(v);x.strokeStyle=col;x.lineWidth=3;x.setLineDash([10,6]);x.beginPath();x.moveTo(L,y);x.lineTo(L+pw,y);x.stroke();x.setLineDash([]);x.fillStyle=col;x.font='bold 22px sans-serif';x.fillText(zone,L+pw+8,y)}
+window.FUTLEVELS.res.forEach(a=>line(a[0],a[1],'#e03131','壓力'));window.FUTLEVELS.sup.forEach(a=>line(a[0],a[1],'#1971c2','支撐'));updateFutZone(window.LIVE&&window.LIVE.futures?window.LIVE.futures.price:null);
 }
 try{let _lg=JSON.parse(localStorage.getItem('marianFutK')||'null');if(_lg&&_lg.rows&&_lg.rows.length>5){window.FUTK=_lg.rows;window._dailyUpdatedAt=_lg.updatedAt;drawFutK();futKMeta(_lg.src||'上次載入的每日資料',fmtTP(_lg.updatedAt))}else drawFutK()}catch(e){drawFutK()}
 
@@ -716,8 +738,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-0045')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-0045');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.22-0045',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-0100')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-0100');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.22-0100',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 
