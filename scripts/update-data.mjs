@@ -1,12 +1,12 @@
 
 // Daily public-data updater (no AI). Partial failures -> null, never fabricated.
-import {writeFile} from 'node:fs/promises';
+import {writeFile,readFile} from 'node:fs/promises';
 const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite(n)?n:null};
 async function get(url,type='json'){try{const r=await fetch(url,{headers:{'user-agent':'marian-garden/1.0'},signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error(r.status);return type==='json'?await r.json():await r.text()}catch(e){console.error(url,e.message);return null}}
-const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/CoinGecko/GoogleNewsRSS',stocks:{},chips:{},chipsDate:null,us:{},crypto:{},news:[],futuresK:[],market:null,etfDividend:null,errors:[]};
+const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/CoinGecko/GoogleNewsRSS',stocks:{},stocksDate:null,screenDate:null,chips:{},chipsDate:null,us:{},crypto:{},news:[],futuresK:[],market:null,etfDividend:null,errors:[]};
 // TWSE all listed
 let j=await get('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL');
-if(Array.isArray(j))for(const r of j){const c=num(r.ClosingPrice),o=num(r.OpeningPrice);if(r.Code&&c)out.stocks[r.Code]={name:r.Name,price:c,chg:o?+((c/o-1)*100).toFixed(2):null,volume:num(r.TradeVolume)}}
+if(Array.isArray(j))for(const r of j){const c=num(r.ClosingPrice),o=num(r.OpeningPrice);const dm=String(r.Date||'').match(/^(\d{3,4})(\d{2})(\d{2})$/);if(dm){const y=+dm[1]<1000?+dm[1]+1911:+dm[1];const ds=`${y}${dm[2]}${dm[3]}`;if(!out.stocksDate||ds>out.stocksDate)out.stocksDate=ds}if(r.Code&&c)out.stocks[r.Code]={name:r.Name,price:c,chg:o?+((c/o-1)*100).toFixed(2):null,volume:num(r.TradeVolume)}}
 else out.errors.push('TWSE STOCK_DAY_ALL');
 // TPEx mainboard quotes
 let t=await get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes');
@@ -100,5 +100,22 @@ out.news=out.news.slice(0,12);
   const dense14=j.filter(r=>/^00/.test(r.Code||'')&&roc(r.Date)&&diff(roc(r.Date))>=0&&diff(roc(r.Date))<=14).length;
   out.etfDividend={source:'TWSE TWT48U_ALL 除權除息預告表',calendar:cal,dense14};
  }else out.errors.push('TWSE TWT48U_ALL')}
+out.screenDate=out.chipsDate||out.stocksDate;
+// STOCK_DAY_ALL can lag a trading day (seen 2026-12-22: prices still 12/18 while chips/market 12/21).
+// Overlay screened-universe prices from TWSE MIS (last close at night) so screening shows latest day.
+if(out.chipsDate&&(!out.stocksDate||out.stocksDate<out.chipsDate)){
+ try{const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const codes=[...new Set([...html.matchAll(/S\("([0-9A-Z]{4,6})"/g)].map(m=>m[1]))];
+  const ex=codes.flatMap(c=>[`tse_${c}.tw`,`otc_${c}.tw`]);
+  const mj=await get(`https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=${ex.join('|')}&json=1&delay=0`);
+  let n=0;for(const m of mj?.msgArray||[]){const price=num(m.z)??num(m.trade?.z);const prev=num(m.y);if(m.c&&price){out.stocks[m.c]={name:m.n||out.stocks[m.c]?.name,price,chg:prev?+((price/prev-1)*100).toFixed(2):null,volume:num(m.v)!=null?num(m.v)*1000:null};n++}}
+  if(n)out.stocksDate=out.chipsDate;else out.errors.push('MIS price overlay empty');
+ }catch(e){out.errors.push('MIS price overlay '+e.message)}}
+// Never let a failed fetch erase previously good news/us/crypto
+try{const old=JSON.parse(await readFile(new URL('../data.json',import.meta.url),'utf8'));
+ if(!out.news.length&&old.news?.length)out.news=old.news;
+ if(!Object.keys(out.us).length&&old.us)out.us=old.us;
+ if(!out.crypto.BTC&&old.crypto)out.crypto=old.crypto;
+}catch(e){}
 await writeFile(new URL('../data.json',import.meta.url),JSON.stringify(out,null,1)+'\n');
 console.log('chips',Object.keys(out.chips).length,out.chipsDate,'stocks',Object.keys(out.stocks).length,'us',Object.keys(out.us).length,'news',out.news.length,'errors',out.errors);

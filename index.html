@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-0200"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-0200">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-0240"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-0240">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -96,7 +96,7 @@ th{font-size:12px}}
 </table><p><small>規則：機率高≠還能追。已漲≥平均漲幅→預期報酬已兌現，不宜追高；已漲＜平均且回看守住→才偏多。</small></p>
 </div></div>
 <div class="card fold"><button class="head" onclick="fold(this)"><span> 安的多空 Top5（中性偏多：多方回檔守支撐、空方為避開/反彈空）</span><span class="arrow">▶</span></button><div class="body">
-<h3>▲ 多方 Top5</h3><div class="grid" id="topLong"></div>
+<small class="screenMeta">選股載入中…</small><h3>▲ 多方 Top5</h3><div class="grid" id="topLong"></div>
 <h3>▼ 空方／避開 Top5</h3><div class="grid" id="topShort"></div>
 <p><small>點個股一頁看完。</small></p></div></div>
 </section>
@@ -172,7 +172,7 @@ th{font-size:12px}}
 </div></div>
 </section>
 
-<section id="methods"><div id="methodList"></div>
+<section id="methods"><div class="card"><small class="screenMeta">選股載入中…</small></div><div id="methodList"></div>
 <div class="card"><small> 每個方法只留能產出多方/空方名單的公開條件；產不出判斷的資料已捨棄。</small></div>
 </section>
 
@@ -180,7 +180,7 @@ th{font-size:12px}}
 <div class="card fold open"><button class="head" onclick="fold(this)"><span> 我的追蹤</span><span class="arrow">▶</span></button><div class="body">
 <p><input id="addCode" placeholder="代號如 2330"> <button onclick="addTrack()">＋加入追蹤</button>
 <select id="sortSel" onchange="renderTrack()"><option value="code">依代號</option><option value="chgAsc">漲跌低→高</option><option value="chgDesc">漲跌高→低</option><option value="long">多方分數</option></select></p>
-<p><small>條件變動自動轉組：多方分數≥空方歸多方，空方＞多方歸空方；選股與追蹤同步。存在這台裝置 localStorage，不上傳。預設含影片 17 檔觀察（12/18 快照）。</small></p>
+<p><small>條件變動自動轉組：多方分數≥空方歸多方，空方＞多方歸空方；選股與追蹤同步。存在這台裝置 localStorage，不上傳。預設觀察 17 檔。</small></p>
 </div></div>
 <div class="card fold open"><button class="head" onclick="fold(this)"><span>▲ 多方追蹤 <span id="longCount"></span></span><span class="arrow">▶</span></button><div class="body"><div class="grid" id="trackLong"></div></div></div>
 <div class="card fold open"><button class="head" onclick="fold(this)"><span>▼ 空方追蹤 <span id="shortCount"></span></span><span class="arrow">▶</span></button><div class="body"><div class="grid" id="trackShort"></div></div></div>
@@ -210,7 +210,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-0200（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-0240（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -576,7 +576,10 @@ function futKNightMeta(when){drawFutK()}
 async function loadDaily(){try{let r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;let d=await r.json();if(!window._dailyUpdatedAt||new Date(d.updatedAt)>=new Date(window._dailyUpdatedAt)){window._dailyUpdatedAt=d.updatedAt;if(d.futuresK&&d.futuresK.length>5){window.FUTK=d.futuresK;drawFutK();futKMeta('Yahoo TWII日K＋基差約320（data.json每日更新）',fmtTP(d.updatedAt));try{localStorage.setItem('marianFutK',JSON.stringify({rows:d.futuresK,updatedAt:d.updatedAt,src:'Yahoo TWII日K＋基差約320（data.json每日更新）'}))}catch(e){}}} if(d.market){window._market=d.market;renderJudge(d.market)}
  let when=new Date(d.updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
  document.getElementById('upd').textContent=when;
- window.dailyChips=d.chips||{};window.dailyDate=d.chipsDate||'';if(d.stocks)stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg}});
+ window.dailyChips=d.chips||{};window.dailyDate=d.chipsDate||'';
+ let sd=String(d.screenDate||d.chipsDate||'');let sdTxt=sd.length==8?sd.slice(0,4)+'-'+sd.slice(4,6)+'-'+sd.slice(6):sd;
+ document.querySelectorAll('.screenMeta').forEach(e=>e.textContent='選股 '+sdTxt+'・'+fmtTP(d.updatedAt).slice(11,16));
+ if(d.stocks&&(!window._pxAt||new Date(d.updatedAt)>=new Date(window._pxAt))){window._pxAt=d.updatedAt;stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg}})}
  renderLists();renderTrack();renderEtf(d.etfDividend);
  if(d.us&&Object.keys(d.us).length){document.getElementById('usTitle').textContent=' 美股收盤（每日更新）';
   document.getElementById('usLive').innerHTML='<table>'+Object.entries(d.us).map(([k,v])=>`<tr><th>${k}</th><td>${v.close??'—'}</td><td class="${v.chg>=0?'up':'down'}">${v.chg==null?'':(v.chg>0?'+':'')+v.chg+'%'}</td><td><small>${v.date||''}</small></td></tr>`).join('')+'</table>'}
@@ -615,7 +618,7 @@ async function loadIntraday(){
     let when=fmtTP(d.updatedAt);
     let stale=(Date.now()-new Date(d.updatedAt))>15*60000;
     // stocks: price/chg/volume, then re-render screening+tracking (post-market chip conditions unchanged)
-    if(d.stocks)stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg;s.liveVol=x.volume}});
+    if(d.stocks&&(!window._pxAt||new Date(d.updatedAt)>=new Date(window._pxAt))){window._pxAt=d.updatedAt;stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg;s.liveVol=x.volume}})}
     renderLists();renderTrack();
     // 判讀維持盤後最新交易日，不用盤中/舊加權覆蓋（2026-12-22）
     // futures K last candle follows intraday only when intraday is newer than daily data
@@ -721,8 +724,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-0200')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-0200');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.22-0200',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-0240')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-0240');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.22-0240',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 
