@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T08:27:33.913Z",
+ "updatedAt": "2026-12-21T14:54:55.523Z",
  "timezone": "Asia/Taipei",
  "session": "night",
  "source": "期交所每日交易行情（一般交易時段最後成交，備援；非夜盤即時）微台指近一 TMF 202701 via GitHub Actions（個股/加權=日盤收盤保留）",
@@ -226,7 +226,8 @@
   }
  },
  "errors": [
-  "TAIFEX MIS TMF: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  "WantGoo WTMP&: WantGoo HTTP 403",
+  "TAIFEX MIS TMF: Command failed: curl -s -X POST -H Content-Type: application/json -H User-Agent: Mozilla/5.0 -H Referer: https://mis.taifex.com.tw/futures/ -d {\"MarketType\":\"1\""
  ],
  "futures": {
   "name": "微台指近一",
@@ -244,7 +245,7 @@
   "time": "13:45:00",
   "date": "20261221",
   "dataTime": "2026-12-21T05:45:00.000Z",
-  "fetchedAt": "2026-12-21T08:27:33.913Z",
+  "fetchedAt": "2026-12-21T14:54:55.523Z",
   "session": "night",
   "source": "期交所每日交易行情（一般交易時段最後成交，備援；非夜盤即時）微台指近一 TMF 202701",
   "sourceUrl": "https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryType=2&marketCode=0&commodity_id=TMF&queryDate=2026/12/21",
@@ -261,6 +262,6 @@
   "volume": null,
   "time": "10:22:00"
  },
- "indexStale": "2026-12-21T08:26:24.382Z",
+ "indexStale": "2026-12-21T08:27:33.913Z",
  "basis": 331
 }

@@ -1,6 +1,8 @@
 // Intraday + night-session snapshot: TWSE MIS (stocks/index, day only) + micro TAIEX futures near month (TMF, 微台指近一).
-// Futures source order: TAIFEX MIS CID=TMF (day MarketType 0 / night MarketType 1); fallback TAIFEX daily
-// market report TMF near month (labelled as day-session last trade, never passed off as night live).
+// Futures source (穆穆 2026-12-21: unify on WantGoo): WantGoo 微台指近一 WTMP& page,
+// fetched server-side by GitHub Actions (browser CORS/bot rules don't apply to page; page reads
+// intraday.json). TAIFEX MIS is 429 rate-limited, so it is only a labelled fallback, then
+// TAIFEX daily market report (day-session last trade, never passed off as night live).
 // Cnyes only carries TXF (大台指期, TWF:TXF:FUTURES verified 2026-12-21; TWF:TMF:FUTURES 404) so it is NOT used for 微台.
 // Run by GitHub Actions every 5 min during Taiwan day session (08:45-13:50) AND night session
 // (15:00-05:00 next day, TAIFEX after-hours); writes intraday.json with session + source + time.
@@ -34,7 +36,7 @@ async function getJSON(url, opts) {
 }
 const num = v => { const n = parseFloat(v); return isFinite(n) ? n : null; };
 
-const out = { updatedAt: now.toISOString(), timezone: 'Asia/Taipei', session, source: session === 'night' ? '微台指近一 TMF：期交所 MIS 盤後交易（夜盤）via GitHub Actions（個股/加權=日盤收盤保留）' : '微台指近一 TMF：期交所 MIS 一般交易＋TWSE MIS via GitHub Actions', stocks: {}, errors: [] };
+const out = { updatedAt: now.toISOString(), timezone: 'Asia/Taipei', session, source: session === 'night' ? '玩股網微台指近一 WTMP&（夜盤）via GitHub Actions（個股/加權=日盤收盤保留）' : '玩股網微台指近一 WTMP&＋TWSE MIS via GitHub Actions', stocks: {}, errors: [] };
 
 try {
   if (session === 'night') throw new Error('night session: TWSE closed, day values preserved below');
@@ -51,7 +53,38 @@ try {
   }
 } catch (e) { if (session !== 'night') out.errors.push('TWSE MIS: ' + e.message); }
 
-// ---- 微台指近一 (TMF near month) ----
+
+// ---- 玩股網微台指近一 WTMP& (primary, 穆穆 2026-12-21) ----
+async function fetchWantGooTmf() {
+  const url = 'https://www.wantgoo.com/futures/wtmp&';
+  const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'zh-TW,zh;q=0.9' }, signal: AbortSignal.timeout(25000) });
+  if (!r.ok) throw new Error('WantGoo HTTP ' + r.status);
+  const html = await r.text();
+  const text = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+  const n = v => num(String(v ?? '').replaceAll(',', ''));
+  // embedded JSON / meta patterns first, then visible quote block near WTMP/微型台指
+  let price = null, chg = null, chgPoints = null, open = null, high = null, low = null, volume = null, time = null;
+  const jm = html.match(/"(?:close|last|price|Close|LastPrice)"\s*:\s*"?([0-9]{4,6}(?:\.[0-9]+)?)/);
+  if (jm && n(jm[1]) > 10000) price = n(jm[1]);
+  const block = (text.match(/(?:微型台指|微台指|WTMP)[\s\S]{0,600}/) || [text])[0];
+  if (!price) { const m = block.match(/([0-9]{2},[0-9]{3}(?:\.[0-9]+)?)/); if (m) price = n(m[1]); }
+  const pct = block.match(/([+-]?[0-9]+(?:\.[0-9]+)?)\s*%/); if (pct) chg = n(pct[1]);
+  const grab = (re) => { const m = block.match(re); return m ? n(m[1]) : null; };
+  open = grab(/開盤?\s*[:：]?\s*([0-9]{2},?[0-9]{3})/); high = grab(/最高\s*[:：]?\s*([0-9]{2},?[0-9]{3})/);
+  low = grab(/最低\s*[:：]?\s*([0-9]{2},?[0-9]{3})/); volume = grab(/成交量?\s*[:：]?\s*([0-9,]+)\s*口/);
+  const tm = block.match(/(\d{1,2}:\d{2}(?::\d{2})?)/); if (tm) time = tm[1].length === 5 ? tm[1] + ':00' : tm[1];
+  if (!price || price < 10000) throw new Error('WantGoo page parsed no 微台 price (JS-rendered/bot page, len=' + html.length + ')');
+  if (chg != null && price) chgPoints = Math.round(price - price / (1 + chg / 100));
+  const tpDate = tp.toLocaleDateString('en-CA');
+  const dataTime = time ? new Date(tpDate + 'T' + time + '+08:00').toISOString() : now.toISOString();
+  return { name: '微台指近一', code: 'TMF', contract: 'WTMP&', dispName: '玩股網微台指近一 WTMP&',
+    price, prev: chgPoints != null ? price - chgPoints : null, chg, chgPoints, open, high, low, volume,
+    time, date: tpDate.replaceAll('-', ''), dataTime, fetchedAt: now.toISOString(), session,
+    source: '玩股網微台指近一 WTMP&' + (session === 'night' ? '（夜盤）' : ''), sourceUrl: url };
+}
+
+// ---- 微台指近一 TAIFEX MIS (fallback; 429 rate-limited 2026-12-21) ----
 async function fetchTaifexMisTmf() {
   const body = JSON.stringify({ MarketType: session === 'night' ? '1' : '0', SymbolType: 'F', KindID: '1', CID: 'TMF', ExpireMonth: '', RowSize: '全部', PageNo: '', SortColumn: '', AscDesc: 'A' });
   let j, lastErr;
@@ -117,11 +150,15 @@ async function fetchTaifexDailyTmf() {
     sourceUrl: url, fallback: true };
 }
 
-try { out.futures = await fetchTaifexMisTmf(); }
+try { out.futures = await fetchWantGooTmf(); }
 catch (e) {
-  out.errors.push('TAIFEX MIS TMF: ' + String(e.message).slice(0, 160));
-  try { out.futures = await fetchTaifexDailyTmf(); }
-  catch (e2) { out.errors.push('TAIFEX daily TMF fallback: ' + e2.message); }
+  out.errors.push('WantGoo WTMP&: ' + String(e.message).slice(0, 160));
+  try { out.futures = await fetchTaifexMisTmf(); }
+  catch (e2) {
+    out.errors.push('TAIFEX MIS TMF: ' + String(e2.message).slice(0, 160));
+    try { out.futures = await fetchTaifexDailyTmf(); }
+    catch (e3) { out.errors.push('TAIFEX daily TMF fallback: ' + e3.message); }
+  }
 }
 
 if (out.futures?.source) out.source = out.futures.source + ' via GitHub Actions' + (session === 'night' ? '（個股/加權=日盤收盤保留）' : '');
