@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.21-1020"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.21-1020">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.21-1110"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.21-1110">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -159,12 +159,23 @@ th{font-size:12px}}
 <tr><th>散戶/P-C</th><td>小台多空比23.09%、微台29.49%、P/C 38.01% → 散戶偏多，反向留意</td></tr></table>
 <p><b>綜合：</b><span class="env">空方環境／偏反彈</span> 開高不追。做多等回檔39,375–39,500守住；做空等衝39,700–40,000站不穩；跌破39,375轉偏續弱。</p>
 </div></div>
+<div class="card fold open"><button class="head" onclick="fold(this)"><span> ETF填息背景（C期貨接多）</span><span class="arrow">▶</span></button><div class="body">
+<p id="etfFutBg">密集除息週＝成分股被動買盤順風，但不是逆勢保證。接多條件：密集除息週＋短支撐守住＋15/30分柱轉強＋殺低，微台小口；<span class="hlp">正價差200點以上不追高</span>，等拉回；基差快速收斂＋現貨轉弱先退。12月這波已近尾聲、1月公告未出前只當背景，不因填息追高。</p>
+</div></div>
 <div class="card fold"><button class="head" onclick="fold(this)"><span> 刀神三刀流環境</span><span class="arrow">▶</span></button><div class="body">
 <p>60分小藍20T約37,738／小綠60T約38,803／小橘240T約42,291：<span class="hlp">空頭排列</span>。站回小綠轉中性，小橘斜率未翻正前偏多只做短線。</p>
 </div></div>
 </section>
 
-<section id="methods"><div id="methodList"></div>
+<section id="methods"><div class="card fold open"><button class="head" onclick="fold(this)"><span> ETF填息（等1月公告觸發・現在不追12月尾巴）</span><span class="arrow">▶</span></button><div class="body">
+<p><span class="hlp">B成分權值股為主</span> 吃多檔ETF同週除息／換股被動買盤，依重疊權重排序（權重待1月公告與持股快照更新，不編數字）；<span class="hl">C期貨接多</span> 密集除息週＋短支撐＋15/30分轉強小口，正價差200點以上不追高；<span class="hlb">A買ETF本身</span> 穩健備選（0056／00878／00919／00713／00918季配高股息＋0050／006208）。</p>
+<div id="etfCal"><small>除息日曆每日07:30／16:30抓證交所除權除息預告表更新；載入中…</small></div>
+<table class="keep"><tr><th>多方條件</th><th>避開</th><th>失效</th></tr>
+<tr><td>距除息5–15天，或除息後貼息&lt;息值；配息率≥1.5%；近8次填息率≥75%、中位數≤15天；站上月線乖離&lt;5%；量增1.2倍；折溢價±1%內；大盤不弱</td>
+<td>除息前漲&gt;息值2倍；溢價&gt;1%；配息連兩季下修</td>
+<td>除息後10天未填且低於參考價3%；大盤破月線</td></tr></table>
+<p><small>12月觀察（不給追進訊號）：00919 12/16除息1.25元、00918 12/18除息1.55元、00713 12/21除息1.25元（參考價57.85、除息前收59.10），只看收盤站穩填息。1月0056／0050日期金額未公告前不編；公告一出、日曆自動更新後才進卡位窗口。</small></p>
+</div></div><div id="methodList"></div>
 <div class="card"><small> 每個方法只留能產出多方/空方名單的公開條件；產不出判斷的資料已捨棄。</small></div>
 </section>
 
@@ -202,7 +213,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.21-1020（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.21-1110（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -226,7 +237,21 @@ S("6488","環球晶",0,0,3,3,["等512-521"],"—","512-521","跌破473不攤","�
 S("5013","強新",0,0,3,3,["觀察"],"—","等訊號","破線","—"),
 S("2221","大甲",0,0,3,3,["觀察"],"—","等訊號","破線","—"),
 S("2308","台達電",0,0,4,2,["觀察"],"—","拉回","破月線","前高"),
-S("2382","廣達",0,0,6,1,["投信連9日"],"投信連買","拉回","破5MA","前高")];
+S("2382","廣達",0,0,6,1,["投信連9日"],"投信連買","拉回","破5MA","前高"),
+S("0056","元大高股息",0,0,3,3,["ETF填息A備選","等1月公告觸發"],"季配高股息","公告後除息前5-15天評估","失效條件見ETF填息","填息先出一半"),
+S("00878","國泰永續高股息",0,0,3,3,["ETF填息A備選","季配"],"季配高股息","除息前5-15天評估","失效條件見ETF填息","填息先出一半"),
+S("00919","群益台灣精選高息",0,0,3,3,["ETF填息觀察","12月已除息不追尾巴"],"12/16除息1.25元","只觀察填息","—","—"),
+S("00713","元大台灣高息低波",0,0,3,3,["ETF填息觀察","12/21除息1.25元不追"],"參考價57.85","只觀察收盤站穩","—","除息前收59.10"),
+S("00918","大華優利高填息30",0,0,3,3,["ETF填息觀察","12月已除息不追尾巴"],"12/18除息1.55元","只觀察填息","—","—"),
+S("006208","富邦台50",0,0,3,3,["ETF填息A備選","市值型"],"台積電權重約六成","公告後評估","失效條件見ETF填息","填息先出一半"),
+S("3045","台灣大",0,0,3,3,["ETF填息B成分","00713成分"],"被動買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
+S("1216","統一",0,0,3,3,["ETF填息B成分","00713成分"],"被動買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
+S("2891","第一金",0,0,3,3,["ETF填息B成分","00713成分"],"被動買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
+S("2912","統一超",0,0,3,3,["ETF填息B成分","00713成分"],"被動買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
+S("4904","遠傳",0,0,3,3,["ETF填息B成分","00713成分"],"被動買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
+S("3260","威剛",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
+S("2376","技嘉",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
+S("2451","創見",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出")];
 const byCode=c=>stocks.find(x=>x.code==c)||S(c,"追蹤中",0,0,0,0,["待公開資料更新"],"待更新","-","-","-");
 const sideOf=s=>s.short>s.long?'short':'long';
 function applyConditions(s,rows){if(!rows||rows.length<30)return false;let closes=rows.map(r=>r.c),n=rows.length,last=rows[n-1],prev=rows[n-2];
@@ -264,11 +289,12 @@ const methods=[
 [" 融資背離／券資比","價跌融資增=籌碼亂；高券資比留意回補",["6669"],["2344","6213"]],
 [" 朱家泓破線","跌破月線/週線空頭避開，站回才看",["2454"],["2344","2408","2327"]],
 [" 小哥天花板／地板","月線乖離95%天花板、5%地板；跌破地板＋量>20日均量2倍搶反彈（分10等份、買黑不買紅、3天有賺就跑）；碰天花板不追高、減碼不放空防軋",["2344","2408","2330"],["2317","6669"]],
-[" 穆穆＋安多空公式","短壓力+轉弱+拉高=短空；短支撐+轉強+殺低=搶反彈",["2317","2382"],["6213","2408"]]];
+[" 穆穆＋安多空公式","短壓力+轉弱+拉高=短空；短支撐+轉強+殺低=搶反彈",["2317","2382"],["6213","2408"]],
+[" ETF填息（B成分權值股）","等1月公告觸發：多檔ETF同週除息/換股被動買盤，成分依重疊權重排序（權重待公告與持股快照更新）；條件距除息5-15天或貼息<息值、配息率≥1.5%、近8次填息率≥75%中位數≤15天、站上月線乖離<5%、量增1.2倍、折溢價±1%內、大盤不弱。12月這波只觀察不追尾巴",["3045","1216","2891","2912","4904","3702","3035","3260","2376","2451"],["00919","00713","00918"]]];
 {let votes={};methods.forEach(m=>{[...new Set([...m[2],...m[3]])].forEach(c=>{votes[c]=(votes[c]||0)+1})});
 let ranked=Object.entries(votes).map(([c,v])=>({s:byCode(c),v})).filter(x=>x.s).sort((a,b)=>b.v-a.v);
 let vcard=x=>card(x.s).replace('</div>','<br><small>'+x.v+' 個方法選中</small></div>');
-window._voteCard='<div class="card fold open"><button class="head" onclick="fold(this)"><span>歸納選股（九種方法投票）</span><span class="arrow">▶</span></button><div class="body"><h3>▲ 歸納多方選股</h3><div class="grid">'+(ranked.filter(x=>sideOf(x.s)=='long').map(vcard).join('')||'<small>目前無多方</small>')+'</div><h3>▼ 歸納空方／避開</h3><div class="grid">'+(ranked.filter(x=>sideOf(x.s)=='short').map(vcard).join('')||'<small>目前無空方</small>')+'</div><small>被越多方法選中排名越前；條件變動自動轉邊。</small></div></div>'}
+window._voteCard='<div class="card fold open"><button class="head" onclick="fold(this)"><span>歸納選股（十種方法投票）</span><span class="arrow">▶</span></button><div class="body"><h3>▲ 歸納多方選股</h3><div class="grid">'+(ranked.filter(x=>sideOf(x.s)=='long').map(vcard).join('')||'<small>目前無多方</small>')+'</div><h3>▼ 歸納空方／避開</h3><div class="grid">'+(ranked.filter(x=>sideOf(x.s)=='short').map(vcard).join('')||'<small>目前無空方</small>')+'</div><small>被越多方法選中排名越前；條件變動自動轉邊。</small></div></div>'}
 document.getElementById('methodList').innerHTML=window._voteCard+methods.map(m=>`<div class="card fold"><button class="head" onclick="fold(this)"><span>${m[0]}</span><span class="arrow">▶</span></button><div class="body"><p>${m[1]}</p><h3>▲ 多方選股</h3><div class="grid">${[...new Set([...m[2],...m[3]])].map(byCode).filter(s=>sideOf(s)=='long').map(card).join('')||'<small>條件變動後目前無多方</small>'}</div><h3>▼ 空方／避開</h3><div class="grid">${[...new Set([...m[2],...m[3]])].map(byCode).filter(s=>sideOf(s)=='short').map(card).join('')||'<small>條件變動後目前無空方</small>'}</div></div></div>`).join('');document.querySelectorAll('#methodList .fold').forEach((e,i)=>{if(openIdx.includes(i))e.classList.add('open')})}
 renderLists();
 function save(){try{localStorage.setItem('marianTrack',JSON.stringify(tracked))}catch(e){}}
@@ -524,11 +550,16 @@ function renderJudge(m){try{
  $('judgeMA').textContent='日MA5 '+F(ma5)+'／MA10 '+F(ma10)+'／MA20 '+F(ma20)+'／MA60 '+F(ma60)+'・週MA4 '+F(wma4)+(wma13?'／週MA13 '+F(wma13):'')+(mma3?'・月MA3 '+F(mma3):'')+'（期貨座標＝現貨＋基差約320）';
 }catch(e){}}
 // Daily data.json (GitHub Actions) + PWA service worker; fallback = embedded snapshot
+function renderEtf(e){let el=document.getElementById('etfCal');if(!el)return;
+ if(!e||!e.calendar){el.innerHTML='<small>除息日曆暫缺（來源未回），保留觀察清單：等1月公告觸發，不編日期金額。</small>';return}
+ let rows=e.calendar.map(x=>`<tr><td>${x.code} ${x.name}</td><td class="num">${x.date}</td><td class="num">${x.cash==null?'金額未公告':x.cash+'元'}</td><td>${x.state}</td></tr>`).join('');
+ el.innerHTML=`<table class="keep"><tr><th>標的池（季配高股息＋0050/006208）</th><th class="num">除息日</th><th class="num">配息</th><th>狀態</th></tr>${rows}</table><small>來源：證交所除權除息預告表，每日07:30／16:30更新${e.dense14!=null?'・未來14天全市場ETF除息 '+e.dense14+' 檔（密集度背景）':''}。未公告者標等1月公告觸發。</small>`;
+ let bg=document.getElementById('etfFutBg');if(bg&&e.dense14!=null)bg.innerHTML+=`<br><small>未來14天全市場ETF除息 <b>${e.dense14}</b> 檔；密集度高才算順風背景，仍須短支撐＋15/30分轉強才接多。</small>`}
 async function loadDaily(){try{let r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw 0;let d=await r.json();if(d.futuresK&&d.futuresK.length>5){window.FUTK=d.futuresK;drawFutK()} if(d.market){window._market=d.market;renderJudge(d.market)}
  let when=new Date(d.updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
  document.getElementById('upd').textContent='每日自動更新：平日 07:30／16:30（台北）・資料更新 '+when+(d.errors&&d.errors.length?'・部分來源暫缺，保留快照':'');
  window.dailyChips=d.chips||{};window.dailyDate=d.chipsDate||'';if(d.stocks)stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg}});
- renderLists();renderTrack();
+ renderLists();renderTrack();renderEtf(d.etfDividend);
  if(d.us&&Object.keys(d.us).length){document.getElementById('usTitle').textContent=' 美股收盤（每日更新）';
   document.getElementById('usLive').innerHTML='<table>'+Object.entries(d.us).map(([k,v])=>`<tr><th>${k}</th><td>${v.close??'—'}</td><td class="${v.chg>=0?'up':'down'}">${v.chg==null?'':(v.chg>0?'+':'')+v.chg+'%'}</td><td><small>${v.date||''}</small></td></tr>`).join('')+'</table>'}
  if(d.crypto&&d.crypto.BTC)document.getElementById('cryptoLive').innerHTML=`<p>BTC <b>${d.crypto.BTC.usd?.toLocaleString()??'—'}</b> <span class="${d.crypto.BTC.chg24h>=0?'up':'down'}">${d.crypto.BTC.chg24h?.toFixed(2)??''}%</span>・ETH <b>${d.crypto.ETH?.usd?.toLocaleString()??'—'}</b> <span class="${d.crypto.ETH?.chg24h>=0?'up':'down'}">${d.crypto.ETH?.chg24h?.toFixed(2)??''}%</span> <small>24h・每日更新</small></p>`;
@@ -556,7 +587,7 @@ async function loadIntraday(){
     if(bar)bar.innerHTML=`<small>盤中即時 <b>${when}</b>（每5分鐘・TWSE/TAIFEX MIS）${stale?'・<span class="hlp">資料較舊，保留最後值</span>':''}<br>`+
       (ix?`加權 <b>${ix.price?.toLocaleString()}</b> <span class="${ix.chg>=0?'up':'down'}">${ix.chg>0?'+':''}${ix.chg}%</span>`:'加權 —')+
       (f?`・台指期近一 <b>${f.price?.toLocaleString()}</b> <span class="${f.chg>=0?'up':'down'}">${f.chg>0?'+':''}${f.chg}%</span>・基差 <b>${d.basis>0?'+':''}${d.basis??'—'}</b>`:'・台指期來源暫缺，保留階梯判讀')+
-      `<br>盤後籌碼/作帳/月機率維持 07:30/16:30 更新，不隨盤中變動。</small>`;
+      `<br>盤後籌碼/作帳/月機率維持 07:30/16:30 更新，不隨盤中變動。${d.basis!=null&&d.basis>=200?' <span class="hlp">正價差≥200點：ETF填息C不追高，等拉回</span>':''}</small>`;
     if(ix&&window._market){let m=JSON.parse(JSON.stringify(window._market));
       if(m.date!==new Date(d.updatedAt).toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'})){m.closes.push(ix.price);m.highs.push(ix.high||ix.price);m.lows.push(ix.low||ix.price)}
       else{m.closes[m.closes.length-1]=ix.price;m.highs[m.highs.length-1]=ix.high||ix.price;m.lows[m.lows.length-1]=ix.low||ix.price}
@@ -591,8 +622,8 @@ window.FUTLEVELS.res.forEach(a=>line(a[0],a[1],'#e03131'));window.FUTLEVELS.sup.
 }
 drawFutK();
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.21-1020')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.21-1020');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.21-1020',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.21-1110')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.21-1110');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.21-1110',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 

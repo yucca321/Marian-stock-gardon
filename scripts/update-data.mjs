@@ -3,7 +3,7 @@
 import {writeFile} from 'node:fs/promises';
 const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite(n)?n:null};
 async function get(url,type='json'){try{const r=await fetch(url,{headers:{'user-agent':'marian-garden/1.0'},signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error(r.status);return type==='json'?await r.json():await r.text()}catch(e){console.error(url,e.message);return null}}
-const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/CoinGecko/GoogleNewsRSS',stocks:{},chips:{},chipsDate:null,us:{},crypto:{},news:[],futuresK:[],market:null,errors:[]};
+const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/CoinGecko/GoogleNewsRSS',stocks:{},chips:{},chipsDate:null,us:{},crypto:{},news:[],futuresK:[],market:null,etfDividend:null,errors:[]};
 // TWSE all listed
 let j=await get('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL');
 if(Array.isArray(j))for(const r of j){const c=num(r.ClosingPrice),o=num(r.OpeningPrice);if(r.Code&&c)out.stocks[r.Code]={name:r.Name,price:c,chg:o?+((c/o-1)*100).toFixed(2):null,volume:num(r.TradeVolume)}}
@@ -71,5 +71,24 @@ out.news=out.news.slice(0,12);
   const usVals=['SPX','NDQ','SOX'].map(k=>out.us[k]?.chg).filter(v=>v!=null);
   out.market={date:ld.getUTCFullYear()+'-'+String(ld.getUTCMonth()+1).padStart(2,'0')+'-'+String(ld.getUTCDate()).padStart(2,'0'),chg:prev?+((last.c/prev.c-1)*100).toFixed(2):null,closes:rows.map(a=>+a.c.toFixed(2)),highs:rows.map(a=>+a.h.toFixed(2)),lows:rows.map(a=>+a.l.toFixed(2)),chipsYi:+chipsYi.toFixed(1),marginChg,usAvg:usVals.length?+(usVals.reduce((a,b)=>a+b,0)/usVals.length).toFixed(2):null}}
  else out.errors.push('TWII futuresK')}
+// ETF ex-dividend calendar (TWSE TWT48U_ALL, public post-market). Pool: quarterly high-dividend + 0050/006208.
+// Unannounced Jan dates stay null -> page shows waiting-for-announcement, never fabricated.
+{const pool=['0056','00878','00919','00713','00918','0050','006208'];
+ const names={'0056':'元大高股息','00878':'國泰永續高股息','00919':'群益台灣精選高息','00713':'元大台灣高息低波','00918':'大華優利高填息30','0050':'元大台灣50','006208':'富邦台50'};
+ const j=await get('https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL');
+ if(Array.isArray(j)){
+  const roc=d=>{const m=String(d||'').match(/^(\d{3})(\d{2})(\d{2})$/);return m?`${+m[1]+1911}-${m[2]}-${m[3]}`:null};
+  const today=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));today.setHours(0,0,0,0);
+  const dayMs=864e5, diff=ds=>Math.round((new Date(ds+'T00:00:00')-today)/dayMs);
+  const cal=pool.map(code=>{const rows=j.filter(r=>r.Code===code).map(r=>({date:roc(r.Date),cash:num(r.CashDividend),name:r.Name})).filter(r=>r.date).sort((a,b)=>a.date.localeCompare(b.date));
+   const next=rows.find(r=>diff(r.date)>=0), prev=[...rows].reverse().find(r=>diff(r.date)<0);
+   const pick=next||prev;
+   if(!pick)return {code,name:names[code],date:'未公告',cash:null,state:'等1月公告觸發'};
+   const dd=diff(pick.date);
+   const state=dd<0?'12月已除息・只觀察填息不追':dd===0?'今日除息・只觀察收盤站穩不追':dd<=15?'除息窗口・依ETF填息條件評估':'已公告・等卡位窗口';
+   return {code,name:pick.name||names[code],date:pick.date,cash:pick.cash,state}});
+  const dense14=j.filter(r=>/^00/.test(r.Code||'')&&roc(r.Date)&&diff(roc(r.Date))>=0&&diff(roc(r.Date))<=14).length;
+  out.etfDividend={source:'TWSE TWT48U_ALL 除權除息預告表',calendar:cal,dense14};
+ }else out.errors.push('TWSE TWT48U_ALL')}
 await writeFile(new URL('../data.json',import.meta.url),JSON.stringify(out,null,1)+'\n');
 console.log('chips',Object.keys(out.chips).length,out.chipsDate,'stocks',Object.keys(out.stocks).length,'us',Object.keys(out.us).length,'news',out.news.length,'errors',out.errors);
