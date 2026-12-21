@@ -1,8 +1,8 @@
 {
- "updatedAt": "2026-12-21T07:53:45.574Z",
+ "updatedAt": "2026-12-21T08:27:33.913Z",
  "timezone": "Asia/Taipei",
  "session": "night",
- "source": "TAIFEX MIS night session via GitHub Actions (stocks/index = day close, preserved)",
+ "source": "期交所每日交易行情（一般交易時段最後成交，備援；非夜盤即時）微台指近一 TMF 202701 via GitHub Actions（個股/加權=日盤收盤保留）",
  "stocks": {
   "2221": {
    "name": "大甲",
@@ -225,7 +225,31 @@
    "time": "10:21:59"
   }
  },
- "errors": [],
+ "errors": [
+  "TAIFEX MIS TMF: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+ ],
+ "futures": {
+  "name": "微台指近一",
+  "code": "TMF",
+  "contract": "TMF 202701",
+  "dispName": "微型臺指期貨 202701",
+  "price": 39883,
+  "prev": 38729,
+  "chg": 2.98,
+  "chgPoints": 1154,
+  "open": 39550,
+  "high": 39966,
+  "low": 39058,
+  "volume": 230298,
+  "time": "13:45:00",
+  "date": "20261221",
+  "dataTime": "2026-12-21T05:45:00.000Z",
+  "fetchedAt": "2026-12-21T08:27:33.913Z",
+  "session": "night",
+  "source": "期交所每日交易行情（一般交易時段最後成交，備援；非夜盤即時）微台指近一 TMF 202701",
+  "sourceUrl": "https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryType=2&marketCode=0&commodity_id=TMF&queryDate=2026/12/21",
+  "fallback": true
+ },
  "index": {
   "name": "發行量加權股價指數",
   "price": 39551.6,
@@ -237,5 +261,6 @@
   "volume": null,
   "time": "10:22:00"
  },
- "indexStale": "2026-12-21T02:22:30.423Z"
+ "indexStale": "2026-12-21T08:26:24.382Z",
+ "basis": 331
 }

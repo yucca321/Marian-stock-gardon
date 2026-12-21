@@ -1,4 +1,7 @@
-// Intraday + night-session snapshot: TWSE MIS (stocks/index, day only) + TAIFEX MIS (TXF near month).
+// Intraday + night-session snapshot: TWSE MIS (stocks/index, day only) + micro TAIEX futures near month (TMF, 微台指近一).
+// Futures source order: TAIFEX MIS CID=TMF (day MarketType 0 / night MarketType 1); fallback TAIFEX daily
+// market report TMF near month (labelled as day-session last trade, never passed off as night live).
+// Cnyes only carries TXF (大台指期, TWF:TXF:FUTURES verified 2026-12-21; TWF:TMF:FUTURES 404) so it is NOT used for 微台.
 // Run by GitHub Actions every 5 min during Taiwan day session (08:45-13:50) AND night session
 // (15:00-05:00 next day, TAIFEX after-hours); writes intraday.json with session + source + time.
 // No Muse tokens: plain public-source fetch. Post-market data stays in data.json (07:30/16:30).
@@ -31,7 +34,7 @@ async function getJSON(url, opts) {
 }
 const num = v => { const n = parseFloat(v); return isFinite(n) ? n : null; };
 
-const out = { updatedAt: now.toISOString(), timezone: 'Asia/Taipei', session, source: session === 'night' ? 'TAIFEX MIS night session via GitHub Actions (stocks/index = day close, preserved)' : 'TWSE MIS + TAIFEX MIS via GitHub Actions', stocks: {}, errors: [] };
+const out = { updatedAt: now.toISOString(), timezone: 'Asia/Taipei', session, source: session === 'night' ? '微台指近一 TMF：期交所 MIS 盤後交易（夜盤）via GitHub Actions（個股/加權=日盤收盤保留）' : '微台指近一 TMF：期交所 MIS 一般交易＋TWSE MIS via GitHub Actions', stocks: {}, errors: [] };
 
 try {
   if (session === 'night') throw new Error('night session: TWSE closed, day values preserved below');
@@ -48,34 +51,88 @@ try {
   }
 } catch (e) { if (session !== 'night') out.errors.push('TWSE MIS: ' + e.message); }
 
-try {
-  const mkBody = mt => JSON.stringify({ MarketType: mt, SymbolType: 'F', KindID: '1', CID: 'TXF', ExpireMonth: '', RowSize: '全部', PageNo: '', SortColumn: '', AscDesc: 'A' });
-  const body = mkBody(session === 'night' ? '1' : '0'); // TAIFEX MIS: 0=regular, 1=after-hours (night)
-  let j;
+// ---- 微台指近一 (TMF near month) ----
+async function fetchTaifexMisTmf() {
+  const body = JSON.stringify({ MarketType: session === 'night' ? '1' : '0', SymbolType: 'F', KindID: '1', CID: 'TMF', ExpireMonth: '', RowSize: '全部', PageNo: '', SortColumn: '', AscDesc: 'A' });
+  let j, lastErr;
   try { j = await getJSON('https://mis.taifex.com.tw/futures/api/getQuoteList', { method: 'POST', headers: { 'Content-Type': 'application/json', Referer: 'https://mis.taifex.com.tw/futures/' }, body }); }
-  catch { // TAIFEX MIS intermittently 520/429; curl fallback with retries (available on Actions runners)
-    let lastErr;
-    for (let i = 0; i < 4 && !j; i++) {
+  catch (e) { lastErr = e; }
+  if (!j) { // TAIFEX MIS intermittently 520/429/Cloudflare; curl fallback with retries (available on Actions runners)
+    for (let i = 0; i < 2 && !j; i++) {
       try {
-        const t = execFileSync('curl', ['-s', '-X', 'POST', '-H', 'Content-Type: application/json', '-H', 'User-Agent: Mozilla/5.0', '-H', 'Referer: https://mis.taifex.com.tw/futures/', '-d', body, 'https://mis.taifex.com.tw/futures/api/getQuoteList'], { encoding: 'utf8', timeout: 30000 });
+        const t = execFileSync('curl', ['-s', '-X', 'POST', '-H', 'Content-Type: application/json', '-H', 'User-Agent: Mozilla/5.0', '-H', 'Referer: https://mis.taifex.com.tw/futures/', '-d', body, 'https://mis.taifex.com.tw/futures/api/getQuoteList'], { encoding: 'utf8', timeout: 15000 });
         j = JSON.parse(t.slice(t.indexOf('{')));
-      } catch (e) { lastErr = e; await new Promise(r => setTimeout(r, 5000 * (i + 1))); }
+      } catch (e) { lastErr = e; await new Promise(r => setTimeout(r, 3000 * (i + 1))); }
     }
-    if (!j) throw lastErr;
   }
-  const q = (j.RtData?.QuoteList || []).find(x => /-F$/.test(x.SymbolID || ''));
-  if (q) out.futures = { name: q.DispCName, price: num(q.CLastPrice), prev: num(q.CRefPrice),
-    chg: num(q.CDiffRate), open: num(q.COpenPrice), high: num(q.CHighPrice), low: num(q.CLowPrice),
-    volume: num(q.CTotalVolume), time: q.CTime, date: q.CDate, session };
-} catch (e) { out.errors.push('TAIFEX MIS: ' + e.message); }
+  if (!j) throw lastErr || new Error('no response');
+  const list = (j.RtData?.QuoteList || []).filter(x => num(x.CLastPrice) > 10000);
+  if (!list.length) throw new Error('QuoteList empty/no priced TMF rows, symbols=' + (j.RtData?.QuoteList || []).map(x => x.SymbolID).join(',').slice(0, 200));
+  const expireOf = x => { const m = /(\d{6})/.exec(String(x.SymbolID || '') + ' ' + String(x.DispCName || '')); return m ? m[1] : '999999'; };
+  list.sort((a, b) =>
+    (String(b.DispCName || '').includes('近一') - String(a.DispCName || '').includes('近一')) ||
+    expireOf(a).localeCompare(expireOf(b)) ||
+    (num(b.CTotalVolume) || 0) - (num(a.CTotalVolume) || 0));
+  const q = list[0];
+  const cd = String(q.CDate || ''), ct = String(q.CTime || '').padStart(6, '0');
+  const hasTime = /^\d{8}$/.test(cd) && /^\d{6}$/.test(ct);
+  const dataTime = hasTime ? new Date(`${cd.slice(0,4)}-${cd.slice(4,6)}-${cd.slice(6,8)}T${ct.slice(0,2)}:${ct.slice(2,4)}:${ct.slice(4,6)}+08:00`).toISOString() : now.toISOString();
+  return { name: '微台指近一', code: 'TMF', contract: q.SymbolID || ('TMF ' + expireOf(q)), dispName: q.DispCName || null,
+    price: num(q.CLastPrice), prev: num(q.CRefPrice), chg: num(q.CDiffRate), chgPoints: num(q.CDiff),
+    open: num(q.COpenPrice), high: num(q.CHighPrice), low: num(q.CLowPrice),
+    volume: num(q.CTotalVolume), time: hasTime ? `${ct.slice(0,2)}:${ct.slice(2,4)}:${ct.slice(4,6)}` : null, date: cd || null,
+    dataTime, fetchedAt: now.toISOString(), session,
+    source: session === 'night' ? '期交所 MIS 盤後交易（夜盤）微台指近一 TMF' : '期交所 MIS 一般交易微台指近一 TMF',
+    sourceUrl: 'https://mis.taifex.com.tw/futures/' };
+}
 
+// Fallback (verified 2026-12-21 16:25 Taipei): TAIFEX daily market report TMF rows, e.g.
+// TMF 202701 last 39883 settlement 39892. This is the day-session last trade, NOT a night live
+// quote, and is labelled as such; it only fills in when MIS returns nothing.
+async function fetchTaifexDailyTmf() {
+  const tpDate = tp.toLocaleDateString('en-CA'); // YYYY-MM-DD Taipei
+  const qd = tpDate.replaceAll('-', '/');
+  const url = `https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryType=2&marketCode=0&commodity_id=TMF&queryDate=${qd}`;
+  const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(25000) });
+  const html = await r.text();
+  const rows = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map(m =>
+    [...m[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(c => c[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()));
+  const curYm = tpDate.slice(0, 4) + tpDate.slice(5, 7);
+  const cand = rows.filter(c => c[0] === 'TMF' && /^\d{6}$/.test(c[1] || '') && c[1] >= curYm && num(String(c[5]).replaceAll(',', '')) > 10000)
+    .sort((a, b) => a[1].localeCompare(b[1]));
+  if (!cand.length) throw new Error('daily report: no TMF near-month row for ' + qd);
+  const c = cand[0];
+  const n = v => num(String(v ?? '').replaceAll(',', '').replace(/[▲▼]/g, ''));
+  const sign = v => String(v).includes('▼') ? -1 : 1;
+  const price = n(c[5]), chgPoints = n(c[6]) != null ? sign(c[6]) * n(c[6]) : null;
+  const afterClose = mins >= 13 * 60 + 45;
+  return { name: '微台指近一', code: 'TMF', contract: 'TMF ' + c[1], dispName: '微型臺指期貨 ' + c[1],
+    price, prev: price != null && chgPoints != null ? price - chgPoints : n(c[11]),
+    chg: n(c[7]) != null ? sign(c[7]) * n(c[7]) : null, chgPoints,
+    open: n(c[2]), high: n(c[3]), low: n(c[4]), volume: n(c[9]),
+    time: afterClose ? '13:45:00' : null, date: tpDate.replaceAll('-', ''),
+    dataTime: afterClose ? new Date(tpDate + 'T13:45:00+08:00').toISOString() : now.toISOString(),
+    fetchedAt: now.toISOString(), session,
+    source: '期交所每日交易行情（一般交易時段最後成交，備援；非夜盤即時）微台指近一 TMF ' + c[1],
+    sourceUrl: url, fallback: true };
+}
+
+try { out.futures = await fetchTaifexMisTmf(); }
+catch (e) {
+  out.errors.push('TAIFEX MIS TMF: ' + String(e.message).slice(0, 160));
+  try { out.futures = await fetchTaifexDailyTmf(); }
+  catch (e2) { out.errors.push('TAIFEX daily TMF fallback: ' + e2.message); }
+}
+
+if (out.futures?.source) out.source = out.futures.source + ' via GitHub Actions' + (session === 'night' ? '（個股/加權=日盤收盤保留）' : '');
 // preserve last good values when a source flakes, marked stale via updatedAt of that part
 try { if (existsSync(new URL('../intraday.json', import.meta.url))) {
   const prev = JSON.parse(readFileSync(new URL('../intraday.json', import.meta.url), 'utf8'));
   if (!out.index && prev.index) { out.index = prev.index; out.indexStale = prev.updatedAt; }
-  if (!out.futures && prev.futures) { out.futures = prev.futures; out.futuresStale = prev.updatedAt; }
+  const prevFutOk = prev.futures && (prev.futures.code === 'TMF' || /微台|TMF/.test(String(prev.futures.name || '') + String(prev.futures.contract || '')));
+  if (prevFutOk && (!out.futures || (out.futures.fallback && prev.futures.dataTime && prev.futures.dataTime > out.futures.dataTime))) { out.futures = prev.futures; out.futuresStale = prev.futures.dataTime || prev.updatedAt; }
   if (!Object.keys(out.stocks).length && prev.stocks) out.stocks = prev.stocks;
 } } catch {}
 if (out.futures?.price && out.index?.price) out.basis = Math.round(out.futures.price - out.index.price);
 writeFileSync(new URL('../intraday.json', import.meta.url), JSON.stringify(out, null, 1));
-console.log('intraday', out.updatedAt, 'index', out.index?.price, 'futures', out.futures?.price, 'stocks', Object.keys(out.stocks).length, out.errors);
+console.log('intraday', out.updatedAt, 'index', out.index?.price, 'futures TMF', out.futures?.price, out.futures?.contract, out.futures?.source, 'stocks', Object.keys(out.stocks).length, out.errors);
