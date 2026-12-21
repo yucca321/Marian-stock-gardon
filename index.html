@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.21-1600"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.21-1600">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.21-1610"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.21-1610">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -52,6 +52,15 @@ th{font-size:12px}}
 .judge .box{background:rgba(255,255,255,.06);border-radius:10px;padding:8px 10px;margin:7px 0}
 .judge .up{color:#ff8fab}.judge .down{color:#63e6be}.judge small{color:#aebadd}
 .judge .break{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.judge .break span{background:rgba(255,255,255,.08);border-radius:999px;padding:2px 9px;font-size:12px}
+.futLive{border:2px solid #c86b8a;background:linear-gradient(160deg,#fff7fa,#fdf7f9)}
+.futLiveTop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.futLiveTop b{font-size:15px}
+.futFresh{display:inline-block;background:#ffe3ec;color:#7a1f3d;border-radius:999px;padding:2px 10px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.futFresh.stale{background:#e7f0fb;color:#14406e}
+.futLivePrice{font-size:20px;font-weight:800;margin:6px 0 2px;font-variant-numeric:tabular-nums;word-break:break-word}
+.futLiveMeta{font-size:14.5px;font-weight:700;line-height:1.6;font-variant-numeric:tabular-nums;word-break:break-word}
+.futLiveMeta .t{background:#fff3bf;padding:0 6px;border-radius:4px;white-space:nowrap}
+.futLiveNote{font-size:12.5px;color:#5a6274;margin-top:4px;word-break:break-word}
 </style></head><body>
 <header><div class="cover"><div class="coverArtWrap"><svg viewBox="0 0 192 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><rect width="192" height="120" fill="#26305a"/><rect y="96" width="192" height="24" fill="#1e4634"/><polyline points="20,82 55,70 90,62 125,50 165,38" fill="none" stroke="#ffd43b" stroke-width="2"/><g fill="#f783ac"><rect x="30" y="70" width="7" height="12"/><rect x="80" y="58" width="7" height="12"/><rect x="130" y="46" width="7" height="12"/></g><g fill="#4dabf7"><rect x="55" y="66" width="7" height="12"/><rect x="105" y="54" width="7" height="12"/></g><rect x="60" y="36" width="22" height="38" fill="#6b4232"/><rect x="63" y="44" width="16" height="14" fill="#ffe3d3"/><polygon points="55,97 71,62 87,97" fill="#ffffff"/><rect x="112" y="38" width="20" height="10" fill="#22242c"/><rect x="113" y="45" width="18" height="14" fill="#ffd9b8"/><rect x="110" y="60" width="24" height="36" fill="#33507a"/><rect x="94" y="54" width="8" height="8" fill="#f783ac"/><text x="96" y="115" text-anchor="middle" font-size="7" fill="#f3c6dd" font-family="monospace" font-weight="bold">MUMU x MARIAN GARDEN</text></svg><canvas id="coverArt" width="192" height="120" role="img" aria-label="Q版穆穆與婚紗瑪麗安在投資花園牽手守護，背景有花與上升K線"></canvas></div><div class="coverText arch"><h1>穆穆與安的投資花園</h1>
 <p class="sub">Marian Investment Garden ・ 純 HTML5 ・ 公開盤後資料 ・ 點標題展開</p>
@@ -105,6 +114,12 @@ th{font-size:12px}}
 </section>
 
 <section id="futures">
+<div class="card futLive" id="futLiveCard" aria-live="polite">
+<div class="futLiveTop"><b>台指期近一・夜盤／盤中價格</b><span class="futFresh" id="futLiveFresh">載入中…</span></div>
+<div class="futLivePrice" id="futLivePrice">價格載入中…</div>
+<div class="futLiveMeta" id="futLiveMeta">資料時間 <span class="t">載入中…</span> 台北・來源 intraday.json（GitHub Actions 每5分鐘抓 TWSE／TAIFEX MIS）・延遲計算中</div>
+<div class="futLiveNote" id="futLiveNote">抓不到時會標明停在最後資料時間，不假裝即時、不編數字。頁面版本時間不是資料時間。</div>
+</div>
 <div class="card"><b>微台指近一（1月）日K・支撐壓力線</b>
 <div class="legend"><span><i></i>壓力（紅）</span><span class="sup"><i></i>支撐（藍）</span><span>數值在右邊</span></div>
 <canvas id="futK" width="760" height="560" role="img" aria-label="微台指近一日K，紅線壓力藍線支撐，數值標在右側"></canvas>
@@ -213,7 +228,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.21-1600（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.21-1610（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -318,7 +333,7 @@ const condLong=["站上月線","投信連買","三大法人同買","量增突破
 const condShort=["跌破月線","法人連賣","週線空頭","融資背離","MACD柱萎縮","KD死叉","量增下跌","反彈站不回壓力","高檔爆量","破前低"];
 function priceBar(s){let x=window.LIVE&&window.LIVE.stocks?window.LIVE.stocks[s.code]:null;
 if(x&&x.price){let when=window.LIVE.updatedAt?new Date(window.LIVE.updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}):'';let stale=window.LIVE.updatedAt&&(Date.now()-new Date(window.LIVE.updatedAt))>15*60000;let diff=x.prev?x.price-x.prev:null;
-return `<b style="font-size:1.3em">${x.price}</b> <span class="${x.chg>=0?'up':'down'}">${diff!=null?(diff>0?'+':'')+diff.toFixed(2)+' ':''}${x.chg>0?'+':''}${x.chg}%</span> <small>開${x.open??'—'} 高${x.high??'—'} 低${x.low??'—'} 量${x.volume?Math.round(x.volume/1000).toLocaleString()+'張':'—'}<br>來源 TWSE MIS盤中（intraday.json）・資料時間 ${when}（台北）${x.time?'・成交時間 '+x.time:''}${stale?'・<span class="hlp">盤中自動更新尚未啟用，資料停在此時間，非即時</span>':''}</small>`}
+return `<b style="font-size:1.3em">${x.price}</b> <span class="${x.chg>=0?'up':'down'}">${diff!=null?(diff>0?'+':'')+diff.toFixed(2)+' ':''}${x.chg>0?'+':''}${x.chg}%</span> <small>開${x.open??'—'} 高${x.high??'—'} 低${x.low??'—'} 量${x.volume?Math.round(x.volume/1000).toLocaleString()+'張':'—'}<br>來源 TWSE MIS盤中（intraday.json）・資料時間 ${when}（台北）${x.time?'・成交時間 '+x.time:''}${stale?'・<span class="hlp">自動更新暫停或來源未回，資料停在此時間，非即時</span>':''}</small>`}
 if(s.price)return `<b style="font-size:1.3em">${s.price}</b> <span class="${s.chg>=0?'up':'down'}">${s.chg>0?'+':''}${s.chg}%</span> <small>來源 每日data.json盤後快照・盤中價暫缺，開高低量待盤中資料，不假裝即時</small>`;
 return `<small>當下價格暫缺（盤中與盤後來源都未回），不編數字</small>`}
 function detail(code){let s=byCode(code);let d=document.getElementById('detail');d.classList.add('on');window._detailCode=code;saveView();
@@ -350,7 +365,7 @@ let _dev=_cl.map((v,i)=>i>=19?(v-sma(_cl,20,i))/sma(_cl,20,i):null).filter(v=>v!
 let _pos=_dev.filter(v=>v>0).sort((a,b)=>a-b),_neg=_dev.filter(v=>v<0).sort((a,b)=>a-b);
 let _ceil=_pos.length?_m20*(1+_pos[Math.floor(_pos.length*.95)]):null,_floor=_neg.length?_m20*(1+_neg[Math.floor(_neg.length*.05)]):null;
 let _mb=document.getElementById('maBar');if(_mb)_mb.innerHTML=`<span>日均線</span><span>MA5 <b>${_m5?.toFixed(2)}</b></span><span>MA10 <b>${_m10?.toFixed(2)}</b></span><span>MA20月線 <b class="hl">${_m20?.toFixed(2)}</b></span><span>MA60季線 <b>${_m60?_m60.toFixed(2):'資料不足'}</b></span><span>乖離月線 <b>${((last.c/_m20-1)*100).toFixed(2)}%</b></span><span>天花板 <b class="hlp">${_ceil?.toFixed(2)}</b></span><span>地板 <b class="hlb">${_floor?.toFixed(2)}</b></span><span class="judge">${_floor&&last.c<=_floor?'跌破地板：爆量才搶反彈':_ceil&&last.c>=_ceil?'碰天花板：不追高、減碼':last.c>_m20?'站上月線，守月線':'月線下，反彈看月線壓力'}</span>`;
-msg.innerHTML=`<small>來源：TWSE上市日K（盤後）近60根 ${rows[Math.max(0,rows.length-60)].d}–${last.d}・收${last.c}・量${Math.round(last.v/1000).toLocaleString()}張・日均線MA5/10/20/60・布林20/2σ・KD9・MACD12/26/9。盤中最後一根隨intraday資料更新並標時間；盤中自動更新尚未啟用時停在最後盤中時間。</small>`;
+msg.innerHTML=`<small>來源：TWSE上市日K（盤後）近60根 ${rows[Math.max(0,rows.length-60)].d}–${last.d}・收${last.c}・量${Math.round(last.v/1000).toLocaleString()}張・日均線MA5/10/20/60・布林20/2σ・KD9・MACD12/26/9。盤中最後一根隨intraday資料更新並標時間；自動更新暫停時停在最後盤中時間並標明。</small>`;
 }catch(e){let c=document.getElementById('k');if(c){let x=c.getContext('2d');x.clearRect(0,0,920,620);x.fillStyle='#5a6274';x.font='22px sans-serif';x.fillText('日K抓不到（上櫃或來源擋住），不畫假K',40,80)}
 let _mb2=document.getElementById('maBar');if(_mb2)_mb2.innerHTML='<span>日均線 MA5/10/20/60：公開日K抓不到，數值待盤後更新，不編數字</span>';
 if(msg)msg.innerHTML=`<small>快照 ${s.price||'—'} ${s.chg||0}%（12/18）；日K待公開資料，不以假圖充數。</small>`}}
@@ -566,10 +581,10 @@ function renderEtf(e){let el=document.getElementById('etfCal');if(!el)return;
  let rows=e.calendar.map(x=>`<tr><td>${x.code} ${x.name}</td><td class="num">${x.date}</td><td class="num">${x.cash==null?'金額未公告':x.cash+'元'}</td><td>${x.state}</td></tr>`).join('');
  el.innerHTML=`<table class="keep"><tr><th>標的池（季配高股息＋0050/006208）</th><th class="num">除息日</th><th class="num">配息</th><th>狀態</th></tr>${rows}</table><small>來源：證交所除權除息預告表，每日07:30／16:30更新${e.dense14!=null?'・未來14天全市場ETF除息 '+e.dense14+' 檔（密集度背景）':''}。未公告者標等1月公告觸發。</small>`;
  let bg=document.getElementById('etfFutBg');if(bg&&e.dense14!=null)bg.innerHTML+=`<br><small>未來14天全市場ETF除息 <b>${e.dense14}</b> 檔；密集度高才算順風背景，仍須短支撐＋15/30分轉強才接多。</small>`}
-function fmtTP(iso){return new Date(iso).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})}
+function fmtTP(iso){let d=new Date(iso);if(isNaN(d))return '時間不明';let p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=x.value);return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute+':'+p.second}
 function ageTxt(iso){let m=Math.round((Date.now()-new Date(iso))/60000);return m<2?'剛剛更新':m<60?'約'+m+'分鐘前':m<1440?'約'+Math.floor(m/60)+'小時'+(m%60)+'分鐘前':'約'+Math.floor(m/1440)+'天前'}
 function futKMeta(src,when){let el=document.getElementById('futKMeta');if(!el||!window.FUTK||!window.FUTK.length)return;let last=window.FUTK[window.FUTK.length-1];
-el.innerHTML=`近22個交易日・最後一根 <b>${last[0]}</b> 開${last[1].toLocaleString()} 高${last[2].toLocaleString()} 低${last[3].toLocaleString()} 收${last[4].toLocaleString()}<br>來源：${src}・資料時間 ${when}（台北）・${window._dailyUpdatedAt?ageTxt(window._dailyUpdatedAt):''}。頁面版本時間不是資料時間。日K為加權指數＋基差約320換算微台座標，非期貨成交價；盤中自動更新尚未啟用時，K線只隨每日07:30／16:30資料更新，不假裝即時。`}
+el.innerHTML=`近22個交易日・最後一根 <b>${last[0]}</b> 開${last[1].toLocaleString()} 高${last[2].toLocaleString()} 低${last[3].toLocaleString()} 收${last[4].toLocaleString()}<br>來源：${src}・資料時間 ${when}（台北）・${window._dailyUpdatedAt?ageTxt(window._dailyUpdatedAt):''}。頁面版本時間不是資料時間。日K為加權指數＋基差約320換算微台座標，非期貨成交價；盤中資料較舊時K線不被覆蓋，只隨每日07:30／16:30資料更新，不假裝即時。`}
 async function loadDaily(){try{let r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;let d=await r.json();if(!window._dailyUpdatedAt||new Date(d.updatedAt)>=new Date(window._dailyUpdatedAt)){window._dailyUpdatedAt=d.updatedAt;if(d.futuresK&&d.futuresK.length>5){window.FUTK=d.futuresK;drawFutK();futKMeta('Yahoo TWII日K＋基差約320（data.json每日更新）',fmtTP(d.updatedAt));try{localStorage.setItem('marianFutK',JSON.stringify({rows:d.futuresK,updatedAt:d.updatedAt,src:'Yahoo TWII日K＋基差約320（data.json每日更新）'}))}catch(e){}}} if(d.market){window._market=d.market;renderJudge(d.market)}
  let when=new Date(d.updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
  document.getElementById('upd').textContent='每日自動更新：平日 07:30／16:30（台北）・資料更新 '+when+(d.errors&&d.errors.length?'・部分來源暫缺，保留快照':'');
@@ -584,14 +599,39 @@ loadDaily();
 // ---- Intraday 5-min refresh (no Muse tokens) ----
 // Browser cannot fetch TWSE/TAIFEX MIS directly (no CORS headers, verified 2026-12-21),
 // so GitHub Actions fetches public MIS every 5 min into intraday.json; page polls it.
-window.LIVE=null;
+window.LIVE=null;window._futFetchErr=false;
+function futDelay(iso){let m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));return m}
+function renderFutLive(d,fetchErr){
+ let priceEl=document.getElementById('futLivePrice'),metaEl=document.getElementById('futLiveMeta'),noteEl=document.getElementById('futLiveNote'),freshEl=document.getElementById('futLiveFresh');
+ if(!priceEl||!metaEl)return;
+ if(!d||!d.updatedAt){priceEl.textContent='台指期近一價格暫缺（抓不到資料）';
+  metaEl.innerHTML='資料時間 <span class="t">抓不到</span> 台北・來源 intraday.json（GitHub Actions 每5分鐘抓 TWSE／TAIFEX MIS）・延遲不明';
+  if(noteEl)noteEl.textContent='目前抓不到 intraday.json，每5分鐘自動重試；不編數字、不假裝即時。';
+  if(freshEl){freshEl.textContent='抓不到・重試中';freshEl.className='futFresh stale'}return}
+ let when=fmtTP(d.updatedAt),delay=futDelay(d.updatedAt),stale=delay>15;
+ let sess=d.session==='night'?'夜盤':d.session==='day'?'盤中':'非交易時段・最後資料';
+ let freshTxt=stale?'已停滯・停在此時間':delay<=7?'新鮮（每5分鐘更新）':'等待下一輪更新';
+ if(freshEl){freshEl.textContent=sess+'・'+freshTxt;freshEl.className='futFresh'+(stale?' stale':'')}
+ let f=d.futures;
+ if(f&&f.price!=null){priceEl.innerHTML='台指期近一'+(d.session==='night'?'夜盤':'')+' <span class="'+(f.chg>=0?'up':'down')+'">'+Number(f.price).toLocaleString()+(f.chg!=null?' '+(f.chg>0?'+':'')+f.chg+'%':'')+'</span>'+(f.time?' <small>成交時間 '+f.time+'</small>':'')+(d.basis!=null?' <small>基差 '+(d.basis>0?'+':'')+d.basis+'</small>':'')}
+ else{priceEl.textContent='台指期近一價格暫缺（來源未回期貨價，不編數字）'}
+ metaEl.innerHTML='資料時間 <span class="t">'+when+'</span> 台北・來源 '+(d.source||'TWSE／TAIFEX MIS via GitHub Actions')+'（intraday.json）・延遲約'+delay+'分鐘・新鮮度：'+freshTxt;
+ let notes=[];
+ if(fetchErr)notes.push('本次抓取失敗，資料停在 '+when+' 台北，保留最後值不假裝即時，每5分鐘自動重試。');
+ else if(stale)notes.push('資料停在 '+when+' 台北（延遲約'+delay+'分鐘），自動更新可能暫停或來源未回，保留最後值不假裝即時。');
+ if(d.futuresStale)notes.push('期貨價為保留值，停在 '+fmtTP(d.futuresStale)+' 台北。');
+ if(d.indexStale)notes.push('加權指數為日盤收盤保留值，停在 '+fmtTP(d.indexStale)+' 台北，不是夜盤即時值。');
+ if(d.errors&&d.errors.length)notes.push('來源錯誤：'+d.errors.join('；'));
+ notes.push('日盤08:45–13:45、夜盤15:00–05:00每5分鐘更新；頁面版本時間不是資料時間。');
+ if(noteEl)noteEl.textContent=notes.join(' ');
+}
 function tpNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}))}
 function inTrading(){let d=tpNow(),m=d.getHours()*60+d.getMinutes(),day=d.getDay();return (day>=1&&day<=5&&m>=525&&m<=830)||(day>=1&&day<=5&&m>=900)||(day>=2&&day<=6&&m<=300)} // day + night session
 async function loadIntraday(){
   let bar=document.getElementById('liveBar');
   try{
     let r=await fetch('intraday.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
-    let d=await r.json();window.LIVE=d;
+    let d=await r.json();window.LIVE=d;window._futFetchErr=false;renderFutLive(d,false);
     let when=fmtTP(d.updatedAt);
     let stale=(Date.now()-new Date(d.updatedAt))>15*60000;
     // stocks: price/chg/volume, then re-render screening+tracking (post-market chip conditions unchanged)
@@ -599,7 +639,7 @@ async function loadIntraday(){
     renderLists();renderTrack();
     // futures + judge intraday input
     let f=d.futures,ix=d.index;
-    if(bar)bar.innerHTML=`<small>${d.session==='night'?'夜盤資料':'盤中資料'} <b>${when}</b>（台北・${ageTxt(d.updatedAt)}・來源 ${d.source||'TWSE/TAIFEX MIS via intraday.json'}・目標每5分鐘）${stale?'・<span class="hlp">自動更新尚未啟用或來源暫停，資料停在此時間，保留最後值不假裝即時</span>':''}<br>`+
+    if(bar)bar.innerHTML=`<small>${d.session==='night'?'夜盤資料':'盤中資料'} <b>${when}</b>（台北・${ageTxt(d.updatedAt)}・來源 ${d.source||'TWSE/TAIFEX MIS via intraday.json'}・目標每5分鐘）${stale?'・<span class="hlp">自動更新暫停或來源未回，資料停在此時間，保留最後值不假裝即時</span>':''}<br>`+
       (ix?`${d.session==='night'?'加權日收':'加權'} <b>${ix.price?.toLocaleString()}</b> <span class="${ix.chg>=0?'up':'down'}">${ix.chg>0?'+':''}${ix.chg}%</span>`:'加權 —')+
       (f?`・台指期近一${d.session==='night'?'夜盤':''} <b>${f.price?.toLocaleString()}</b>${f.time?'（成交 '+f.time+'）':''} <span class="${f.chg>=0?'up':'down'}">${f.chg>0?'+':''}${f.chg}%</span>・基差 <b>${d.basis>0?'+':''}${d.basis??'—'}</b>`:'・台指期來源暫缺，保留階梯判讀')+
       `<br>盤後籌碼/作帳/月機率維持 07:30/16:30 更新，不隨盤中變動。${d.basis!=null&&d.basis>=200?' <span class="hlp">正價差≥200點：ETF填息C不追高，等拉回</span>':''}</small>`;
@@ -623,12 +663,13 @@ async function loadIntraday(){
       if(window._kRows&&window._kRows.length){let rows=window._kRows.map(r=>({...r}));let last=rows[rows.length-1];
         let today=new Date(d.updatedAt).toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei'});
         rows.push({d:'盤中',v:x.volume||last.v,o:x.open||x.price,h:x.high||x.price,l:x.low||x.price,c:x.price});
-        let s=byCode(code);drawK(s,rows);let km=document.getElementById('kmsg');if(km)km.innerHTML=`<small>來源：TWSE上市日K（盤後）＋盤中最後一根 TWSE MIS ${x.time||''}（intraday資料時間 ${when} 台北）${stale?'・<span class="hlp">盤中自動更新尚未啟用，停在此時間</span>':''}・現價${x.price} 量${x.volume?Math.round(x.volume/1000).toLocaleString()+'張':'—'}</small>`;}
+        let s=byCode(code);drawK(s,rows);let km=document.getElementById('kmsg');if(km)km.innerHTML=`<small>來源：TWSE上市日K（盤後）＋盤中最後一根 TWSE MIS ${x.time||''}（intraday資料時間 ${when} 台北）${stale?'・<span class="hlp">自動更新暫停或來源未回，停在此時間</span>':''}・現價${x.price} 量${x.volume?Math.round(x.volume/1000).toLocaleString()+'張':'—'}</small>`;}
     }
-  }catch(e){if(bar)bar.innerHTML='<small>盤中即時暫時抓不到，保留最後值與盤後判讀，不編數字。日盤08:45–13:45、夜盤15:00–05:00每5分鐘自動重試。</small>'}
+  }catch(e){window._futFetchErr=true;renderFutLive(window.LIVE,true);if(bar)bar.innerHTML='<small>盤中／夜盤資料暫時抓不到'+(window.LIVE&&window.LIVE.updatedAt?'，資料停在 <b>'+fmtTP(window.LIVE.updatedAt)+'</b> 台北（延遲約'+futDelay(window.LIVE.updatedAt)+'分鐘）':'')+'，保留最後值與盤後判讀，不編數字。日盤08:45–13:45、夜盤15:00–05:00每5分鐘自動重試。</small>'}
 }
 loadIntraday();
 setInterval(()=>{if(!document.hidden&&inTrading())loadIntraday()},5*60*1000);
+setInterval(()=>{if(window.LIVE)renderFutLive(window.LIVE,window._futFetchErr)},60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&inTrading())loadIntraday()});
 
 
@@ -670,8 +711,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.21-1600')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.21-1600');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.21-1600',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.21-1610')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.21-1610');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.21-1610',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 
