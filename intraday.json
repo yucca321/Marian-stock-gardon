@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T14:54:55.523Z",
+ "updatedAt": "2026-12-21T14:57:38.174Z",
  "timezone": "Asia/Taipei",
  "session": "night",
  "source": "期交所每日交易行情（一般交易時段最後成交，備援；非夜盤即時）微台指近一 TMF 202701 via GitHub Actions（個股/加權=日盤收盤保留）",
@@ -245,7 +245,7 @@
   "time": "13:45:00",
   "date": "20261221",
   "dataTime": "2026-12-21T05:45:00.000Z",
-  "fetchedAt": "2026-12-21T14:54:55.523Z",
+  "fetchedAt": "2026-12-21T14:57:38.174Z",
   "session": "night",
   "source": "期交所每日交易行情（一般交易時段最後成交，備援；非夜盤即時）微台指近一 TMF 202701",
   "sourceUrl": "https://www.taifex.com.tw/cht/3/futDailyMarketReport?queryType=2&marketCode=0&commodity_id=TMF&queryDate=2026/12/21",
@@ -262,6 +262,6 @@
   "volume": null,
   "time": "10:22:00"
  },
- "indexStale": "2026-12-21T08:27:33.913Z",
+ "indexStale": "2026-12-21T14:54:55.523Z",
  "basis": 331
 }

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.21-2255"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.21-2255">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.21-2300"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.21-2300">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -117,8 +117,8 @@ th{font-size:12px}}
 <div class="card futLive" id="futLiveCard" aria-live="polite">
 <div class="futLiveTop"><b>微台指近一・夜盤／盤中價格</b><span class="futFresh" id="futLiveFresh">載入中…</span></div>
 <div class="futLivePrice" id="futLivePrice">價格載入中…</div>
-<div class="futLiveMeta" id="futLiveMeta">資料時間 <span class="t">載入中…</span> 台北・來源 intraday.json（GitHub Actions 每5分鐘抓玩股網微台指近一 WTMP&，備援期交所）・延遲計算中</div>
-<div class="futLiveNote" id="futLiveNote">抓不到時會標明停在最後資料時間，不假裝即時、不編數字。頁面版本時間不是資料時間。</div>
+<div class="futLiveMeta" id="futLiveMeta">資料時間 <span class="t">載入中…</span> 台北・來源 intraday.json（雙來源：日盤期交所、夜盤玩股網微台 WTMP&（WTXP&是大台不混用），GitHub Actions 每5分鐘）・延遲計算中</div>
+<div class="futLiveNote" id="futLiveNote">抓不到時會標明停在最後資料時間，不假裝即時、不編數字。頁面版本時間不是資料時間。</div><div class="card" id="wantgooRef"><b>玩股網期權參考（公開頁面・點開看）</b><br><small>挑能轉判斷的：<a href="https://www.wantgoo.com/futures" target="_blank" rel="noopener">期權總覽：三大法人期貨未平倉・選擇權P/C比・周選擇權支撐壓力・CDP/三關價/Pivot ↗</a>（來源玩股網，數值JS即時載入、伺服器抓取常被擋，故只放連結不編數字；花園樞紐/支撐壓力已用公開盤後資料計算）。捨：付費/會員文章、需登入自選、抓不到值的即時五檔。</small></div>
 </div>
 <div class="card"><b>微台指近一（1月）日K・支撐壓力線</b>
 <div class="legend"><span><i></i>壓力（紅）</span><span class="sup"><i></i>支撐（藍）</span><span>數值在右邊</span></div>
@@ -228,7 +228,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.21-2255（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.21-2300（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -605,7 +605,7 @@ function renderFutLive(d,fetchErr){
  let priceEl=document.getElementById('futLivePrice'),metaEl=document.getElementById('futLiveMeta'),noteEl=document.getElementById('futLiveNote'),freshEl=document.getElementById('futLiveFresh');
  if(!priceEl||!metaEl)return;
  if(!d||!d.updatedAt){priceEl.textContent='微台指近一價格暫缺（抓不到資料）';
-  metaEl.innerHTML='資料時間 <span class="t">抓不到</span> 台北・來源 intraday.json（GitHub Actions 每5分鐘抓玩股網微台指近一 WTMP&，備援期交所）・延遲不明';
+  metaEl.innerHTML='資料時間 <span class="t">抓不到</span> 台北・來源 intraday.json（雙來源：日盤期交所、夜盤玩股網微台 WTMP&（WTXP&是大台不混用），GitHub Actions 每5分鐘）・延遲不明';
   if(noteEl)noteEl.textContent='目前抓不到 intraday.json，每5分鐘自動重試；不編數字、不假裝即時。';
   if(freshEl){freshEl.textContent='抓不到・重試中';freshEl.className='futFresh stale'}return}
  let f0=d.futures;let when=fmtTP((f0&&f0.dataTime)||d.updatedAt),delay=futDelay((f0&&f0.dataTime)||d.updatedAt),stale=delay>15;
@@ -712,8 +712,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.21-2255')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.21-2255');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.21-2255',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.21-2300')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.21-2300');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.21-2300',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 

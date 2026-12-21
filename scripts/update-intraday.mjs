@@ -150,12 +150,16 @@ async function fetchTaifexDailyTmf() {
     sourceUrl: url, fallback: true };
 }
 
-try { out.futures = await fetchWantGooTmf(); }
+// Dual source (穆穆 2026-12-21): day session TAIFEX, night session WantGoo WTMP& (微台近一).
+// WTXP& is 大台台指期盤後, NOT 微台 — never substituted; 微台近一 is the quoted contract.
+const primary = session === 'night' ? fetchWantGooTmf : fetchTaifexMisTmf;
+const secondary = session === 'night' ? fetchTaifexMisTmf : fetchWantGooTmf;
+try { out.futures = await primary(); }
 catch (e) {
-  out.errors.push('WantGoo WTMP&: ' + String(e.message).slice(0, 160));
-  try { out.futures = await fetchTaifexMisTmf(); }
+  out.errors.push((session === 'night' ? 'WantGoo WTMP&: ' : 'TAIFEX MIS TMF: ') + String(e.message).slice(0, 160));
+  try { out.futures = await secondary(); }
   catch (e2) {
-    out.errors.push('TAIFEX MIS TMF: ' + String(e2.message).slice(0, 160));
+    out.errors.push((session === 'night' ? 'TAIFEX MIS TMF: ' : 'WantGoo WTMP&: ') + String(e2.message).slice(0, 160));
     try { out.futures = await fetchTaifexDailyTmf(); }
     catch (e3) { out.errors.push('TAIFEX daily TMF fallback: ' + e3.message); }
   }
