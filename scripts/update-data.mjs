@@ -64,7 +64,7 @@ if(!out.news.length){for(const u of ['https://feeds.feedburner.com/rsscna/financ
 out.news=out.news.slice(0,12);
 // Micro TAIEX near-month daily K coordinates: TWII daily + basis 320
 {const y=await get('https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range=1y&interval=1d');const r=y?.chart?.result?.[0],q=r?.indicators?.quote?.[0];
- if(r&&q){const rows=r.timestamp.map((t,i)=>({t,o:q.open[i],h:q.high[i],l:q.low[i],c:q.close[i]})).filter(a=>[a.o,a.h,a.l,a.c].every(v=>v!=null&&!Number.isNaN(v)));
+ if(r&&q){const meta=r.meta||{};const rows=r.timestamp.map((t,i)=>{let c=q.close[i];const d=new Date(t*1000+8*3600e3),md=meta.regularMarketTime?new Date(meta.regularMarketTime*1000+8*3600e3):null;if(c==null&&meta.regularMarketPrice!=null&&md&&d.getUTCFullYear()===md.getUTCFullYear()&&d.getUTCMonth()===md.getUTCMonth()&&d.getUTCDate()===md.getUTCDate())c=meta.regularMarketPrice;return {t,o:q.open[i],h:q.high[i],l:q.low[i],c}}).filter(a=>[a.o,a.h,a.l,a.c].every(v=>v!=null&&!Number.isNaN(v)));
   out.futuresK=rows.slice(-22).map(a=>{const d=new Date(a.t*1000+8*3600e3);return [String(d.getUTCMonth()+1).padStart(2,'0')+'/'+String(d.getUTCDate()).padStart(2,'0'),Math.round(a.o+320),Math.round(a.h+320),Math.round(a.l+320),Math.round(a.c+320)]});
   const last=rows.at(-1),prev=rows.at(-2),ld=new Date(last.t*1000+8*3600e3);
   let chipsYi=0,marginChg=0;for(const [code,c] of Object.entries(out.chips)){const px=out.stocks[code]?.price;if(px&&c.tot)chipsYi+=c.tot*px/1e8;if(c.marginChg)marginChg+=c.marginChg}
@@ -72,13 +72,15 @@ out.news=out.news.slice(0,12);
   out.market={date:ld.getUTCFullYear()+'-'+String(ld.getUTCMonth()+1).padStart(2,'0')+'-'+String(ld.getUTCDate()).padStart(2,'0'),chg:prev?+((last.c/prev.c-1)*100).toFixed(2):null,closes:rows.map(a=>+a.c.toFixed(2)),highs:rows.map(a=>+a.h.toFixed(2)),lows:rows.map(a=>+a.l.toFixed(2)),chipsYi:+chipsYi.toFixed(1),marginChg,usAvg:usVals.length?+(usVals.reduce((a,b)=>a+b,0)/usVals.length).toFixed(2):null}}
  else out.errors.push('TWII futuresK')}
 // Overlay TWSE official index closes (Yahoo TWII can lag a trading day -> judge stuck on old date)
-{const now=new Date();const ym=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+'01';
- const j=await get('https://www.twse.com.tw/exchangeReport/FMTQIK?response=json&date='+ym);
- if(j?.data?.length&&out.market){const rows=j.data.map(r=>({d:String(r[0]).replace(/\//g,'-'),c:num(r[4])})).filter(r=>r.c);
+{const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));
+ const yms=[0,1].map(back=>{const d=new Date(now.getFullYear(),now.getMonth()-back,1);return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+'01'});
+ const js=await Promise.all(yms.map(ym=>get('https://www.twse.com.tw/exchangeReport/FMTQIK?response=json&date='+ym)));
+ const allData=js.flatMap(j=>j?.data||[]);
+ if(allData.length&&out.market){const rows=allData.map(r=>{const m=String(r[0]).trim().match(/^(\d{3})\/(\d{2})\/(\d{2})$/);return {d:m?`${+m[1]+1911}-${m[2]}-${m[3]}`:String(r[0]).replace(/\//g,'-'),c:num(r[4])}}).filter(r=>r.c).sort((a,b)=>a.d.localeCompare(b.d));
   const last=rows.at(-1);
   if(last&&last.d>out.market.date){out.market.closes.push(last.c);out.market.highs.push(last.c);out.market.lows.push(last.c);out.market.chg=rows.length>1?+((last.c/rows.at(-2).c-1)*100).toFixed(2):out.market.chg;out.market.date=last.d;
    const md=last.d.slice(5).replace('-','/');out.futuresK.push([md,Math.round(last.c+320),Math.round(last.c+320),Math.round(last.c+320),Math.round(last.c+320)]);out.futuresK=out.futuresK.slice(-22)}
-  else if(last&&last.d===out.market.date){out.market.closes[out.market.closes.length-1]=last.c}}}
+  else if(last&&last.d===out.market.date){out.market.closes[out.market.closes.length-1]=last.c;if(rows.length>1)out.market.chg=+((last.c/rows.at(-2).c-1)*100).toFixed(2)}}}
  // ETF ex-dividend calendar (TWSE TWT48U_ALL, public post-market). Pool: quarterly high-dividend + 0050/006208.
 // Unannounced Jan dates stay null -> page shows waiting-for-announcement, never fabricated.
 {const pool=['0056','00878','00919','00713','00918','0050','006208'];
