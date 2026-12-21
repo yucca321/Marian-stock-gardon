@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-0240"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-0240">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-0300"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-0300">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -210,7 +210,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-0240（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-0300（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -253,6 +253,9 @@ S("3036","文曄",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤
 S("2548","華固",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
 S("2851","中再保",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出"),
 S("8926","台汽電",0,0,3,3,["ETF填息B成分","00919換股納入"],"換股買盤觀察","等1月同週除息權重排序","跌破10日線","買盤退潮出")];
+window._dailyState='loading';window._dailyScreenDate='';window._pxDate='';
+function normDate8(v){let d=String(v||'').replace(/\D/g,'');if(d.length===7)return String(+d.slice(0,3)+1911)+d.slice(3);if(d.length===8)return d;return ''}
+function dateTxt8(d){return d&&d.length===8?d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6):(d||'')}
 const byCode=c=>stocks.find(x=>x.code==c)||S(c,"追蹤中",0,0,0,0,["待公開資料更新"],"待更新","-","-","-");
 const sideOf=s=>s.short>s.long?'short':'long';
 function applyConditions(s,rows){if(!rows||rows.length<30)return false;let closes=rows.map(r=>r.c),n=rows.length,last=rows[n-1],prev=rows[n-2];
@@ -278,7 +281,7 @@ let tracked=["2330","0050","2344","6770","5314","2317","2454","6488","3532","501
 function isTracked(c){return tracked.includes(c)}
 function trackBtn(s){return isTracked(s.code)?`<button onclick="event.stopPropagation();untrack('${s.code}')">－移除追蹤</button>`:`<button onclick="event.stopPropagation();track('${s.code}')">＋加入追蹤</button>`}
 function card(s){return `<div class="card stock" onclick="detail('${s.code}')"><b>${s.code} ${s.name}</b> ${s.price?`<span class="hl">${s.price}</span> <span class="${s.chg>=0?'up':'down'}">${s.chg>0?'+':''}${s.chg}%</span>`:'<small>待盤後更新</small>'}<br>多方 <span class="hlp">${s.long}/10</span>・空方 <span class="hlb">${s.short}/10</span><br>${s.tags.map(t=>`<span class="tag ${s.short>s.long?'bad':'good'}">${t}</span>`).join('')}<br><small>進場 ${s.entry}｜停損 ${s.stop}｜目標 ${s.target}</small><br>${trackBtn(s)}</div>`}
-function renderLists(){let openIdx=[...document.querySelectorAll('#methodList .fold')].map((e,i)=>e.classList.contains('open')?i:-1).filter(i=>i>=0);
+function renderLists(){if(window._dailyState==='loading'){let h='<small>選股資料載入中…內建 12/18 快照先不顯示，避免舊價誤導穆穆</small>';let a=document.getElementById('topLong'),b=document.getElementById('topShort'),m=document.getElementById('methodList');if(a)a.innerHTML=h;if(b)b.innerHTML=h;if(m)m.innerHTML='<div class="card">'+h+'</div>';return}let openIdx=[...document.querySelectorAll('#methodList .fold')].map((e,i)=>e.classList.contains('open')?i:-1).filter(i=>i>=0);
 document.getElementById('topLong').innerHTML=stocks.filter(s=>sideOf(s)=='long').sort((a,b)=>(b.long-b.short)-(a.long-a.short)).slice(0,5).map(card).join('')||'<small>目前無多方</small>';
 document.getElementById('topShort').innerHTML=stocks.filter(s=>sideOf(s)=='short').sort((a,b)=>(b.short-b.long)-(a.short-a.long)).slice(0,5).map(card).join('')||'<small>目前無空方</small>';
 const methods=[
@@ -301,7 +304,7 @@ window._voteCard='<div class="card fold"><button class="head" onclick="fold(this
 document.getElementById('methodList').innerHTML=window._voteCard+methods.map(m=>{let codes=[...new Set([...m[2],...m[3]])];let grids=codes.length?`<h3>▲ 多方選股</h3><div class="grid">${codes.map(byCode).filter(s=>sideOf(s)=='long').map(card).join('')||'<small>條件變動後目前無多方</small>'}</div><h3>▼ 空方／避開</h3><div class="grid">${codes.map(byCode).filter(s=>sideOf(s)=='short').map(card).join('')||'<small>條件變動後目前無空方</small>'}</div>`:'';return `<div class="card fold"><button class="head" onclick="fold(this)"><span>${m[0]}</span><span class="arrow">▶</span></button><div class="body"><p>${m[1]}</p>${m[4]||''}${grids}</div></div>`}).join('');if(window._etfData)renderEtf(window._etfData);document.querySelectorAll('#methodList .fold').forEach((e,i)=>{e.classList.toggle('open',openIdx.includes(i))})}
 renderLists();
 function save(){try{localStorage.setItem('marianTrack',JSON.stringify(tracked))}catch(e){}}
-function renderTrack(){let arr=[...tracked].map(byCode);let v=document.getElementById('sortSel').value;
+function renderTrack(){if(window._dailyState==='loading'){let h='<small>追蹤資料載入中…內建 12/18 快照先不顯示</small>';let a=document.getElementById('trackLong'),b=document.getElementById('trackShort');if(a)a.innerHTML=h;if(b)b.innerHTML=h;return}let arr=[...tracked].map(byCode);let v=document.getElementById('sortSel').value;
 if(v=='chgAsc')arr.sort((a,b)=>a.chg-b.chg);if(v=='chgDesc')arr.sort((a,b)=>b.chg-a.chg);if(v=='long')arr.sort((a,b)=>b.long-a.long);if(v=='code')arr.sort((a,b)=>a.code.localeCompare(b.code));
 let longs=arr.filter(s=>s.long>=s.short),shorts=arr.filter(s=>s.short>s.long);
 document.getElementById('longCount').textContent='('+longs.length+'檔)';
@@ -352,7 +355,7 @@ let _mb=document.getElementById('maBar');if(_mb)_mb.innerHTML=`<span>日均線</
 msg.innerHTML=`<small>${rows[Math.max(0,rows.length-60)].d}–${last.d}・收${last.c}</small>`;
 }catch(e){let c=document.getElementById('k');if(c){let x=c.getContext('2d');x.clearRect(0,0,920,620);x.fillStyle='#5a6274';x.font='22px sans-serif';x.fillText('日K暫缺',40,80)}
 let _mb2=document.getElementById('maBar');if(_mb2)_mb2.innerHTML='<span>日均線 MA5/10/20/60：公開日K抓不到，數值待盤後更新，不編數字</span>';
-if(msg)msg.innerHTML=`<small>快照 ${s.price||'—'} ${s.chg||0}%（12/18）；日K待公開資料，不以假圖充數。</small>`}}
+if(msg)msg.innerHTML=`<small>快照 ${s.price||'—'} ${s.chg||0}%（${window._dailyScreenDate?dateTxt8(window._dailyScreenDate):'2026-12-18 內建快照'}）；日K待公開資料，不以假圖充數。</small>`}}
 function sma(a,n,i){if(i<n-1)return null;let t=0;for(let k=i-n+1;k<=i;k++)t+=a[k];return t/n}
 function drawK(s,allRows){let c=document.getElementById('k');if(!c)return;let x=c.getContext('2d'),W=920,H=620,L=64,R=14;
 x.clearRect(0,0,W,H);x.font='13px sans-serif';
@@ -479,8 +482,13 @@ document.getElementById('seasonOut').innerHTML=v>=avg?`<span class="hlp">已漲$
 seasonJudge();
 async function fetchPublic(){let msg='安正在抓公開資料…';['fetchResult','newsFetch'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=msg});
 try{let r=await fetch('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL');let j=await r.json();
-(Array.isArray(j)?j:[]).forEach(r=>{let s=stocks.find(x=>x.code==r.Code);if(s){let c=parseFloat(r.ClosingPrice),o=parseFloat(r.OpeningPrice);if(isFinite(c)&&c>0){s.price=c;if(isFinite(o)&&o>0)s.chg=+((c/o-1)*100).toFixed(2)}}});renderLists();renderTrack();
-let t=`<span class="hl">已抓到 TWSE 公開資料 ${Array.isArray(j)?j.length:''} 筆</span> ${new Date().toLocaleString('zh-TW')}`;
+let rows=Array.isArray(j)?j:[],fetchDate=rows.reduce((a,r)=>{let d=normDate8(r.Date);return d>a?d:a},'');
+let curDate=window._pxDate||window._dailyScreenDate||'';
+if(curDate&&(!fetchDate||fetchDate<curDate)){let t='<span class="hl">公開資料日期 '+dateTxt8(fetchDate)+' 較舊，未覆寫目前 '+dateTxt8(curDate)+' 的價格</span>';['fetchResult','newsFetch'].forEach(id=>{let e=document.getElementById(id);if(e)e.innerHTML=t});return}
+rows.forEach(r=>{if(fetchDate&&normDate8(r.Date)&&normDate8(r.Date)<fetchDate)return;let s=stocks.find(x=>x.code==r.Code);if(s){let c=parseFloat(r.ClosingPrice),o=parseFloat(r.OpeningPrice);if(isFinite(c)&&c>0){s.price=c;if(isFinite(o)&&o>0)s.chg=+((c/o-1)*100).toFixed(2)}}});
+if(fetchDate){window._pxDate=fetchDate;window._pxAt=new Date().toISOString();if(window._dailyState!=='loaded'){window._dailyState='loaded';document.querySelectorAll('.screenMeta').forEach(e=>e.textContent='選股 '+dateTxt8(fetchDate)+'・公開資料')}}
+renderLists();renderTrack();
+let t=`<span class="hl">已抓到 TWSE 公開資料 ${rows.length} 筆（${dateTxt8(fetchDate)}）</span> ${new Date().toLocaleString('zh-TW')}`;
 ['fetchResult','newsFetch'].forEach(id=>{let e=document.getElementById(id);if(e)e.innerHTML=t});
 let u=document.getElementById('upd');if(u)u.textContent='公開資料抓取 '+new Date().toLocaleString('zh-TW')}catch(e){
 let t='<span class="hl">暫時抓不到，保留快照</span> ';
@@ -573,20 +581,25 @@ function fmtTP(iso){let d=new Date(iso);if(isNaN(d))return '時間不明';let p=
 function ageTxt(iso){let m=Math.round((Date.now()-new Date(iso))/60000);return m<2?'剛剛更新':m<60?'約'+m+'分鐘前':m<1440?'約'+Math.floor(m/60)+'小時'+(m%60)+'分鐘前':'約'+Math.floor(m/1440)+'天前'}
 function futKMeta(src,when){let _d=document.getElementById('futKMetaDay');if(_d)_d.textContent=when||''}
 function futKNightMeta(when){drawFutK()}
-async function loadDaily(){try{let r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;let d=await r.json();if(!window._dailyUpdatedAt||new Date(d.updatedAt)>=new Date(window._dailyUpdatedAt)){window._dailyUpdatedAt=d.updatedAt;if(d.futuresK&&d.futuresK.length>5){window.FUTK=d.futuresK;drawFutK();futKMeta('Yahoo TWII日K＋基差約320（data.json每日更新）',fmtTP(d.updatedAt));try{localStorage.setItem('marianFutK',JSON.stringify({rows:d.futuresK,updatedAt:d.updatedAt,src:'Yahoo TWII日K＋基差約320（data.json每日更新）'}))}catch(e){}}} if(d.market){window._market=d.market;renderJudge(d.market)}
+async function loadDaily(){try{let r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;let d=await r.json();
+ // 整包單調守衛：screenDate/updatedAt 較舊、或舊格式無 screenDate/stocksDate，整包丟棄不覆寫（2026-12-22 線上舊包標籤新、價格舊的教訓）
+ let sd=normDate8(d.screenDate||d.stocksDate),updMs=Date.parse(d.updatedAt||'');
+ if(!sd||(window._dailyScreenDate&&sd<window._dailyScreenDate)||(!window._dailyScreenDate&&window._pxDate&&sd<window._pxDate)||(window._dailyUpdatedAt&&!(updMs>=Date.parse(window._dailyUpdatedAt)))){console.warn('loadDaily: 舊資料包已丟棄',{screenDate:sd,updatedAt:d.updatedAt});if(window._dailyState==='loading'){window._dailyState='snapshot';document.querySelectorAll('.screenMeta').forEach(e=>e.textContent='選股 2026-12-18 內建快照（線上資料包較舊已丟棄，價格可能舊，安重試中）');renderLists();renderTrack()}if(window._dailyState!=='loaded')setTimeout(loadDaily,60000);return}
+ window._dailyScreenDate=sd;window._dailyState='loaded';
+ if(!window._dailyUpdatedAt||new Date(d.updatedAt)>=new Date(window._dailyUpdatedAt)){window._dailyUpdatedAt=d.updatedAt;if(d.futuresK&&d.futuresK.length>5){window.FUTK=d.futuresK;drawFutK();futKMeta('Yahoo TWII日K＋基差約320（data.json每日更新）',fmtTP(d.updatedAt));try{localStorage.setItem('marianFutK',JSON.stringify({rows:d.futuresK,updatedAt:d.updatedAt,src:'Yahoo TWII日K＋基差約320（data.json每日更新）'}))}catch(e){}}} if(d.market){window._market=d.market;renderJudge(d.market)}
  let when=new Date(d.updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
  document.getElementById('upd').textContent=when;
  window.dailyChips=d.chips||{};window.dailyDate=d.chipsDate||'';
- let sd=String(d.screenDate||d.chipsDate||'');let sdTxt=sd.length==8?sd.slice(0,4)+'-'+sd.slice(4,6)+'-'+sd.slice(6):sd;
- document.querySelectorAll('.screenMeta').forEach(e=>e.textContent='選股 '+sdTxt+'・'+fmtTP(d.updatedAt).slice(11,16));
- if(d.stocks&&(!window._pxAt||new Date(d.updatedAt)>=new Date(window._pxAt))){window._pxAt=d.updatedAt;stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg}})}
+ let sdTxt=dateTxt8(sd),pxD=normDate8(d.stocksDate);
+ document.querySelectorAll('.screenMeta').forEach(e=>e.textContent='選股 '+sdTxt+'・'+fmtTP(d.updatedAt).slice(11,16)+(pxD&&pxD<sd?'・價格 '+dateTxt8(pxD)+' 落後':'' ));
+ if(d.stocks&&(!window._pxAt||new Date(d.updatedAt)>=new Date(window._pxAt))){window._pxAt=d.updatedAt;if(pxD)window._pxDate=pxD;stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg}})}
  renderLists();renderTrack();renderEtf(d.etfDividend);
  if(d.us&&Object.keys(d.us).length){document.getElementById('usTitle').textContent=' 美股收盤（每日更新）';
   document.getElementById('usLive').innerHTML='<table>'+Object.entries(d.us).map(([k,v])=>`<tr><th>${k}</th><td>${v.close??'—'}</td><td class="${v.chg>=0?'up':'down'}">${v.chg==null?'':(v.chg>0?'+':'')+v.chg+'%'}</td><td><small>${v.date||''}</small></td></tr>`).join('')+'</table>'}
  if(d.crypto&&d.crypto.BTC)document.getElementById('cryptoLive').innerHTML=`<p>BTC <b>${d.crypto.BTC.usd?.toLocaleString()??'—'}</b> <span class="${d.crypto.BTC.chg24h>=0?'up':'down'}">${d.crypto.BTC.chg24h?.toFixed(2)??''}%</span>・ETH <b>${d.crypto.ETH?.usd?.toLocaleString()??'—'}</b> <span class="${d.crypto.ETH?.chg24h>=0?'up':'down'}">${d.crypto.ETH?.chg24h?.toFixed(2)??''}%</span> <small>24h・每日更新</small></p>`;
  if(d.news&&d.news.length)document.getElementById('newsLive').innerHTML=d.news.map(n=>`<li><a href="${n.url}" target="_blank" rel="noopener">${n.title} ↗</a> <small>${n.topic||''}</small></li>`).join('');
-}catch(e){document.getElementById('upd').textContent=''}}
-loadDaily();
+}catch(e){if(window._dailyState==='loading'){window._dailyState='snapshot';document.querySelectorAll('.screenMeta').forEach(x=>x.textContent='選股 2026-12-18 內建快照（data.json 載入失敗，價格可能舊，安重試中）');renderLists();renderTrack()}if(window._dailyState!=='loaded')setTimeout(loadDaily,60000)}}
+loadDaily();setInterval(()=>{if(!document.hidden&&window._dailyState==='loaded')loadDaily()},5*60*1000);
 // ---- Intraday 5-min refresh (no Muse tokens) ----
 // Browser cannot fetch TWSE/TAIFEX MIS directly (no CORS headers, verified 2026-12-21),
 // so GitHub Actions fetches public MIS every 5 min into intraday.json; page polls it.
@@ -724,8 +737,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-0240')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-0240');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.22-0240',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-0300')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-0300');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.22-0300',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 

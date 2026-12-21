@@ -2,15 +2,17 @@
 // Daily public-data updater (no AI). Partial failures -> null, never fabricated.
 import {writeFile,readFile} from 'node:fs/promises';
 const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite(n)?n:null};
+// Normalize ROC (1151221 / 115/12/21) or Gregorian (20261221 / 2026-12-21) dates to YYYYMMDD; null if unparseable.
+const normDate=v=>{const d=String(v??'').replace(/\D/g,'');if(d.length===7)return String(+d.slice(0,3)+1911)+d.slice(3);if(d.length===8)return d;return null};
 async function get(url,type='json'){try{const r=await fetch(url,{headers:{'user-agent':'marian-garden/1.0'},signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error(r.status);return type==='json'?await r.json():await r.text()}catch(e){console.error(url,e.message);return null}}
-const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/CoinGecko/GoogleNewsRSS',stocks:{},stocksDate:null,screenDate:null,chips:{},chipsDate:null,us:{},crypto:{},news:[],futuresK:[],market:null,etfDividend:null,errors:[]};
+const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/CoinGecko/GoogleNewsRSS',stocks:{},stocksDate:null,tpexStocksDate:null,screenDate:null,chips:{},chipsDate:null,us:{},crypto:{},news:[],futuresK:[],market:null,etfDividend:null,errors:[]};
 // TWSE all listed
 let j=await get('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL');
-if(Array.isArray(j))for(const r of j){const c=num(r.ClosingPrice),o=num(r.OpeningPrice);const dm=String(r.Date||'').match(/^(\d{3,4})(\d{2})(\d{2})$/);if(dm){const y=+dm[1]<1000?+dm[1]+1911:+dm[1];const ds=`${y}${dm[2]}${dm[3]}`;if(!out.stocksDate||ds>out.stocksDate)out.stocksDate=ds}if(r.Code&&c)out.stocks[r.Code]={name:r.Name,price:c,chg:o?+((c/o-1)*100).toFixed(2):null,volume:num(r.TradeVolume)}}
+if(Array.isArray(j))for(const r of j){const c=num(r.ClosingPrice),o=num(r.OpeningPrice);const ds=normDate(r.Date);if(ds&&(!out.stocksDate||ds>out.stocksDate))out.stocksDate=ds;if(r.Code&&c)out.stocks[r.Code]={name:r.Name,price:c,chg:o?+((c/o-1)*100).toFixed(2):null,volume:num(r.TradeVolume),date:ds}}
 else out.errors.push('TWSE STOCK_DAY_ALL');
 // TPEx mainboard quotes
 let t=await get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes');
-if(Array.isArray(t))for(const r of t){const code=r.SecuritiesCompanyCode||r.Code,c=num(r.Close||r.ClosingPrice);if(code&&c&&!out.stocks[code])out.stocks[code]={name:r.CompanyName||r.Name,price:c,chg:null,volume:num(r.TradingShares||r.TradeVolume)}}
+if(Array.isArray(t))for(const r of t){const code=r.SecuritiesCompanyCode||r.Code,c=num(r.Close||r.ClosingPrice),ds=normDate(r.Date);if(ds&&(!out.tpexStocksDate||ds>out.tpexStocksDate))out.tpexStocksDate=ds;if(code&&c&&!out.stocks[code])out.stocks[code]={name:r.CompanyName||r.Name,price:c,chg:null,volume:num(r.TradingShares||r.TradeVolume),date:ds}}
 else out.errors.push('TPEx quotes');
 
 // Per-stock post-market chips: TWSE T86 (streaks, ~14 trading days) + MI_MARGN, TPEx 3insti+margin
@@ -34,7 +36,7 @@ if(t86days.length){out.chipsDate=t86days[0].date;
 let tp=await get('https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading');
 if(Array.isArray(tp))for(const r of tp){const code=r.SecuritiesCompanyCode;if(!code||out.chips[code])continue;
  const g=k=>num(r[Object.keys(r).find(x=>x.trim()===k)||'']);
- out.chips[code]={date:String(r.Date||''),f:g('Foreign Investors include Mainland Area Investors (Foreign Dealers excluded)-Difference'),t:g('Securities Investment Trust Companies-Difference'),dl:g('Dealers-Difference'),tot:g('Total Difference'),fStreak:null,tStreak:null}}
+ out.chips[code]={date:normDate(r.Date)||'',f:g('Foreign Investors include Mainland Area Investors (Foreign Dealers excluded)-Difference'),t:g('Securities Investment Trust Companies-Difference'),dl:g('Dealers-Difference'),tot:g('Total Difference'),fStreak:null,tStreak:null}}
 let tm=await get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance');
 if(Array.isArray(tm))for(const r of tm){const c=out.chips[r.SecuritiesCompanyCode];if(c&&c.margin==null){c.margin=num(r.MarginPurchaseBalance);c.marginChg=(num(r.MarginPurchaseBalance)||0)-(num(r.MarginPurchaseBalancePreviousDay)||0);c.short=num(r.ShortSaleBalance);c.shortChg=(num(r.ShortSaleBalance)||0)-(num(r.ShortSaleBalancePreviousDay)||0)}}
 
@@ -108,14 +110,35 @@ if(out.chipsDate&&(!out.stocksDate||out.stocksDate<out.chipsDate)){
   const codes=[...new Set([...html.matchAll(/S\("([0-9A-Z]{4,6})"/g)].map(m=>m[1]))];
   const ex=codes.flatMap(c=>[`tse_${c}.tw`,`otc_${c}.tw`]);
   const mj=await get(`https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=${ex.join('|')}&json=1&delay=0`);
-  let n=0;for(const m of mj?.msgArray||[]){const price=num(m.z)??num(m.trade?.z);const prev=num(m.y);if(m.c&&price){out.stocks[m.c]={name:m.n||out.stocks[m.c]?.name,price,chg:prev?+((price/prev-1)*100).toFixed(2):null,volume:num(m.v)!=null?num(m.v)*1000:null};n++}}
-  if(n)out.stocksDate=out.chipsDate;else out.errors.push('MIS price overlay empty');
+  const hit=new Set();for(const m of mj?.msgArray||[]){const price=num(m.z)??num(m.trade?.z);const prev=num(m.y);const md=normDate(m.d);if(md&&md<out.chipsDate)continue;if(m.c&&price&&codes.includes(m.c)&&!hit.has(m.c)){out.stocks[m.c]={name:m.n||out.stocks[m.c]?.name,price,chg:prev?+((price/prev-1)*100).toFixed(2):null,volume:num(m.v)!=null?num(m.v)*1000:null,date:md||out.chipsDate};hit.add(m.c)}}
+  const need=Math.ceil(codes.length*0.8);
+  if(hit.size>=need)out.stocksDate=out.chipsDate;
+  else out.errors.push(`MIS price overlay coverage ${hit.size}/${codes.length} <80%, stocksDate kept ${out.stocksDate}`);
  }catch(e){out.errors.push('MIS price overlay '+e.message)}}
-// Never let a failed fetch erase previously good news/us/crypto
-try{const old=JSON.parse(await readFile(new URL('../data.json',import.meta.url),'utf8'));
+// Pre-write monotonic guard: a regressed/failed fetch must never overwrite a newer data.json.
+let old=null,retained=false;try{old=JSON.parse(await readFile(new URL('../data.json',import.meta.url),'utf8'))}catch(e){}
+if(old){
  if(!out.news.length&&old.news?.length)out.news=old.news;
  if(!Object.keys(out.us).length&&old.us)out.us=old.us;
  if(!out.crypto.BTC&&old.crypto)out.crypto=old.crypto;
-}catch(e){}
+ const oldChips=Object.keys(old.chips||{}).length,newChips=Object.keys(out.chips||{}).length;
+ const oldChipsDate=normDate(old.chipsDate),newChipsDate=normDate(out.chipsDate);
+ if(oldChips&&(!newChips||(oldChipsDate&&(!newChipsDate||newChipsDate<oldChipsDate))||newChips<oldChips*0.5)){
+  console.error(`chips regressed (new ${newChips}@${newChipsDate} vs old ${oldChips}@${oldChipsDate}); retaining old chips`);
+  retained=true;out.chips=old.chips;out.chipsDate=old.chipsDate;out.errors.push('chips retained from previous data.json')}
+ const oldStocksDate=normDate(old.stocksDate),newStocksDate=normDate(out.stocksDate);
+ if(old.stocks&&Object.keys(old.stocks).length&&oldStocksDate&&(!newStocksDate||newStocksDate<oldStocksDate)){
+  console.error(`stocks regressed (${newStocksDate} < ${oldStocksDate}); retaining old stocks`);
+  retained=true;out.stocks=old.stocks;out.stocksDate=old.stocksDate;out.errors.push('stocks retained from previous data.json')}
+ if(old.market?.date&&(!out.market?.date||out.market.date<old.market.date)){out.market=old.market;if(old.futuresK?.length)out.futuresK=old.futuresK;out.errors.push('market retained from previous data.json')}
+}
+out.screenDate=normDate(out.chipsDate)||normDate(out.stocksDate);
+const oldScreen=old?normDate(old.screenDate||old.chipsDate||old.stocksDate):null;
+if(retained&&oldScreen&&out.screenDate===oldScreen){
+ console.error('screenDate did not advance and data was retained; data.json left untouched (no fake fresh updatedAt)');
+ process.exit(0)}
+if(oldScreen&&(!out.screenDate||out.screenDate<oldScreen)){
+ console.error(`ABORT: new screenDate ${out.screenDate} older than existing ${oldScreen}; data.json left untouched`);
+ process.exit(1)}
 await writeFile(new URL('../data.json',import.meta.url),JSON.stringify(out,null,1)+'\n');
 console.log('chips',Object.keys(out.chips).length,out.chipsDate,'stocks',Object.keys(out.stocks).length,'us',Object.keys(out.us).length,'news',out.news.length,'errors',out.errors);
