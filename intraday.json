@@ -1,73 +1,73 @@
 {
- "updatedAt": "2026-12-21T02:12:53.472Z",
+ "updatedAt": "2026-12-21T02:22:30.423Z",
  "timezone": "Asia/Taipei",
  "source": "TWSE MIS + TAIFEX MIS via GitHub Actions",
  "stocks": {
   "2221": {
    "name": "大甲",
-   "price": 124.5,
+   "price": 126,
    "prev": 127,
-   "chg": -1.97,
+   "chg": -0.79,
    "open": 128,
    "high": 129,
    "low": 124,
-   "volume": 1216000,
-   "time": "10:11:57"
+   "volume": 1244000,
+   "time": "10:22:01"
   },
   "2308": {
    "name": "台達電",
-   "price": 1110,
+   "price": 1120,
    "prev": 1050,
-   "chg": 5.71,
+   "chg": 6.67,
    "open": 1090,
    "high": 1120,
    "low": 1065,
-   "volume": 5830000,
-   "time": "10:12:00"
+   "volume": 6591000,
+   "time": "10:22:00"
   },
   "2317": {
    "name": "鴻海",
-   "price": 225.5,
+   "price": 225,
    "prev": 222.5,
-   "chg": 1.35,
+   "chg": 1.12,
    "open": 222,
-   "high": 225.5,
+   "high": 226.5,
    "low": 220,
-   "volume": 10925000,
-   "time": "10:12:00"
+   "volume": 12995000,
+   "time": "10:21:59"
   },
   "2327": {
    "name": "國巨*",
-   "price": 355,
+   "price": 354.5,
    "prev": 346.5,
-   "chg": 2.45,
+   "chg": 2.31,
    "open": 350.5,
-   "high": 355.5,
+   "high": 356,
    "low": 346,
-   "volume": 10926000,
-   "time": "10:12:00"
+   "volume": 11854000,
+   "time": "10:22:00"
   },
   "2330": {
    "name": "台積電",
-   "price": 2180,
+   "price": 2190,
    "prev": 2125,
-   "chg": 2.59,
+   "chg": 3.06,
    "open": 2160,
-   "high": 2185,
+   "high": 2195,
    "low": 2145,
-   "volume": 11628000,
-   "time": "10:12:05"
+   "volume": 12773000,
+   "time": "10:22:00"
   },
   "2344": {
    "name": "華邦電",
-   "price": 103.5,
+   "price": 105,
    "prev": 101.5,
-   "chg": 1.97,
+   "chg": 3.45,
    "open": 101,
-   "high": 104,
+   "high": 105,
    "low": 100,
-   "volume": 31534000,
-   "time": "10:12:01"
+   "volume": 35263000,
+   "time": "10:22:01"
   },
   "2382": {
    "name": "廣達",
@@ -77,41 +77,41 @@
    "open": 281,
    "high": 288,
    "low": 280,
-   "volume": 4645000,
-   "time": "10:11:56"
+   "volume": 5096000,
+   "time": "10:22:00"
   },
   "2408": {
    "name": "南亞科",
-   "price": 297,
+   "price": 301,
    "prev": 289,
-   "chg": 2.77,
+   "chg": 4.15,
    "open": 290,
-   "high": 297.5,
+   "high": 301.5,
    "low": 288,
-   "volume": 17410000,
-   "time": "10:11:56"
+   "volume": 19935000,
+   "time": "10:21:56"
   },
   "2454": {
    "name": "聯發科",
-   "price": 3830,
+   "price": 3860,
    "prev": 3630,
-   "chg": 5.51,
+   "chg": 6.34,
    "open": 3670,
-   "high": 3840,
+   "high": 3860,
    "low": 3630,
-   "volume": 4877000,
-   "time": "10:11:56"
+   "volume": 5326000,
+   "time": "10:22:01"
   },
   "3035": {
    "name": "智原",
-   "price": 204.5,
+   "price": 202.5,
    "prev": 193,
-   "chg": 5.96,
+   "chg": 4.92,
    "open": 197,
    "high": 204.5,
    "low": 197,
-   "volume": 5677000,
-   "time": "10:12:01"
+   "volume": 5867000,
+   "time": "10:22:01"
   },
   "3037": {
    "name": "欣興",
@@ -121,63 +121,63 @@
    "open": 643,
    "high": 653,
    "low": 621,
-   "volume": 12765000,
-   "time": "10:12:01"
+   "volume": 14075000,
+   "time": "10:22:01"
   },
   "3532": {
    "name": "台勝科",
-   "price": 189,
+   "price": 189.5,
    "prev": 188,
-   "chg": 0.53,
+   "chg": 0.8,
    "open": 191.5,
    "high": 191.5,
    "low": 183.5,
-   "volume": 857000,
-   "time": "10:12:01"
+   "volume": 943000,
+   "time": "10:21:59"
   },
   "3702": {
    "name": "大聯大",
-   "price": 84.9,
+   "price": 84.8,
    "prev": 85.2,
-   "chg": -0.35,
+   "chg": -0.47,
    "open": 86,
    "high": 86.5,
    "low": 84.2,
-   "volume": 5485000,
-   "time": "10:12:02"
+   "volume": 6623000,
+   "time": "10:22:02"
   },
   "5013": {
    "name": "強新",
-   "price": 37.65,
+   "price": 37.6,
    "prev": 38.9,
-   "chg": -3.21,
+   "chg": -3.34,
    "open": 38.4,
    "high": 39.05,
    "low": 36.8,
-   "volume": 172000,
-   "time": "10:12:01"
+   "volume": 176000,
+   "time": "10:21:48"
   },
   "5314": {
    "name": "世紀*",
-   "price": 20.65,
+   "price": 20.55,
    "prev": 20.4,
-   "chg": 1.23,
+   "chg": 0.74,
    "open": 20.4,
    "high": 20.75,
    "low": 20.2,
-   "volume": 6796000,
-   "time": "10:11:59"
+   "volume": 7065000,
+   "time": "10:22:05"
   },
   "6213": {
    "name": "聯茂",
-   "price": 462.5,
+   "price": 457.5,
    "prev": 471,
-   "chg": -1.8,
+   "chg": -2.87,
    "open": 478,
    "high": 488,
    "low": 453,
-   "volume": 10585000,
-   "time": "10:11:57"
+   "volume": 11010000,
+   "time": "10:22:02"
   },
   "6488": {
    "name": "環球晶",
@@ -187,66 +187,66 @@
    "open": 530,
    "high": 537,
    "low": 516,
-   "volume": 2647000,
-   "time": "10:11:57"
+   "volume": 2808000,
+   "time": "10:21:58"
   },
   "6669": {
    "name": "緯穎",
-   "price": 1655,
+   "price": 1660,
    "prev": 1600,
-   "chg": 3.44,
+   "chg": 3.75,
    "open": 1620,
-   "high": 1655,
+   "high": 1665,
    "low": 1590,
-   "volume": 1943000,
-   "time": "10:11:56"
+   "volume": 2152000,
+   "time": "10:22:02"
   },
   "6770": {
    "name": "力積電",
-   "price": 48.1,
+   "price": 48.2,
    "prev": 47.4,
-   "chg": 1.48,
+   "chg": 1.69,
    "open": 47.4,
-   "high": 48.2,
+   "high": 48.25,
    "low": 47.15,
-   "volume": 16601000,
-   "time": "10:11:58"
+   "volume": 18141000,
+   "time": "10:22:03"
   },
   "0050": {
    "name": "元大台灣50",
-   "price": 92.6,
+   "price": 93,
    "prev": 90,
-   "chg": 2.89,
+   "chg": 3.33,
    "open": 91.5,
-   "high": 92.65,
+   "high": 93.05,
    "low": 91.15,
-   "volume": 56742000,
-   "time": "10:11:59"
+   "volume": 69307000,
+   "time": "10:21:59"
   }
  },
  "errors": [
-  "TAIFEX MIS: Command failed: curl -s -X POST -H Content-Type: application/json -H User-Agent: Mozilla/5.0 -H Referer: https://mis.taifex.com.tw/futures/ -d {\"MarketType\":\"0\",\"SymbolType\":\"F\",\"KindID\":\"1\",\"CID\":\"TXF\",\"ExpireMonth\":\"\",\"RowSize\":\"全部\",\"PageNo\":\"\",\"SortColumn\":\"\",\"AscDesc\":\"A\"} https://mis.taifex.com.tw/futures/api/getQuoteList"
+  "TAIFEX MIS: Unexpected end of JSON input"
  ],
  "index": {
   "name": "發行量加權股價指數",
-  "price": 39354.65,
+  "price": 39551.6,
   "prev": 38437.38,
-  "chg": 2.39,
+  "chg": 2.9,
   "open": 38879.71,
-  "high": 39428.43,
+  "high": 39551.6,
   "low": 38759.42,
   "volume": null,
-  "time": "10:12:00"
+  "time": "10:22:00"
  },
  "otcIndex": {
   "name": "櫃買指數",
-  "price": 303.74,
+  "price": 304.34,
   "prev": 300.16,
-  "chg": 1.19,
+  "chg": 1.39,
   "open": 301.45,
   "high": 305,
   "low": 301.37,
   "volume": null,
-  "time": "10:12:00"
+  "time": "10:22:00"
  }
 }

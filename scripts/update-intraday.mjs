@@ -1,7 +1,7 @@
 // Intraday snapshot: TWSE MIS (stocks/index) + TAIFEX MIS (TXF near month).
 // Run by GitHub Actions every 5 min during Taiwan trading hours; writes intraday.json.
 // No Muse tokens: plain public-source fetch. Post-market data stays in data.json (07:30/16:30).
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const now = new Date();
@@ -46,9 +46,15 @@ try {
   const body = JSON.stringify({ MarketType: '0', SymbolType: 'F', KindID: '1', CID: 'TXF', ExpireMonth: '', RowSize: '全部', PageNo: '', SortColumn: '', AscDesc: 'A' });
   let j;
   try { j = await getJSON('https://mis.taifex.com.tw/futures/api/getQuoteList', { method: 'POST', headers: { 'Content-Type': 'application/json', Referer: 'https://mis.taifex.com.tw/futures/' }, body }); }
-  catch { // Cloudflare sometimes rejects node fetch; curl fallback (available on Actions runners)
-    const t = execFileSync('curl', ['-s', '-X', 'POST', '-H', 'Content-Type: application/json', '-H', 'User-Agent: Mozilla/5.0', '-H', 'Referer: https://mis.taifex.com.tw/futures/', '-d', body, 'https://mis.taifex.com.tw/futures/api/getQuoteList'], { encoding: 'utf8', timeout: 30000 });
-    j = JSON.parse(t.slice(t.indexOf('{')));
+  catch { // TAIFEX MIS intermittently 520/429; curl fallback with retries (available on Actions runners)
+    let lastErr;
+    for (let i = 0; i < 4 && !j; i++) {
+      try {
+        const t = execFileSync('curl', ['-s', '-X', 'POST', '-H', 'Content-Type: application/json', '-H', 'User-Agent: Mozilla/5.0', '-H', 'Referer: https://mis.taifex.com.tw/futures/', '-d', body, 'https://mis.taifex.com.tw/futures/api/getQuoteList'], { encoding: 'utf8', timeout: 30000 });
+        j = JSON.parse(t.slice(t.indexOf('{')));
+      } catch (e) { lastErr = e; await new Promise(r => setTimeout(r, 5000 * (i + 1))); }
+    }
+    if (!j) throw lastErr;
   }
   const q = (j.RtData?.QuoteList || []).find(x => /-F$/.test(x.SymbolID || ''));
   if (q) out.futures = { name: q.DispCName, price: num(q.CLastPrice), prev: num(q.CRefPrice),
@@ -56,6 +62,13 @@ try {
     volume: num(q.CTotalVolume), time: q.CTime, date: q.CDate };
 } catch (e) { out.errors.push('TAIFEX MIS: ' + e.message); }
 
+// preserve last good values when a source flakes, marked stale via updatedAt of that part
+try { if (existsSync(new URL('../intraday.json', import.meta.url))) {
+  const prev = JSON.parse(readFileSync(new URL('../intraday.json', import.meta.url), 'utf8'));
+  if (!out.index && prev.index) { out.index = prev.index; out.indexStale = prev.updatedAt; }
+  if (!out.futures && prev.futures) { out.futures = prev.futures; out.futuresStale = prev.updatedAt; }
+  if (!Object.keys(out.stocks).length && prev.stocks) out.stocks = prev.stocks;
+} } catch {}
 if (out.futures?.price && out.index?.price) out.basis = Math.round(out.futures.price - out.index.price);
 writeFileSync(new URL('../intraday.json', import.meta.url), JSON.stringify(out, null, 1));
 console.log('intraday', out.updatedAt, 'index', out.index?.price, 'futures', out.futures?.price, 'stocks', Object.keys(out.stocks).length, out.errors);
