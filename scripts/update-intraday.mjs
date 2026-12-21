@@ -1,5 +1,6 @@
-// Intraday snapshot: TWSE MIS (stocks/index) + TAIFEX MIS (TXF near month).
-// Run by GitHub Actions every 5 min during Taiwan trading hours; writes intraday.json.
+// Intraday + night-session snapshot: TWSE MIS (stocks/index, day only) + TAIFEX MIS (TXF near month).
+// Run by GitHub Actions every 5 min during Taiwan day session (08:45-13:50) AND night session
+// (15:00-05:00 next day, TAIFEX after-hours); writes intraday.json with session + source + time.
 // No Muse tokens: plain public-source fetch. Post-market data stays in data.json (07:30/16:30).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -7,8 +8,12 @@ import { execFileSync } from 'node:child_process';
 const now = new Date();
 const tp = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Taipei' }));
 const mins = tp.getHours() * 60 + tp.getMinutes();
-const trading = tp.getDay() >= 1 && tp.getDay() <= 5 && mins >= 8 * 60 + 45 && mins <= 13 * 60 + 50;
-if (!trading && !process.env.FORCE) { console.log('outside trading hours, skip'); process.exit(0); }
+const day = tp.getDay(); // Taipei weekday
+const daySession = day >= 1 && day <= 5 && mins >= 8 * 60 + 45 && mins <= 13 * 60 + 50;
+// Night session 15:00-05:00: Mon-Fri evenings, Tue-Sat early mornings (belongs to next trading day)
+const nightSession = (day >= 1 && day <= 5 && mins >= 15 * 60) || (day >= 2 && day <= 6 && mins <= 5 * 60);
+const session = daySession ? 'day' : nightSession ? 'night' : 'closed';
+if (session === 'closed' && !process.env.FORCE) { console.log('outside day/night session, skip'); process.exit(0); }
 
 // codes: embedded screening/tracking universe parsed from index.html
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -26,9 +31,10 @@ async function getJSON(url, opts) {
 }
 const num = v => { const n = parseFloat(v); return isFinite(n) ? n : null; };
 
-const out = { updatedAt: now.toISOString(), timezone: 'Asia/Taipei', source: 'TWSE MIS + TAIFEX MIS via GitHub Actions', stocks: {}, errors: [] };
+const out = { updatedAt: now.toISOString(), timezone: 'Asia/Taipei', session, source: session === 'night' ? 'TAIFEX MIS night session via GitHub Actions (stocks/index = day close, preserved)' : 'TWSE MIS + TAIFEX MIS via GitHub Actions', stocks: {}, errors: [] };
 
 try {
+  if (session === 'night') throw new Error('night session: TWSE closed, day values preserved below');
   const j = await getJSON(`https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=${ex.join('|')}&json=1&delay=0`);
   for (const m of j.msgArray || []) {
     if (!m.c) continue;
@@ -40,10 +46,11 @@ try {
     else if (m.c === 'o00') out.otcIndex = rec;
     else if (price) out.stocks[m.c] = rec;
   }
-} catch (e) { out.errors.push('TWSE MIS: ' + e.message); }
+} catch (e) { if (session !== 'night') out.errors.push('TWSE MIS: ' + e.message); }
 
 try {
-  const body = JSON.stringify({ MarketType: '0', SymbolType: 'F', KindID: '1', CID: 'TXF', ExpireMonth: '', RowSize: '全部', PageNo: '', SortColumn: '', AscDesc: 'A' });
+  const mkBody = mt => JSON.stringify({ MarketType: mt, SymbolType: 'F', KindID: '1', CID: 'TXF', ExpireMonth: '', RowSize: '全部', PageNo: '', SortColumn: '', AscDesc: 'A' });
+  const body = mkBody(session === 'night' ? '1' : '0'); // TAIFEX MIS: 0=regular, 1=after-hours (night)
   let j;
   try { j = await getJSON('https://mis.taifex.com.tw/futures/api/getQuoteList', { method: 'POST', headers: { 'Content-Type': 'application/json', Referer: 'https://mis.taifex.com.tw/futures/' }, body }); }
   catch { // TAIFEX MIS intermittently 520/429; curl fallback with retries (available on Actions runners)
@@ -59,7 +66,7 @@ try {
   const q = (j.RtData?.QuoteList || []).find(x => /-F$/.test(x.SymbolID || ''));
   if (q) out.futures = { name: q.DispCName, price: num(q.CLastPrice), prev: num(q.CRefPrice),
     chg: num(q.CDiffRate), open: num(q.COpenPrice), high: num(q.CHighPrice), low: num(q.CLowPrice),
-    volume: num(q.CTotalVolume), time: q.CTime, date: q.CDate };
+    volume: num(q.CTotalVolume), time: q.CTime, date: q.CDate, session };
 } catch (e) { out.errors.push('TAIFEX MIS: ' + e.message); }
 
 // preserve last good values when a source flakes, marked stale via updatedAt of that part
