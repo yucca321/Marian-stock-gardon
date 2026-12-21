@@ -1,7 +1,8 @@
 {
- "updatedAt": "2026-12-21T02:22:30.423Z",
+ "updatedAt": "2026-12-21T07:53:45.574Z",
  "timezone": "Asia/Taipei",
- "source": "TWSE MIS + TAIFEX MIS via GitHub Actions",
+ "session": "night",
+ "source": "TAIFEX MIS night session via GitHub Actions (stocks/index = day close, preserved)",
  "stocks": {
   "2221": {
    "name": "大甲",
@@ -224,9 +225,7 @@
    "time": "10:21:59"
   }
  },
- "errors": [
-  "TAIFEX MIS: Unexpected end of JSON input"
- ],
+ "errors": [],
  "index": {
   "name": "發行量加權股價指數",
   "price": 39551.6,
@@ -238,15 +237,5 @@
   "volume": null,
   "time": "10:22:00"
  },
- "otcIndex": {
-  "name": "櫃買指數",
-  "price": 304.34,
-  "prev": 300.16,
-  "chg": 1.39,
-  "open": 301.45,
-  "high": 305,
-  "low": 301.37,
-  "volume": null,
-  "time": "10:22:00"
- }
+ "indexStale": "2026-12-21T02:22:30.423Z"
 }
