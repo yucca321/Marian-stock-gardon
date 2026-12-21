@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-0130"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-0130">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-0140"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-0140">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -123,16 +123,16 @@ th{font-size:12px}}
 <div style="margin:6px 0"><button type="button" id="futDayBtn" onclick="showFutChart('day',true)">日盤圖</button> <button type="button" id="futNightBtn" onclick="showFutChart('night',true)">夜盤圖</button></div>
 <div class="legend"><span><i></i>壓力（紅）</span><span class="sup"><i></i>支撐（藍）</span><span id="futZone">位置判斷載入中…</span></div>
 <div id="futDayPanel"><b>日盤・日K</b><canvas id="futKDay" width="760" height="560" role="img" aria-label="台指期近一日盤圖，紅線壓力藍線支撐"></canvas><small id="futKMetaDay">載入中…</small></div>
-<div id="futNightPanel"><b>夜盤・5分K</b><canvas id="futKNight" width="760" height="560" role="img" aria-label="台指期近一夜盤圖，紅線壓力藍線支撐"></canvas><small id="futKMetaNight">載入中…</small></div>
+<div id="futNightPanel"><b>夜盤・日K</b><canvas id="futKNight" width="760" height="560" role="img" aria-label="台指期近一夜盤圖，紅線壓力藍線支撐"></canvas><small id="futKMetaNight">載入中…</small></div>
 <small id="futKMeta" style="display:none"></small>
 <table class="keep"><tr><th>線</th><th class="num">價位</th><th>到價怎麼做</th></tr>
-<tr><td><span class="up">壓力</span></td><td class="num">40,669／40,500／40,000／39,763</td><td>站不穩不追；站穩39,763回測不破才升級</td></tr>
-<tr><td><span class="down">支撐</span></td><td class="num">39,500／39,375／39,000／38,850</td><td>39,375–39,500守住搶反彈；跌破39,375轉偏續弱</td></tr></table></div>
-<script>window.FUTK=[["11/19", 40466, 40636, 38580, 38747], ["11/20", 37966, 37966, 36059, 36353], ["11/23", 36219, 37428, 35762, 37132], ["11/24", 39469, 40500, 39469, 40442], ["11/25", 40304, 40304, 37002, 38515], ["11/26", 38756, 39780, 38756, 39472], ["11/27", 39489, 39815, 39211, 39628], ["11/30", 40224, 41528, 40224, 41440], ["12/01", 41439, 42611, 41439, 41860], ["12/02", 42582, 42975, 41204, 41572], ["12/03", 41532, 42533, 41354, 42363], ["12/04", 42669, 42787, 41258, 41283], ["12/07", 40777, 40777, 39206, 39206], ["12/08", 38983, 39574, 38564, 39297], ["12/09", 39077, 39287, 38643, 38953], ["12/10", 39429, 39921, 39058, 39200], ["12/11", 38079, 38079, 37064, 37134], ["12/14", 37642, 38132, 37228, 37348], ["12/15", 36881, 37015, 36301, 36422], ["12/16", 36196, 37267, 35168, 37187], ["12/17", 37808, 38731, 37808, 38587], ["12/18", 39350, 39729, 38451, 38757]];window.FUTLEVELS={res:[[40669,'年線'],[40500,''],[40000,'SC牆'],[39763,'夜盤高']],sup:[[39500,''],[39375,''],[39000,''],[38850,''],[38400,'前低']]};</script>
+<tr><td><span class="up">壓力</span></td><td class="num">40,193／40,055／40,045</td><td>站穩40,193偏空失效；40,045–40,055站不穩不追</td></tr>
+<tr><td><span class="down">支撐</span></td><td class="num">39,500／39,457／39,332／39,300</td><td>39,457守住轉強評估接多；跌破39,332偏多失效</td></tr></table></div>
+<script>window.FUTK=[["11/19", 40466, 40636, 38580, 38747], ["11/20", 37966, 37966, 36059, 36353], ["11/23", 36219, 37428, 35762, 37132], ["11/24", 39469, 40500, 39469, 40442], ["11/25", 40304, 40304, 37002, 38515], ["11/26", 38756, 39780, 38756, 39472], ["11/27", 39489, 39815, 39211, 39628], ["11/30", 40224, 41528, 40224, 41440], ["12/01", 41439, 42611, 41439, 41860], ["12/02", 42582, 42975, 41204, 41572], ["12/03", 41532, 42533, 41354, 42363], ["12/04", 42669, 42787, 41258, 41283], ["12/07", 40777, 40777, 39206, 39206], ["12/08", 38983, 39574, 38564, 39297], ["12/09", 39077, 39287, 38643, 38953], ["12/10", 39429, 39921, 39058, 39200], ["12/11", 38079, 38079, 37064, 37134], ["12/14", 37642, 38132, 37228, 37348], ["12/15", 36881, 37015, 36301, 36422], ["12/16", 36196, 37267, 35168, 37187], ["12/17", 37808, 38731, 37808, 38587], ["12/18", 39350, 39729, 38451, 38757], ["12/21", 39200, 39926, 39079, 39840]];window.FUTLEVELS={res:[[40193,'R1'],[40055,''],[40045,'月MA3']],sup:[[39500,''],[39457,'月線'],[39332,'S1'],[39300,'']]};</script>
 <div class="card judge" id="judgeCard"><b>❤️ 當日多空判讀</b> <span class="pill" id="judgePill">中性 -5</span>
 <div style="margin-top:6px"><span class="score down" id="judgeLabel">中性</span> <span class="pill" id="judgeScore">綜合 -5 分</span></div>
-<small id="judgeMeta">前收 2026-12-18・加權 38,437.38（+0.44%）・公開盤後規則計算（不含夜盤）</small>
-<p id="judgeText" style="margin:6px 0">以 2026-12-18 收盤 38,437（+0.44%）判讀，當日中性（-5 分）。上方先看 週MA4 39,201，下方先看 樞紐 S1 38,229；ATR 約 1,390 點，正常波動帶 37,367～40,148（台指期座標）。下方還有反向力道，殺低不追空、部位先小，確認條件成立再放大。</p>
+<small id="judgeMeta">2026-12-21・加權 39,520.69（+2.82%）</small>
+<p id="judgeText" style="margin:6px 0">以 2026-12-21 收盤 39,521（+2.82%）判讀，中性偏多；上方壓力 40,045–40,193，下方支撐 39,457／39,332。空單先回補、不要再追空；回支撐守住轉強才評估接多。</p>
 <div class="break" id="judgeBreak"><span>趨勢 -30</span><span>短線動能 +1</span><span>美股 +9</span><span>法人籌碼 +10</span><span>融資 +5</span><span>位置 0</span></div>
 <div class="box" id="judgeLong"><span class="hlp">▲ 偏多看哪裡</span> 回測 樞紐 S1 38,229 附近不破再接，站穩 週MA4 39,201 看下一階；跌破 樞紐 S2 37,701 偏多失效，不攤平。</div>
 <div class="box" id="judgeShort"><span class="hlb">▼ 偏空看哪裡</span> 反彈到 週MA4 39,201 附近受壓再空，跌破 樞紐 S1 38,229 看下一階；站穩 日MA20（月線）39,290 偏空失效，不硬拗。</div>
@@ -175,15 +175,17 @@ th{font-size:12px}}
 <tr><th>散戶/P-C</th><td>小台多空比23.09%、微台29.49%、P/C 38.01% → 散戶偏多，反向留意</td></tr></table>
 <p><b>綜合：</b><span class="env">空方環境／偏反彈</span> 開高不追。做多等回檔39,375–39,500守住；做空等衝39,700–40,000站不穩；跌破39,375轉偏續弱。</p>
 </div></div>
-<div class="card fold open"><button class="head" onclick="fold(this)"><span> ETF填息背景（C期貨接多）</span><span class="arrow">▶</span></button><div class="body">
-<p id="etfFutBg">密集除息週＝成分股被動買盤順風，但不是逆勢保證。接多條件：密集除息週＋短支撐守住＋15/30分柱轉強＋殺低，微台小口；<span class="hlp">正價差200點以上不追高</span>，等拉回；基差快速收斂＋現貨轉弱先退。12月這波已近尾聲、1月公告未出前只當背景，不因填息追高。</p>
-</div></div>
 <div class="card fold"><button class="head" onclick="fold(this)"><span> 刀神三刀流環境</span><span class="arrow">▶</span></button><div class="body">
 <p>60分小藍20T約37,738／小綠60T約38,803／小橘240T約42,291：<span class="hlp">空頭排列</span>。站回小綠轉中性，小橘斜率未翻正前偏多只做短線。</p>
 </div></div>
+<div class="card fold open"><button class="head" onclick="fold(this)"><span> ETF填息背景（C期貨接多）</span><span class="arrow">▶</span></button><div class="body">
+<p id="etfFutBg">密集除息週＝成分股被動買盤順風，但不是逆勢保證。接多條件：密集除息週＋短支撐守住＋15/30分柱轉強＋殺低，微台小口；<span class="hlp">正價差200點以上不追高</span>，等拉回；基差快速收斂＋現貨轉弱先退。12月這波已近尾聲、1月公告未出前只當背景，不因填息追高。</p>
+</div></div>
 </section>
 
-<section id="methods"><div class="card fold open"><button class="head" onclick="fold(this)"><span> ETF填息（等1月公告觸發・現在不追12月尾巴）</span><span class="arrow">▶</span></button><div class="body">
+<section id="methods"><div id="methodList"></div>
+<div class="card"><small> 每個方法只留能產出多方/空方名單的公開條件；產不出判斷的資料已捨棄。</small></div>
+<div class="card fold open"><button class="head" onclick="fold(this)"><span> ETF填息（等1月公告觸發・現在不追12月尾巴）</span><span class="arrow">▶</span></button><div class="body">
 <p><span class="hlp">B成分權值股為主</span> 吃多檔ETF同週除息／換股被動買盤，依重疊權重排序（權重待1月公告與持股快照更新，不編數字）；<span class="hl">C期貨接多</span> 密集除息週＋短支撐＋15/30分轉強小口，正價差200點以上不追高；<span class="hlb">A買ETF本身</span> 穩健備選（0056／00878／00919／00713／00918季配高股息＋0050／006208）。</p>
 <div id="etfCal"><small>除息日曆每日07:30／16:30抓證交所除權除息預告表更新；載入中…</small></div>
 <table class="keep"><tr><th>多方條件</th><th>避開</th><th>失效</th></tr>
@@ -191,9 +193,7 @@ th{font-size:12px}}
 <td>除息前漲&gt;息值2倍；溢價&gt;1%；配息連兩季下修</td>
 <td>除息後10天未填且低於參考價3%；大盤破月線</td></tr></table>
 <p><small>12月觀察（不給追進訊號）：00919 12/16除息1.25元、00918 12/18除息1.55元、00713 12/21除息1.25元（參考價57.85、除息前收59.10），只看收盤站穩填息。1月0056／0050日期金額未公告前不編；公告一出、日曆自動更新後才進卡位窗口。</small></p>
-</div></div><div id="methodList"></div>
-<div class="card"><small> 每個方法只留能產出多方/空方名單的公開條件；產不出判斷的資料已捨棄。</small></div>
-</section>
+</div></div></section>
 
 <section id="track">
 <div class="card fold open"><button class="head" onclick="fold(this)"><span> 我的追蹤</span><span class="arrow">▶</span></button><div class="body">
@@ -229,7 +229,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-0130（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-0140（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -564,7 +564,7 @@ function renderJudge(m){try{
  $('judgePill').textContent=label+' '+(score>0?'+':'')+score;
  $('judgeLabel').textContent=label;$('judgeLabel').className='score '+(score>=0?'up':'down');
  $('judgeScore').textContent='綜合 '+(score>0?'+':'')+score+' 分';
- $('judgeMeta').textContent='前收 '+m.date+'・加權 '+close.toLocaleString(undefined,{maximumFractionDigits:2})+'（'+(chg>0?'+':'')+chg.toFixed(2)+'%）・公開盤後規則計算（不含夜盤）';
+ $('judgeMeta').textContent=m.date+'・加權 '+close.toLocaleString(undefined,{maximumFractionDigits:2})+'（'+(chg>0?'+':'')+chg.toFixed(2)+'%）';
  $('judgeText').textContent='以 '+m.date+' 收盤 '+Math.round(close).toLocaleString()+'（'+(chg>0?'+':'')+chg.toFixed(2)+'%）判讀，當日'+label+'（'+score+' 分）。上方先看 '+res[0]+' '+F(res[1])+'，下方先看 樞紐 S1 '+F(s1)+'；ATR 約 '+Math.round(atr).toLocaleString()+' 點，正常波動帶 '+F(close-atr)+'～'+F(close+atr)+'（台指期座標）。'+(score<0?'下方還有反向力道，殺低不追空、部位先小，確認條件成立再放大。':'上方壓力未過前不追高、部位先小，確認條件成立再放大。');
  $('judgeBreak').innerHTML=[['趨勢',trend],['短線動能',mom],['美股',us],['法人籌碼',chips],['融資',margin],['位置',pos]].map(a=>'<span>'+a[0]+' '+(a[1]>0?'+':'')+a[1]+'</span>').join('');
  $('judgeLong').innerHTML='<span class="hlp">▲ 偏多看哪裡</span> 回測 樞紐 S1 '+F(s1)+' 附近不破再接，站穩 '+res[0]+' '+F(res[1])+' 看下一階；跌破 樞紐 S2 '+F(s2)+' 偏多失效，不攤平。';
@@ -585,7 +585,7 @@ function renderEtf(e){let el=document.getElementById('etfCal');if(!el)return;
 function fmtTP(iso){let d=new Date(iso);if(isNaN(d))return '時間不明';let p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=x.value);return p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute+':'+p.second}
 function ageTxt(iso){let m=Math.round((Date.now()-new Date(iso))/60000);return m<2?'剛剛更新':m<60?'約'+m+'分鐘前':m<1440?'約'+Math.floor(m/60)+'小時'+(m%60)+'分鐘前':'約'+Math.floor(m/1440)+'天前'}
 function futKMeta(src,when){let _d=document.getElementById('futKMetaDay');if(_d&&window.FUTK&&window.FUTK.length){let last=window.FUTK[window.FUTK.length-1];_d.textContent=when+'・最後一根 '+last[0]+' 開'+last[1].toLocaleString()+' 高'+last[2].toLocaleString()+' 低'+last[3].toLocaleString()+' 收'+last[4].toLocaleString()}}
-function futKNightMeta(when){let _n=document.getElementById('futKMetaNight');if(_n)_n.textContent=when+(window.FUTKN&&window.FUTKN.length?'・'+window.FUTKN.length+'根5分K':'・累積中')}
+function futKNightMeta(when){drawFutK()}
 async function loadDaily(){try{let r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;let d=await r.json();if(!window._dailyUpdatedAt||new Date(d.updatedAt)>=new Date(window._dailyUpdatedAt)){window._dailyUpdatedAt=d.updatedAt;if(d.futuresK&&d.futuresK.length>5){window.FUTK=d.futuresK;drawFutK();futKMeta('Yahoo TWII日K＋基差約320（data.json每日更新）',fmtTP(d.updatedAt));try{localStorage.setItem('marianFutK',JSON.stringify({rows:d.futuresK,updatedAt:d.updatedAt,src:'Yahoo TWII日K＋基差約320（data.json每日更新）'}))}catch(e){}}} if(d.market){window._market=d.market;renderJudge(d.market)}
  let when=new Date(d.updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
  document.getElementById('upd').textContent=when;
@@ -687,11 +687,9 @@ window.FUTKN=[];window._futChartManual=false;window._futChartWhich=null;
 function nightSessionStart(){let t=tpNow(),h=t.getHours();let d=new Date(t);if(h<15)d.setDate(d.getDate()-1);d.setHours(15,0,0,0);return d}
 function hhmm(iso){return new Date(iso).toLocaleTimeString('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false})}
 function aggNight(pts){let map={};pts.forEach(p=>{let d=new Date(p[0]);let bucket=Math.floor(d.getTime()/300000)*300000;let k=bucket;if(!map[k])map[k]=[hhmm(bucket),p[1],p[1],p[1],p[1]];let c=map[k];c[2]=Math.max(c[2],p[1]);c[3]=Math.min(c[3],p[1]);c[4]=p[1]});return Object.keys(map).sort().map(k=>map[k])}
-function addNightPoint(iso,price,f){try{let key='marianNightPts',start=nightSessionStart().getTime();let pts=JSON.parse(localStorage.getItem(key)||'[]').filter(p=>new Date(p[0]).getTime()>=start);if(!pts.length&&f&&f.open)pts.push([new Date(start).toISOString(),f.open]);pts.push([iso,price]);localStorage.setItem(key,JSON.stringify(pts.slice(-600)));if(!window._nightHistOk){window.FUTKN=aggNight(pts);drawFutK();futKNightMeta(fmtTP(iso))}}catch(e){}}
-async function loadNightK(){let start=nightSessionStart();let from=Math.floor(Date.now()/1000),to=Math.floor(start.getTime()/1000)-28800; // API example uses from>to; epochs in Taipei-shifted frame
- for(let [a,b] of [[from,to],[to,from]]){try{let r=await fetch('https://ws.api.cnyes.com/ws/api/v1/charting/history?resolution=5&symbol=TWF:TXF:FUTURES&from='+a+'&to='+b+'&quote=1',{cache:'no-store'});if(!r.ok)continue;let j=await r.json(),d=j.data||j;let T=d.t||d.time||[],O=d.o||[],H=d.h||[],L=d.l||[],C=d.c||[];if(!T.length||!C.length)continue;let rows=[];T.forEach((t,i)=>{let ms=t>1e12?t:t*1000;if(C[i]>10000)rows.push([hhmm(ms),O[i]||C[i],H[i]||C[i],L[i]||C[i],C[i]])});rows=rows.filter(r=>r[4]>10000);if(rows.length>2){window.FUTKN=rows.slice(-120);window._nightHistOk=true;drawFutK();futKNightMeta(fmtTP(new Date().toISOString()));return}}catch(e){}}
- try{let pts=JSON.parse(localStorage.getItem('marianNightPts')||'[]').filter(p=>new Date(p[0]).getTime()>=start.getTime());if(pts.length){window.FUTKN=aggNight(pts);drawFutK();futKNightMeta(fmtTP(pts[pts.length-1][0]))}}catch(e){}}
-function drawFutK(){drawFutKOne('futKDay',window.FUTK);drawFutKOne('futKNight',window.FUTKN)}
+function addNightPoint(iso,price,f){}
+async function loadNightK(){drawFutK()}
+function drawFutK(){drawFutKOne('futKDay',window.FUTK);drawFutKOne('futKNight',window.FUTK);let _n=document.getElementById('futKMetaNight');if(_n&&window.FUTK&&window.FUTK.length){let last=window.FUTK[window.FUTK.length-1];_n.textContent='最後一根 '+last[0]+' 開'+last[1].toLocaleString()+' 高'+last[2].toLocaleString()+' 低'+last[3].toLocaleString()+' 收'+last[4].toLocaleString()}}
 function showFutChart(which,manual){if(manual)window._futChartManual=true;window._futChartWhich=which;let d=document.getElementById('futDayPanel'),n=document.getElementById('futNightPanel');if(d)d.style.display=which==='day'?'':'none';if(n)n.style.display=which==='night'?'':'none';let db=document.getElementById('futDayBtn'),nb=document.getElementById('futNightBtn');if(db)db.className=which==='day'?'on':'';if(nb)nb.className=which==='night'?'on':'';drawFutK()}
 function autoFutChart(){if(window._futChartManual)return;let t=tpNow(),m=t.getHours()*60+t.getMinutes();showFutChart((m>=900||m<=300)?'night':'day')}
 function drawFutKOne(cid,rows){let c=document.getElementById(cid);if(!c)return;let x=c.getContext('2d'),W=c.width,H=c.height,L=8,R=118,T=18,B=34,pw=W-L-R,ph=H-T-B;
@@ -738,8 +736,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-0130')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-0130');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.22-0130',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-0140')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-0140');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.22-0140',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 

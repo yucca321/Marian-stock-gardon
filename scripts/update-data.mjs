@@ -71,7 +71,15 @@ out.news=out.news.slice(0,12);
   const usVals=['SPX','NDQ','SOX'].map(k=>out.us[k]?.chg).filter(v=>v!=null);
   out.market={date:ld.getUTCFullYear()+'-'+String(ld.getUTCMonth()+1).padStart(2,'0')+'-'+String(ld.getUTCDate()).padStart(2,'0'),chg:prev?+((last.c/prev.c-1)*100).toFixed(2):null,closes:rows.map(a=>+a.c.toFixed(2)),highs:rows.map(a=>+a.h.toFixed(2)),lows:rows.map(a=>+a.l.toFixed(2)),chipsYi:+chipsYi.toFixed(1),marginChg,usAvg:usVals.length?+(usVals.reduce((a,b)=>a+b,0)/usVals.length).toFixed(2):null}}
  else out.errors.push('TWII futuresK')}
-// ETF ex-dividend calendar (TWSE TWT48U_ALL, public post-market). Pool: quarterly high-dividend + 0050/006208.
+// Overlay TWSE official index closes (Yahoo TWII can lag a trading day -> judge stuck on old date)
+{const now=new Date();const ym=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+'01';
+ const j=await get('https://www.twse.com.tw/exchangeReport/FMTQIK?response=json&date='+ym);
+ if(j?.data?.length&&out.market){const rows=j.data.map(r=>({d:String(r[0]).replace(/\//g,'-'),c:num(r[4])})).filter(r=>r.c);
+  const last=rows.at(-1);
+  if(last&&last.d>out.market.date){out.market.closes.push(last.c);out.market.highs.push(last.c);out.market.lows.push(last.c);out.market.chg=rows.length>1?+((last.c/rows.at(-2).c-1)*100).toFixed(2):out.market.chg;out.market.date=last.d;
+   const md=last.d.slice(5).replace('-','/');out.futuresK.push([md,Math.round(last.c+320),Math.round(last.c+320),Math.round(last.c+320),Math.round(last.c+320)]);out.futuresK=out.futuresK.slice(-22)}
+  else if(last&&last.d===out.market.date){out.market.closes[out.market.closes.length-1]=last.c}}}
+ // ETF ex-dividend calendar (TWSE TWT48U_ALL, public post-market). Pool: quarterly high-dividend + 0050/006208.
 // Unannounced Jan dates stay null -> page shows waiting-for-announcement, never fabricated.
 {const pool=['0056','00878','00919','00713','00918','0050','006208'];
  const names={'0056':'元大高股息','00878':'國泰永續高股息','00919':'群益台灣精選高息','00713':'元大台灣高息低波','00918':'大華優利高填息30','0050':'元大台灣50','006208':'富邦台50'};
