@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.20-2100"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.20-2100">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.21-1020"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.21-1020">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -55,7 +55,8 @@ th{font-size:12px}}
 </style></head><body>
 <header><div class="cover"><div class="coverArtWrap"><svg viewBox="0 0 192 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><rect width="192" height="120" fill="#26305a"/><rect y="96" width="192" height="24" fill="#1e4634"/><polyline points="20,82 55,70 90,62 125,50 165,38" fill="none" stroke="#ffd43b" stroke-width="2"/><g fill="#f783ac"><rect x="30" y="70" width="7" height="12"/><rect x="80" y="58" width="7" height="12"/><rect x="130" y="46" width="7" height="12"/></g><g fill="#4dabf7"><rect x="55" y="66" width="7" height="12"/><rect x="105" y="54" width="7" height="12"/></g><rect x="60" y="36" width="22" height="38" fill="#6b4232"/><rect x="63" y="44" width="16" height="14" fill="#ffe3d3"/><polygon points="55,97 71,62 87,97" fill="#ffffff"/><rect x="112" y="38" width="20" height="10" fill="#22242c"/><rect x="113" y="45" width="18" height="14" fill="#ffd9b8"/><rect x="110" y="60" width="24" height="36" fill="#33507a"/><rect x="94" y="54" width="8" height="8" fill="#f783ac"/><text x="96" y="115" text-anchor="middle" font-size="7" fill="#f3c6dd" font-family="monospace" font-weight="bold">MUMU x MARIAN GARDEN</text></svg><canvas id="coverArt" width="192" height="120" role="img" aria-label="Q版穆穆與婚紗瑪麗安在投資花園牽手守護，背景有花與上升K線"></canvas></div><div class="coverText arch"><h1>穆穆與安的投資花園</h1>
 <p class="sub">Marian Investment Garden ・ 純 HTML5 ・ 公開盤後資料 ・ 點標題展開</p>
-<p id="guard" class="hlp"></p><p class="sub" id="upd">每日自動更新：平日 07:30／16:30（台北）抓公開資料；載入中…</p></div></div></header>
+<p id="guard" class="hlp"></p><p class="sub" id="upd">每日自動更新：平日 07:30／16:30（台北）抓公開資料；載入中…</p>
+<div id="liveBar" class="card" style="padding:8px 12px"><small>盤中即時：平日08:45–13:45每5分鐘更新（期貨/選股/個股）；盤後籌碼維持07:30/16:30。載入中…</small></div></div></div></header>
 <div class="wrap"><nav class="tabs" id="tabs"></nav>
 
 <section id="today">
@@ -201,7 +202,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.20-2100（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.21-1020（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -287,7 +288,7 @@ const condLong=["站上月線","投信連買","三大法人同買","量增突破
 const condShort=["跌破月線","法人連賣","週線空頭","融資背離","MACD柱萎縮","KD死叉","量增下跌","反彈站不回壓力","高檔爆量","破前低"];
 function detail(code){let s=byCode(code);let d=document.getElementById('detail');d.classList.add('on');
 let verdict=s.long>=6?'偏多':s.short>=5?'偏空/避開':'中性等訊號';
-d.innerHTML=`<div class="dhead"><h2>${s.code} ${s.name}</h2><span class="hl">${verdict}</span><span>多 <b class="hlp">${s.long}/10</b> 空 <b class="hlb">${s.short}/10</b></span>${s.price?`<span><b>${s.price}</b> <span class="${s.chg>=0?'up':'down'}">${s.chg>0?'+':''}${s.chg}%</span></span>`:''}<span>${s.tags.map(t=>`<span class="tag ${s.short>s.long?'bad':'good'}">${t}</span>`).join('')}</span></div>
+d.innerHTML=`<div class="dhead"><h2>${s.code} ${s.name}</h2><span class="hl">${verdict}</span><span>多 <b class="hlp">${s.long}/10</b> 空 <b class="hlb">${s.short}/10</b></span>${s.price?`<span id="detailPrice"><b>${s.price}</b> <span class="${s.chg>=0?'up':'down'}">${s.chg>0?'+':''}${s.chg}%</span></span>`:''}<span>${s.tags.map(t=>`<span class="tag ${s.short>s.long?'bad':'good'}">${t}</span>`).join('')}</span></div>
 <div id="maBar" class="kv" style="font-weight:700"><span>日均線 MA5/10/20/60 載入中…</span></div>
 <div class="cond"><div><b>▲多方</b><br>${condLong.map((c,i)=>`<span class="tag ${i<s.long?'good':''}">${i<s.long?'✓':'·'}${c}</span>`).join('')}</div>
 <div><b>▼空方</b><br>${condShort.map((c,i)=>`<span class="tag ${i<s.short?'bad':''}">${i<s.short?'✓':'·'}${c}</span>`).join('')}</div></div>
@@ -305,7 +306,7 @@ let r=await fetch(`https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=jso
 let j=await r.json();if(j.data)rows.push(...j.data)}
 rows=rows.map(a=>({d:a[0],v:num(a[1]),o:num(a[3]),h:num(a[4]),l:num(a[5]),c:num(a[6])})).filter(a=>isFinite(a.c)&&a.c>0);
 if(rows.length<30)throw new Error('no data');
-let moved=applyConditions(s,rows);drawK(s,rows);loadPost(s,rows);renderLists();renderTrack();if(moved)detail(s.code);
+window._kRows=rows;window._detailCode=s.code;let moved=applyConditions(s,rows);drawK(s,rows);loadPost(s,rows);renderLists();renderTrack();if(moved)detail(s.code);
 let last=rows[rows.length-1];
 let _cl=rows.map(r=>r.c),_n=rows.length,_ma=k=>sma(_cl,k,_n-1),_m5=_ma(5),_m10=_ma(10),_m20=_ma(20),_m60=_ma(60);
 let _dev=_cl.map((v,i)=>i>=19?(v-sma(_cl,20,i))/sma(_cl,20,i):null).filter(v=>v!=null);
@@ -523,7 +524,7 @@ function renderJudge(m){try{
  $('judgeMA').textContent='日MA5 '+F(ma5)+'／MA10 '+F(ma10)+'／MA20 '+F(ma20)+'／MA60 '+F(ma60)+'・週MA4 '+F(wma4)+(wma13?'／週MA13 '+F(wma13):'')+(mma3?'・月MA3 '+F(mma3):'')+'（期貨座標＝現貨＋基差約320）';
 }catch(e){}}
 // Daily data.json (GitHub Actions) + PWA service worker; fallback = embedded snapshot
-async function loadDaily(){try{let r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw 0;let d=await r.json();if(d.futuresK&&d.futuresK.length>5){window.FUTK=d.futuresK;drawFutK()} if(d.market)renderJudge(d.market);
+async function loadDaily(){try{let r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw 0;let d=await r.json();if(d.futuresK&&d.futuresK.length>5){window.FUTK=d.futuresK;drawFutK()} if(d.market){window._market=d.market;renderJudge(d.market)}
  let when=new Date(d.updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
  document.getElementById('upd').textContent='每日自動更新：平日 07:30／16:30（台北）・資料更新 '+when+(d.errors&&d.errors.length?'・部分來源暫缺，保留快照':'');
  window.dailyChips=d.chips||{};window.dailyDate=d.chipsDate||'';if(d.stocks)stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg}});
@@ -534,6 +535,48 @@ async function loadDaily(){try{let r=await fetch('data.json',{cache:'no-cache'})
  if(d.news&&d.news.length)document.getElementById('newsLive').innerHTML=d.news.map(n=>`<li><a href="${n.url}" target="_blank" rel="noopener">${n.title} ↗</a> <small>${n.topic||''}</small></li>`).join('');
 }catch(e){document.getElementById('upd').textContent='每日自動更新：平日 07:30／16:30（台北）；目前顯示內建快照'}}
 loadDaily();
+// ---- Intraday 5-min refresh (no Muse tokens) ----
+// Browser cannot fetch TWSE/TAIFEX MIS directly (no CORS headers, verified 2026-12-21),
+// so GitHub Actions fetches public MIS every 5 min into intraday.json; page polls it.
+window.LIVE=null;
+function tpNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}))}
+function inTrading(){let d=tpNow(),m=d.getHours()*60+d.getMinutes();return d.getDay()>=1&&d.getDay()<=5&&m>=525&&m<=830}
+async function loadIntraday(){
+  let bar=document.getElementById('liveBar');
+  try{
+    let r=await fetch('intraday.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+    let d=await r.json();window.LIVE=d;
+    let when=new Date(d.updatedAt).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
+    let stale=(Date.now()-new Date(d.updatedAt))>15*60000;
+    // stocks: price/chg/volume, then re-render screening+tracking (post-market chip conditions unchanged)
+    if(d.stocks)stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg;s.liveVol=x.volume}});
+    renderLists();renderTrack();
+    // futures + judge intraday input
+    let f=d.futures,ix=d.index;
+    if(bar)bar.innerHTML=`<small>盤中即時 <b>${when}</b>（每5分鐘・TWSE/TAIFEX MIS）${stale?'・<span class="hlp">資料較舊，保留最後值</span>':''}<br>`+
+      (ix?`加權 <b>${ix.price?.toLocaleString()}</b> <span class="${ix.chg>=0?'up':'down'}">${ix.chg>0?'+':''}${ix.chg}%</span>`:'加權 —')+
+      (f?`・台指期近一 <b>${f.price?.toLocaleString()}</b> <span class="${f.chg>=0?'up':'down'}">${f.chg>0?'+':''}${f.chg}%</span>・基差 <b>${d.basis>0?'+':''}${d.basis??'—'}</b>`:'・台指期來源暫缺，保留階梯判讀')+
+      `<br>盤後籌碼/作帳/月機率維持 07:30/16:30 更新，不隨盤中變動。</small>`;
+    if(ix&&window._market){let m=JSON.parse(JSON.stringify(window._market));
+      if(m.date!==new Date(d.updatedAt).toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'})){m.closes.push(ix.price);m.highs.push(ix.high||ix.price);m.lows.push(ix.low||ix.price)}
+      else{m.closes[m.closes.length-1]=ix.price;m.highs[m.highs.length-1]=ix.high||ix.price;m.lows[m.lows.length-1]=ix.low||ix.price}
+      m.chg=ix.chg;m.date='盤中 '+when;renderJudge(m);
+      let jm=document.getElementById('judgeMeta');if(jm)jm.textContent+='・盤中即時輸入（籌碼/融資為盤後值）';}
+    // open detail: update price + last daily candle
+    let code=window._detailCode,x=code&&d.stocks?d.stocks[code]:null;
+    if(x&&document.getElementById('detail').classList.contains('on')){
+      let dp=document.getElementById('detailPrice');if(dp)dp.innerHTML=`<b>${x.price}</b> <span class="${x.chg>=0?'up':'down'}">${x.chg>0?'+':''}${x.chg}%</span> <small>量${x.volume?Math.round(x.volume/1000).toLocaleString()+'張':''} ${x.time||''}</small>`;
+      if(window._kRows&&window._kRows.length){let rows=window._kRows.map(r=>({...r}));let last=rows[rows.length-1];
+        let today=new Date(d.updatedAt).toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei'});
+        rows.push({d:'盤中',v:x.volume||last.v,o:x.open||x.price,h:x.high||x.price,l:x.low||x.price,c:x.price});
+        let s=byCode(code);drawK(s,rows);}
+    }
+  }catch(e){if(bar)bar.innerHTML='<small>盤中即時暫時抓不到，保留最後值與盤後判讀，不編數字。平日08:45–13:45每5分鐘自動重試。</small>'}
+}
+loadIntraday();
+setInterval(()=>{if(!document.hidden&&inTrading())loadIntraday()},5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&inTrading())loadIntraday()});
+
 
 function drawFutK(){let c=document.getElementById('futK');if(!c||!window.FUTK)return;let x=c.getContext('2d'),W=c.width,H=c.height,L=8,R=118,T=18,B=34,pw=W-L-R,ph=H-T-B,rows=window.FUTK;
 let vals=rows.flatMap(r=>[r[2],r[3]]).concat([40669,38400]);let hi=Math.max(...vals)+400,lo=Math.min(...vals)-400;let Y=v=>T+(hi-v)/(hi-lo)*ph;
@@ -548,8 +591,8 @@ window.FUTLEVELS.res.forEach(a=>line(a[0],a[1],'#e03131'));window.FUTLEVELS.sup.
 }
 drawFutK();
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.20-2100')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.20-2100');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.20-2100',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.21-1020')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.21-1020');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.21-1020',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 

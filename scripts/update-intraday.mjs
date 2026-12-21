@@ -1,0 +1,61 @@
+// Intraday snapshot: TWSE MIS (stocks/index) + TAIFEX MIS (TXF near month).
+// Run by GitHub Actions every 5 min during Taiwan trading hours; writes intraday.json.
+// No Muse tokens: plain public-source fetch. Post-market data stays in data.json (07:30/16:30).
+import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+
+const now = new Date();
+const tp = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Taipei' }));
+const mins = tp.getHours() * 60 + tp.getMinutes();
+const trading = tp.getDay() >= 1 && tp.getDay() <= 5 && mins >= 8 * 60 + 45 && mins <= 13 * 60 + 50;
+if (!trading && !process.env.FORCE) { console.log('outside trading hours, skip'); process.exit(0); }
+
+// codes: embedded screening/tracking universe parsed from index.html
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const codes = [...new Set([...html.matchAll(/S\("([0-9A-Z]{4,6})"/g)].map(m => m[1]))];
+const ex = ['tse_t00.tw', 'otc_o00.tw', ...codes.flatMap(c => [`tse_${c}.tw`, `otc_${c}.tw`])];
+
+async function getJSON(url, opts) {
+  for (let i = 0; i < 2; i++) {
+    try {
+      const r = await fetch(url, { ...opts, headers: { 'User-Agent': 'Mozilla/5.0', ...(opts?.headers || {}) }, signal: AbortSignal.timeout(20000) });
+      const t = await r.text();
+      return JSON.parse(t.slice(t.indexOf('{')));
+    } catch (e) { if (i) throw e; await new Promise(s => setTimeout(s, 3000)); }
+  }
+}
+const num = v => { const n = parseFloat(v); return isFinite(n) ? n : null; };
+
+const out = { updatedAt: now.toISOString(), timezone: 'Asia/Taipei', source: 'TWSE MIS + TAIFEX MIS via GitHub Actions', stocks: {}, errors: [] };
+
+try {
+  const j = await getJSON(`https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=${ex.join('|')}&json=1&delay=0`);
+  for (const m of j.msgArray || []) {
+    if (!m.c) continue;
+    const price = num(m.z) ?? num(m.trade?.z) ?? num(m.b?.split('_')[0]);
+    const prev = num(m.y);
+    const rec = { name: m.n, price, prev, chg: price && prev ? +((price / prev - 1) * 100).toFixed(2) : null,
+      open: num(m.o), high: num(m.h), low: num(m.l), volume: num(m.v) != null ? num(m.v) * 1000 : null, time: m.t || m['%'] };
+    if (m.c === 't00') out.index = rec;
+    else if (m.c === 'o00') out.otcIndex = rec;
+    else if (price) out.stocks[m.c] = rec;
+  }
+} catch (e) { out.errors.push('TWSE MIS: ' + e.message); }
+
+try {
+  const body = JSON.stringify({ MarketType: '0', SymbolType: 'F', KindID: '1', CID: 'TXF', ExpireMonth: '', RowSize: '全部', PageNo: '', SortColumn: '', AscDesc: 'A' });
+  let j;
+  try { j = await getJSON('https://mis.taifex.com.tw/futures/api/getQuoteList', { method: 'POST', headers: { 'Content-Type': 'application/json', Referer: 'https://mis.taifex.com.tw/futures/' }, body }); }
+  catch { // Cloudflare sometimes rejects node fetch; curl fallback (available on Actions runners)
+    const t = execFileSync('curl', ['-s', '-X', 'POST', '-H', 'Content-Type: application/json', '-H', 'User-Agent: Mozilla/5.0', '-H', 'Referer: https://mis.taifex.com.tw/futures/', '-d', body, 'https://mis.taifex.com.tw/futures/api/getQuoteList'], { encoding: 'utf8', timeout: 30000 });
+    j = JSON.parse(t.slice(t.indexOf('{')));
+  }
+  const q = (j.RtData?.QuoteList || []).find(x => /-F$/.test(x.SymbolID || ''));
+  if (q) out.futures = { name: q.DispCName, price: num(q.CLastPrice), prev: num(q.CRefPrice),
+    chg: num(q.CDiffRate), open: num(q.COpenPrice), high: num(q.CHighPrice), low: num(q.CLowPrice),
+    volume: num(q.CTotalVolume), time: q.CTime, date: q.CDate };
+} catch (e) { out.errors.push('TAIFEX MIS: ' + e.message); }
+
+if (out.futures?.price && out.index?.price) out.basis = Math.round(out.futures.price - out.index.price);
+writeFileSync(new URL('../intraday.json', import.meta.url), JSON.stringify(out, null, 1));
+console.log('intraday', out.updatedAt, 'index', out.index?.price, 'futures', out.futures?.price, 'stocks', Object.keys(out.stocks).length, out.errors);
