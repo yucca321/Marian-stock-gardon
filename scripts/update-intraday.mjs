@@ -175,6 +175,30 @@ try { if (existsSync(new URL('../intraday.json', import.meta.url))) {
   if (prevFutOk && (!out.futures || (out.futures.fallback && prev.futures.dataTime && prev.futures.dataTime > out.futures.dataTime))) { out.futures = prev.futures; out.futuresStale = prev.futures.dataTime || prev.updatedAt; }
   if (!Object.keys(out.stocks).length && prev.stocks) out.stocks = prev.stocks;
 } } catch {}
+// Night basis must use today's spot close, not a pre-close intraday index snapshot
+// (2026-12-22: Actions stopped 13:15, preserved index 38,833.91 made basis -455 vs true close 38,667.49).
+if (session === 'night') {
+  try {
+    const daily = JSON.parse(readFileSync(new URL('../data.json', import.meta.url), 'utf8'));
+    const today = tp.toLocaleDateString('en-CA');
+    const closes = daily.market?.closes || [];
+    if (daily.market?.date === today && closes.length >= 2) {
+      const close = closes.at(-1), prevClose = closes.at(-2);
+      out.index = { name: '發行量加權股價指數', price: close, prev: prevClose,
+        chg: +((close / prevClose - 1) * 100).toFixed(2), open: null,
+        high: daily.market.highs?.at(-1) ?? null, low: daily.market.lows?.at(-1) ?? null,
+        volume: null, time: '13:30:00', date: today.replaceAll('-', '') };
+      delete out.indexStale;
+      // Night stock prices = today's close from post-market data, not stale intraday snapshots.
+      if (daily.screenDate === today.replaceAll('-', '')) {
+        for (const [code, s] of Object.entries(out.stocks)) {
+          const d = daily.stocks?.[code];
+          if (d?.price) out.stocks[code] = { ...s, name: d.name || s.name, price: d.price, chg: d.chg, volume: d.volume, time: '13:30:00' };
+        }
+      }
+    }
+  } catch {}
+}
 if (out.futures?.price && out.index?.price) out.basis = Math.round(out.futures.price - out.index.price);
 writeFileSync(new URL('../intraday.json', import.meta.url), JSON.stringify(out, null, 1));
 console.log('intraday', out.updatedAt, 'index', out.index?.price, 'futures TXF', out.futures?.price, out.futures?.contract, out.futures?.source, 'stocks', Object.keys(out.stocks).length, out.errors);
