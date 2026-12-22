@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-2345"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-2345">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-2355"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-2355">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -195,6 +195,9 @@ th{font-size:12px}}
 <p>▲ 可能受惠：成熟製程聯電、力積電（中國擴產殺價放緩）；資安、網通、軍工是資金避風港。</p>
 <p>▼ 受壓：鴻海、廣達合規成本與出貨審查變嚴；半導體設備零件中國占比高者敏感。</p>
 <p><small>判讀：費半殺先反應輝達中國想像空間變小，不是台積電基本面壞掉；守支撐、不追殺。</small></p></div>
+<div class="card"><b>關鍵字追蹤（規則評分）</b>
+<p><small>重大政策／美國數據優先：出口管制法案・PCE・CPI・非農・GDP・聯準會・升息降息・關稅・輝達・台積電ADR・費半。命中加權排序，新聞更新自動跟上。</small></p>
+<div id="kwTrack"><small>追蹤載入中…</small></div></div>
 <div class="card"><b>新聞觀點（精簡）</b>
 <p>新聞已整併進「今日重點 → 新聞依據」作情境判斷，不在這裡重複列。美股與虛擬貨幣的判讀也在今日重點的「美股／虛擬貨幣」。HTML5新聞全文情緒已取消（公開來源只有標題），只用標題關鍵字小權重；完整功能以小花園為主，不假裝同步。</p>
 <p id="cryptoMini"><small>虛擬貨幣即時抓取中…</small></p>
@@ -203,7 +206,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-2345（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-2355（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -576,8 +579,23 @@ function todayAutoMode(){let t=tpNow(),m=t.getHours()*60+t.getMinutes();return (
 function setTodayMode(m){window._todayModeManual=(m==='auto'?null:m);renderToday()}
 function escH(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmtPct(v,d=2){return v==null||isNaN(v)?'—':(v>0?'+':'')+Number(v).toFixed(d)+'%'}
-function newsRelevant(list){let kw=/台股|加權|台積|輝達|美股|那指|費半|半導體|法人|外資|投信|AI|伺服器|廣達|鴻海|聯發科|晶片|升息|降息|聯準會|GDP|PCE|通膨|比特幣|虛擬貨幣/;
- return (list||[]).filter(n=>kw.test(n.title||'')).slice(0,4)}
+const NEWS_KW=[['重大政策',5,/出口管制|晶片法案|關稅|制裁|禁令/,'台積電護城河、成熟製程、資安網通軍工','AI伺服器合規、設備零件中國占比高','短空情緒長線偏多，守支撐不追殺'],
+['美國數據',5,/PCE|CPI|非農|GDP|聯準會|升息|降息|通膨|殖利率/,'數據降溫→科技權值、台指多單','數據過熱→高估值AI、費半','公布前降槓桿，公布後看那指守5MA再加碼'],
+['半導體',4,/輝達|台積電ADR|費半|半導體|AI晶片|晶片/,'台積電、散熱、ABF/CCL龍頭','中國曝險設備、弱勢AI零組件','費半下影＋站穩才接多，破低不攤'],
+['台股籌碼',2,/台股|加權|外資|投信|法人|鴻海|廣達|聯發科|伺服器/,'法人連買權值、投信作帳股','外資賣超高價股','籌碼轉買＋支撐守住才進場'],
+['美股',2,/美股|那指|標普|道瓊/,'道瓊標普穩→台股開盤有撐','那指破5MA→台指先防殺','美股穩、半導體弱＝選股不追指數']];
+const NEWS_META=Object.fromEntries(NEWS_KW.map(([g,w,re,b,pr,j])=>[g,{benefit:b,pressure:pr,judge:j}]));
+function newsScore(n){let t=(n.title||'')+' '+(n.topic||''),hits=[],score=0,group='其他';
+ for(const[g,w,re]of NEWS_KW){let m=t.match(new RegExp(re.source,'g'));if(m){score+=w*m.length;hits.push(g);if(group==='其他')group=g}}
+ if(/暴漲|暴跌|重挫|大漲|大跌|收盤|開盤》/.test(t)&&score<5)score=Math.max(1,score-2);return{...n,score:n.score??score,hits:n.hits?.length?n.hits:hits,group:n.group||group}}
+function newsRanked(list){return(list||[]).map(newsScore).filter(n=>n.score>0).sort((a,b)=>b.score-a.score||String(b.date||'').localeCompare(String(a.date||'')))}
+function newsRelevant(list){return newsRanked(list).slice(0,4)}
+function renderKwTrack(){let el=document.getElementById('kwTrack');if(!el)return;let r=newsRanked(window._todayNews).slice(0,8);
+ let groups=[...new Set(r.map(n=>n.group))].filter(g=>NEWS_META[g]);
+ el.innerHTML=(r.length?'<ul class="reasonList">'+r.map(n=>'<li><b>'+escH(n.group)+'</b> <small>權重'+n.score+'</small> <a href="'+escH(n.url)+'" target="_blank" rel="noopener">'+escH(n.title)+' ↗</a></li>').join('')+'</ul>'
+ +groups.map(g=>'<p><small><b>'+escH(g)+'</b> ▲受惠：'+escH(NEWS_META[g].benefit)+' ▼受壓：'+escH(NEWS_META[g].pressure)+'<br>判斷：'+escH(NEWS_META[g].judge)+'</small></p>').join('')
+ :'<small>尚無命中新聞，更新後自動追蹤。</small>')
+ +'<p class="todayMeta">更新 '+(window._todayNewsAt?fmtTP(window._todayNewsAt).slice(0,16):'—')+'・明日重點：12/23 21:30 美國核心PCE＋GDP終值</p>'}
 function newsSentiment(list){let pos=0,neg=0;(list||[]).forEach(n=>{let t=n.title||'';if(/買超|大漲|上漲|創高|利多|強勁|成長/.test(t))pos++;if(/賣超|大跌|下跌|利空|衰退|疲弱|警示/.test(t))neg++});return pos-neg}
 function renderToday(){try{
  let mode=window._todayModeManual||todayAutoMode(),morning=mode==='morning';
@@ -646,7 +664,7 @@ function renderToday(){try{
  if(ch)ch.innerHTML='<p>'+escH(chipsReason)+'。</p><p>'+(chipsYi!=null&&chipsYi>0?'現貨買盤偏多，開低較有承接；':chipsYi!=null&&chipsYi<0?'現貨賣壓偏空，開高較易被壓；':'')+(margin!=null&&margin>0?'融資增加＝槓桿回升，追高要更小心。':margin!=null?'融資退場＝籌碼較健康。':'')+'</p>';
  let uc=document.getElementById('usCryptoTodayBody');
  if(uc)uc.innerHTML='<p>'+escH(usReason)+'。</p><p>'+escH(crReason)+'。</p><p>'+(usW!=null&&usW<-0.3?'美股半導體偏弱，台股開盤先防震盪；':usW!=null&&usW>0.3?'美股偏多支持開盤氣氛，但壓力前不追；':'美股方向不明，不單獨作追價理由；')+(btc!=null&&btc<=-2?'BTC 24h跌幅較大，風險偏好轉弱、部位先小。':btc!=null&&btc>=2?'BTC轉強支持風險偏好，但不追高。':'虛擬貨幣只作輔助權重，不改變大盤判讀。')+'</p>';
- let nb=document.getElementById('newsTodayBody');
+ renderKwTrack();let nb=document.getElementById('newsTodayBody');
  if(nb)nb.innerHTML=(relNews.length?'<ul class="reasonList">'+relNews.map(n=>'<li><a href="'+escH(n.url)+'" target="_blank" rel="noopener">'+escH(n.title)+' ↗</a> <small>'+escH(n.topic||'')+'</small></li>').join('')+'</ul><p class="todayMeta">新聞日期以來源頁為準；關鍵字情緒只作小權重，價格與籌碼優先。</p>'
    :'<p>今日可判讀新聞標題尚未抓到，安不硬湊；情境先依期貨、均線、籌碼、美股與虛擬貨幣判斷。</p>')
   +'<p><small>事件：12/23晚 美國Q3 GDP終值＋11月核心PCE；12/24美股提早收、12/25休市 → 節前降風險、不抱重倉過節。</small></p>';
@@ -985,8 +1003,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-2345')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-2345');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.22-2345',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-2355')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-2355');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.22-2355',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 
