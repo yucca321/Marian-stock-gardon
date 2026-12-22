@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-1400"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-1400">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-1455"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-1455">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -64,6 +64,9 @@ th{font-size:12px}}
 .futLiveMeta .t{background:#fff3bf;padding:0 6px;border-radius:4px;white-space:nowrap}
 .futLiveNote{font-size:12.5px;color:#5a6274;margin-top:4px;word-break:break-word}
 .fold>button.head span:first-child{min-width:0;overflow-wrap:anywhere;text-align:left}.keep td{overflow-wrap:anywhere}
+.modeBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.modeBar button{padding:5px 12px;border-radius:999px}
+.scenarioName{font-size:20px;font-weight:800;color:#7a1f3d}.reasonList{margin:6px 0;padding-left:20px}.reasonList li{margin:4px 0;overflow-wrap:anywhere}
+.todayMeta{font-size:12px;color:#6b7280;overflow-wrap:anywhere}.todayBody p{margin:6px 0;overflow-wrap:anywhere}
 </style></head><body>
 <header><div class="cover"><div class="coverArtWrap"><svg viewBox="0 0 192 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><rect width="192" height="120" fill="#26305a"/><rect y="96" width="192" height="24" fill="#1e4634"/><polyline points="20,82 55,70 90,62 125,50 165,38" fill="none" stroke="#ffd43b" stroke-width="2"/><g fill="#f783ac"><rect x="30" y="70" width="7" height="12"/><rect x="80" y="58" width="7" height="12"/><rect x="130" y="46" width="7" height="12"/></g><g fill="#4dabf7"><rect x="55" y="66" width="7" height="12"/><rect x="105" y="54" width="7" height="12"/></g><rect x="60" y="36" width="22" height="38" fill="#6b4232"/><rect x="63" y="44" width="16" height="14" fill="#ffe3d3"/><polygon points="55,97 71,62 87,97" fill="#ffffff"/><rect x="112" y="38" width="20" height="10" fill="#22242c"/><rect x="113" y="45" width="18" height="14" fill="#ffd9b8"/><rect x="110" y="60" width="24" height="36" fill="#33507a"/><rect x="94" y="54" width="8" height="8" fill="#f783ac"/><text x="96" y="115" text-anchor="middle" font-size="7" fill="#f3c6dd" font-family="monospace" font-weight="bold">MUMU x MARIAN GARDEN</text></svg><canvas id="coverArt" width="192" height="120" role="img" aria-label="Q版穆穆與婚紗瑪麗安在投資花園牽手守護，背景有花與上升K線"></canvas></div><div class="coverText arch"><h1>穆穆與安的投資花園</h1>
 <p class="sub">點標題展開</p>
@@ -71,36 +74,36 @@ th{font-size:12px}}
 <div class="wrap"><nav class="tabs" id="tabs"></nav><div id="tagFilterBar" role="status"></div>
 
 <section id="today">
-<div class="card bubble"><b>安先講結論</b> <span class="env env2">中性偏多 +26</span> <span class="env env3">開高不追</span><br>
-2026-12-21 加權收 <b>39,520.69（+2.82%）</b>，站回月線 39,105；短線力道轉強，但季線仍在上方＝<b>中性偏多、不是全面翻多</b>：<span class="hl">回檔守支撐找做多機會，不追跳空</span>。期貨點位看「期貨階梯」分頁。<span id="cryptoVerdict"></span></div>
+<div class="card bubble"><b>安先講結論</b> <span class="env env2" id="todayVerdict">判讀載入中…</span>
+<div class="modeBar" role="group" aria-label="今日重點模式"><button type="button" id="modeMorning" onclick="setTodayMode('morning')">早盤</button><button type="button" id="modeNight" onclick="setTodayMode('night')">夜盤（盤後）</button><button type="button" id="modeAuto" onclick="setTodayMode('auto')">自動</button><small id="todayModeNote"></small></div>
+<div class="todayBody" id="conclusionBody">安正在把期貨、均線、籌碼、美股、虛擬貨幣與新聞一起算，穆穆等安一下下…</div></div>
 
-<div class="card fold open"><button class="head" onclick="fold(this)"><span> 大盤多空儀表（2026-12-21）</span><span class="arrow">▶</span></button><div class="body">
-<div class="gauge"><i style="left:63%"></i></div><p>環境判讀 <span class="env env2">中性偏多 +26</span>（站回月線、短線轉強；季線未站回前不追高）</p>
-<table>
-<tr><th>加權→判斷</th><td>39,520.69 <span class="up">+2.82%</span> → 站回月線，<b>偏多但不追高</b></td><th>月線→判斷</th><td>39,105 → 收盤站上，<b>回測不破偏多延續</b></td></tr>
-<tr><th>短均→判斷</th><td>MA5 37,839／MA10 37,953 → 價在短均上，<b>短線轉強</b></td><th>季線→判斷</th><td>43,145 → 仍在上方，<b>波段不戀戰</b></td></tr>
-</table>
-<p><button onclick="fetchPublic()"> 更新公開資料</button> </p><div id="fetchResult"></div>
-</div></div>
+<div class="card"><b id="scenarioTitle">情境預測</b><div class="todayBody" id="scenarioBody">規則計算中…</div></div>
 
-<div class="card"><b>目前環境</b> <span class="env env2">中性偏多</span> <span class="env env3">開高不追</span>
-<div class="chips"><span class="chip">加權 <b>39,520.69</b> +2.82%</span><span class="chip">月線 <b>39,105</b> 已站回</span><span class="chip">判讀 <b>+26 分</b></span></div>
-<table class="keep"><tr><th>盯什麼</th><th class="num">價位</th><th>意思</th></tr>
-<tr><td>月線</td><td class="num">39,105</td><td>回測守住偏多延續，收破轉弱</td></tr>
-<tr><td>10日線</td><td class="num">37,953</td><td>短線防守，跌破先減碼</td></tr>
-<tr><td>季線</td><td class="num">43,145</td><td>波段壓力，未站回不戀戰</td></tr></table></div>
-<div class="card fold open"><button class="head" onclick="fold(this)"><span>做帳行情＋每月漲跌機率 → 判斷</span><span class="arrow">▶</span></button><div class="body">
-<table>
-<tr><th>12月季節</th><td>上漲機率約<span class="hl">80%</span>、平均約<span class="hl">+2.18%</span> → <b>方向偏多</b></td></tr>
-<tr><th>已漲多少</th><td>本月已漲 <input id="mtd" type="number" step="0.1" value="-6.5" style="width:80px"> % <button onclick="seasonJudge()">判斷</button> <span id="seasonOut"></span></td></tr>
-<tr><th>投信作帳</th><td><b>作帳選股不選指數</b>：只留投信連買強勢股，弱勢破線股不因作帳攤平</td></tr>
-<tr><th>集團/法人作帳</th><td>開高易震盪，<b>不追高</b>，回檔守支撐再看</td></tr>
-</table><p><small>規則：機率高≠還能追。已漲≥平均漲幅→預期報酬已兌現，不宜追高；已漲＜平均且回看守住→才偏多。</small></p>
-</div></div>
-<div class="card fold"><button class="head" onclick="fold(this)"><span> 安的多空 Top5（中性偏多：多方回檔守支撐、空方為避開/反彈空）</span><span class="arrow">▶</span></button><div class="body">
+<div class="card fold"><button class="head" onclick="fold(this)"><span>大盤環境・綜合分析</span><span class="arrow">▶</span></button><div class="body todayBody" id="envTodayBody">載入中…</div></div>
+
+<div class="card fold"><button class="head" onclick="fold(this)"><span>期貨點位判讀摘要</span><span class="arrow">▶</span></button><div class="body todayBody" id="futSummaryBody">載入中…</div></div>
+
+<div class="card fold"><button class="head" onclick="fold(this)"><span>籌碼</span><span class="arrow">▶</span></button><div class="body todayBody" id="chipsTodayBody">載入中…</div></div>
+
+<div class="card fold"><button class="head" onclick="fold(this)"><span>美股／虛擬貨幣</span><span class="arrow">▶</span></button><div class="body todayBody" id="usCryptoTodayBody">載入中…</div></div>
+
+<div class="card fold"><button class="head" onclick="fold(this)"><span>新聞依據</span><span class="arrow">▶</span></button><div class="body todayBody" id="newsTodayBody">載入中…</div></div>
+
+<div class="card fold"><button class="head" onclick="fold(this)"><span>安的多空 Top5（標籤保留・點標籤篩選）</span><span class="arrow">▶</span></button><div class="body">
 <small class="screenMeta">選股載入中…</small><h3>▲ 多方 Top5</h3><div class="grid" id="topLong"></div>
 <h3>▼ 空方／避開 Top5</h3><div class="grid" id="topShort"></div>
 <p><small>點個股一頁看完。</small></p></div></div>
+
+<div class="card fold"><button class="head" onclick="fold(this)"><span>其他・做帳行情＋每月漲跌機率</span><span class="arrow">▶</span></button><div class="body">
+<table>
+<tr><th>12月季節</th><td>上漲機率約<span class="hl">80%</span>、平均約<span class="hl">+2.18%</span> → 方向偏多，但機率高不等於能追</td></tr>
+<tr><th>已漲多少</th><td>本月已漲 <input id="mtd" type="number" step="0.1" value="-6.5" style="width:80px"> % <button onclick="seasonJudge()">判斷</button> <span id="seasonOut"></span></td></tr>
+<tr><th>投信作帳</th><td><b>作帳選股不選指數</b>：只留投信連買強勢股，弱勢破線股不因作帳攤平</td></tr>
+</table>
+<p><small><b>HTML5限制（不假裝與小花園同步）：</b>以小花園完整功能為主。HTML5變通達成：情境規則計算、鉅亨期貨與CoinGecko前端直抓、data.json盤後備援、12/22支撐壓力靜態備援（盤後資料更新後自動失效）。HTML5取消：今日選擇權牆即時值、外資期貨淨空今日值、美股期貨盤前即時、15/30分MACD/KD即時柱、新聞全文情緒——公開免登入來源抓不到或不穩定，改用昨盤牆位標日期、法人現貨/融資、美股收盤、價格站穩支撐壓力、新聞標題關鍵字小權重替代，頁面有標口徑。</small></p>
+<p><button onclick="fetchPublic()">更新公開資料</button></p><div id="fetchResult"></div>
+</div></div>
 </section>
 
 <section id="futures">
@@ -136,7 +139,7 @@ th{font-size:12px}}
 <div class="card fold open"><button class="head" onclick="fold(this)"><span> 當日多空支撐壓力（12/21盤後判讀）</span><span class="arrow">▶</span></button><div class="body">
 <p>基準：加權 12/21 收 <span class="hl">39,520.69（+2.82%）</span>、站回月線 39,105；台指期夜盤收 <span class="hl">39,880</span>。盤後判讀，非即時盯盤；即時價看上方時間。</p>
 <table><tr><th>方向</th><th>看哪裡</th><th>條件</th></tr>
-<tr><td><span class="hlp">▲ 偏多</span></td><td>39,500／39,457 守住 → 40,045–40,055 → <b>40,193</b></td><td>支撐守住＋15分轉強評估接多；站穩40,193偏空失效</td></tr>
+<tr><td><span class="hlp">▲ 偏多</span></td><td>39,500／39,457 守住 → 40,045–40,055 → <b>40,193</b></td><td>支撐守住＋價格站穩支撐上緣評估接多；站穩40,193偏空失效</td></tr>
 <tr><td>中性</td><td>39,300–39,500</td><td>區間震盪，不追價</td></tr>
 <tr><td><span class="hlb">▼ 偏空</span></td><td>跌破 39,332 → 39,300 → 38,769</td><td>跌破39,332偏多失效；殺低不追空、等反彈壓力轉弱</td></tr></table>
 <p>季節/作帳：12月上漲機率約<span class="hl">80%</span>、平均約+2.18% → 方向偏多；<span class="hlp">只等回檔守住做反彈、不追跳空</span>。</p>
@@ -187,29 +190,15 @@ th{font-size:12px}}
 </section>
 
 <section id="news">
-<div class="card fold open"><button class="head" onclick="fold(this)"><span id="usTitle"> 美股收盤＋盤後（12/18快照）</span><span class="arrow">▶</span></button><div class="body">
-<table><tr><td>道瓊</td><td class="up">+1.23%</td><td>標普</td><td class="up">+1.46%</td><td>那指</td><td class="up">+1.92%</td></tr>
-<tr><td>費半</td><td class="up">+0.14%</td><td>台積電ADR</td><td class="down">355.06 -0.56%</td><td>VIX→判斷</td><td>17.39 → 恐慌低，<b>不作避險追空理由</b></td></tr>
-<tr><td>輝達</td><td class="up">141.22 +2.50%</td><td>美光</td><td class="down">806.37 -6.22%</td><td>盤後</td><td>台積電ADR約357（+0.55%）</td></tr></table><div id="usLive"></div>
-<p>判讀：指數偏多、半導體分化，台股<span class="hl">開高防震盪</span>。</p>
-<p><a href="https://wantrich.chinatimes.com/news/20261219900018-420201" target="_blank" rel="noopener">美股連3紅、美光拖累費半 ↗</a>・<a href="https://www.ffrich.com/%e5%9c%8b%e5%a4%96%e6%96%b0%e8%81%9e/us-stock-market-recap-2026-12-18/" target="_blank" rel="noopener">美股盤後重點 ↗</a></p>
-</div></div>
-<div class="card fold open"><button class="head" onclick="fold(this)"><span id="cryptoTitle"> 虛擬貨幣（載入中）</span><span class="arrow">▶</span></button><div class="body">
-<div id="cryptoLive"><p>抓取中…</p></div>
-<p id="cryptoJudge">判讀載入中…</p>
-</div></div>
-<div class="card fold open"><button class="head" onclick="fold(this)"><span> 重要新聞（附連結・每日更新）</span><span class="arrow">▶</span></button><div class="body"><ul id="newsLive"></ul><ul>
-<li><a href="https://vocus.cc/article/6b27a79cfd89780001dbd1e4" target="_blank" rel="noopener">下週注意：夜盤39,571、外資空單未退 ↗</a></li>
-<li><a href="https://cubelv.com/share/5501cd33df841f0684fb13ca/12-18-%E4%BA%94-%E5%8A%A0%E6%AC%8A%E6%BC%B2-0-44-%E4%B8%8A%E5%B8%82%E6%AB%83%E6%B3%95%E4%BA%BA%E8%B2%B7%E8%B6%85-285-7-%E5%84%84%E5%85%83" target="_blank" rel="noopener">12/18法人與融資券排行 ↗</a></li>
-<li><a href="https://www.stockfeel.com.tw/%e4%bd%9c%e5%b8%b3%e8%a1%8c%e6%83%85-%e6%8a%95%e4%bf%a1%e4%bd%9c%e5%b8%b3-%e9%9b%86%e5%9c%98%e4%bd%9c%e5%b8%b3/" target="_blank" rel="noopener">年底作帳與12月機率 ↗</a></li>
-<li>12/23晚 美國Q3 GDP終值＋11月核心PCE；12/24美股提早收、12/25休市 → <b>節前降風險、不抱重倉過節</b></li>
-<li>日銀升息至1.5%、台灣央行重貼現率2.125% → 已公布，<b>無新增衝擊才不追空</b>；日圓急升才轉避險</li></ul>
-<p><button onclick="fetchPublic()"> 更新公開資料</button></p><div id="newsFetch"></div>
-</div></div>
+<div class="card"><b>新聞觀點（精簡）</b>
+<p>新聞已整併進「今日重點 → 新聞依據」作情境判斷，不在這裡重複列。美股與虛擬貨幣的判讀也在今日重點的「美股／虛擬貨幣」。HTML5新聞全文情緒已取消（公開來源只有標題），只用標題關鍵字小權重；完整功能以小花園為主，不假裝同步。</p>
+<p id="cryptoMini"><small>虛擬貨幣即時抓取中…</small></p>
+<p><small>事件提醒（既有行事曆整理）：12/23晚 美國Q3 GDP終值＋11月核心PCE；12/24美股提早收、12/25休市 → 節前降風險、不抱重倉過節。</small></p>
+<p><button onclick="fetchPublic()">更新公開資料</button></p><div id="newsFetch"></div></div>
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-1445（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-1455（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -578,6 +567,92 @@ P(94,66,9,4,'#ffd9b8');const heart=[[97,52],[100,52],[96,54],[101,54],[97,57],[1
 P(38,110,116,8,'rgba(20,26,46,.88)');x.fillStyle='#f3c6dd';x.font='bold 7px monospace';x.textAlign='center';x.fillText('MUMU x MARIAN GARDEN',96,116);}catch(e){const c=document.getElementById('coverArt');if(c)c.style.display='none'}}
 
 
+
+// ===== 今日重點重整（2026-12-22 穆穆）：早盤/夜盤(盤後)自動切換＋三情境規則計算 =====
+// 模式：台北 05:00–13:45 早盤（隔夜美股/夜盤收/開盤情境）；其餘夜盤(盤後)（日盤收/籌碼/隔日預測）。可手動切換，自動鍵回自動。
+// 情境只顯示規則算出的那一個；分數由期貨跳空、支撐壓力距離、均線環境、籌碼、美股加權、BTC、新聞關鍵字即時計算，不寫死。
+window._todayModeManual=null;window._todayUS=null;window._todayNews=null;window._cryptoRaw=null;
+const TODAY_SEED={date:'2026-12-22',futClose:38952,futLow:38743,support:[38500,38612,38739],pressure:[39000,39148]}; // 12/22日盤收/低與支撐壓力（穆穆畫面口徑）；data.json盤後更新到12/22後自動失效
+function todayAutoMode(){let t=tpNow(),m=t.getHours()*60+t.getMinutes();return (m>=300&&m<825)?'morning':'night'}
+function setTodayMode(m){window._todayModeManual=(m==='auto'?null:m);renderToday()}
+function escH(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtPct(v,d=2){return v==null||isNaN(v)?'—':(v>0?'+':'')+Number(v).toFixed(d)+'%'}
+function newsRelevant(list){let kw=/台股|加權|台積|輝達|美股|那指|費半|半導體|法人|外資|投信|AI|伺服器|廣達|鴻海|聯發科|晶片|升息|降息|聯準會|GDP|PCE|通膨|比特幣|虛擬貨幣/;
+ return (list||[]).filter(n=>kw.test(n.title||'')).slice(0,4)}
+function newsSentiment(list){let pos=0,neg=0;(list||[]).forEach(n=>{let t=n.title||'';if(/買超|大漲|上漲|創高|利多|強勁|成長/.test(t))pos++;if(/賣超|大跌|下跌|利空|衰退|疲弱|警示/.test(t))neg++});return pos-neg}
+function renderToday(){try{
+ let mode=window._todayModeManual||todayAutoMode(),morning=mode==='morning';
+ let bm=document.getElementById('modeMorning'),bn=document.getElementById('modeNight'),ba=document.getElementById('modeAuto'),note=document.getElementById('todayModeNote');
+ if(bm)bm.className=morning?'on':'';if(bn)bn.className=morning?'':'on';if(ba)ba.className=window._todayModeManual?'':'on';
+ let tp=tpNow(),hh=String(tp.getHours()).padStart(2,'0'),mm=String(tp.getMinutes()).padStart(2,'0');
+ if(note)note.textContent=(window._todayModeManual?'手動':'自動・台北 '+hh+':'+mm)+'・'+(morning?'看隔夜美股／夜盤收／開盤情境':'看日盤收／籌碼／隔日預測');
+ let m=window._market||null,j=window._judgeCalc||null;
+ let seedActive=!m||m.date<TODAY_SEED.date;
+ let sup=seedActive?TODAY_SEED.support:(j?[Math.round(j.s2F),Math.round(j.s1F)]:[]),res=seedActive?TODAY_SEED.pressure:(j?[Math.round(j.r1F)]:[]);
+ let supLo=sup[0],supHi=sup[sup.length-1],resLo=res[0],resHi=res[res.length-1];
+ let ref=seedActive?TODAY_SEED.futClose:(j?j.close+372:null),refTxt=seedActive?TODAY_SEED.date+' 日盤收':'加權收＋基差約372換算';
+ let live=window.LIVE&&window.LIVE.futures?window.LIVE.futures:null;
+ let livePx=live&&live.price!=null?+live.price:null,liveTime=live&&live.dataTime?fmtTP(live.dataTime):null;
+ let liveStale=live&&live.dataTime?(Date.now()-new Date(live.dataTime)>20*60000):true;
+ let px=livePx!=null?livePx:ref,gap=(livePx!=null&&ref)?(livePx-ref)/ref*100:0;
+ let us=window._todayUS||{},usW=null,usDate=null;
+ {let w={SOX:.35,NDQ:.25,SPX:.15,TSM:.15,DJI:.10},sum=0,ws=0;Object.entries(w).forEach(([k,wt])=>{if(us[k]&&us[k].chg!=null){sum+=us[k].chg*wt;ws+=wt;usDate=us[k].date||usDate}});if(ws>0)usW=sum/ws}
+ let cr=window._cryptoRaw,btc=cr&&cr.c&&cr.c.BTC?cr.c.BTC.chg24h:null,eth=cr&&cr.c&&cr.c.ETH?cr.c.ETH.chg24h:null;
+ let relNews=newsRelevant(window._todayNews),sent=newsSentiment(relNews);
+ let score=j?j.score:null,label=j?j.label:'判讀載入中',envTxt=j?(j.env+'／'+j.sub):'—';
+ let openBias=gap*1.6+(usW!=null?usW*.55:0)+(btc!=null?btc*.12:0)+sent*.05;
+ let distSup=(px!=null&&supHi!=null)?(px-supHi)/px*100:null,distRes=(px!=null&&resLo!=null)?(resLo-px)/px*100:null;
+ let chipsYi=m?m.chipsYi:null,margin=m?m.marginChg:null,dayChg=m?m.chg:null;
+ let sHL=2+Math.max(openBias,0)*6+((distRes!=null&&distRes<0.6?2.5:distRes!=null&&distRes<1.2?1:0)*(openBias>0.15?1:0.4))+(dayChg!=null&&dayChg>2?1.5:0)+(margin!=null&&margin>0?1:0)+(btc!=null&&btc<-2?1:0)+(us.SOX&&us.SOX.chg<-1?1:0)-((score!=null&&score>=40&&usW>0.3&&btc>1)?2:0);
+ let sFlat=5.5-Math.min(Math.abs(openBias),1)*2+((usW!=null&&btc!=null&&Math.sign(usW)!==Math.sign(btc))?1:0)+((distSup>1.2&&distRes>1.2)?1.5:0);
+ let sLH=2+Math.max(-openBias,0)*6+((distSup!=null&&distSup<1?2.5:distSup!=null&&distSup<1.8?1:0)*(openBias<-0.15?1:0.4))+(chipsYi!=null&&chipsYi>0?0.75:chipsYi!=null&&chipsYi<0?-1.5:0)+(score!=null&&score>=15?0.5:score!=null&&score<0?-2:0)+(btc!=null&&btc>1?1:0)+(usW!=null&&usW>0.3?1:0)-((j&&j.close<j.ma20)?1.5:0);
+ let scen=sHL>=sFlat&&sHL>=sLH?'開高走低':sLH>=sFlat?'開低走高':'走平';
+ let scenSub=scen==='開高走低'?'開高不追，壓力站不穩先減、等回檔':scen==='開低走高'?'開低先看支撐，守住＋價格站穩支撐上緣才接多':'區間震盪，只在支撐壓力邊緣動作、中間不追';
+ let basis=window.LIVE&&window.LIVE.basis!=null?window.LIVE.basis:null;
+ // 理由：只引用實際抓到的數據，逐項標日期時間口徑；抓不到明說
+ let futReason=livePx!=null?('期貨：台指期近一 '+fmtN(livePx)+'（'+liveTime+' 台北・鉅亨公開報價'+(liveStale?'・已停滯，不當即時':'')+'），對'+refTxt+' '+fmtN(ref)+' 為 '+fmtPct(gap)+'；支撐 '+sup.map(fmtN).join('～')+'、壓力 '+res.map(fmtN).join('／'))
+   :('期貨即時價尚未抓到，先以'+refTxt+' '+fmtN(ref)+' 為基準；支撐 '+sup.map(fmtN).join('～')+'、壓力 '+res.map(fmtN).join('／')+'，即時價進來安會自動重算');
+ let maReason=j?('均線／環境：'+m.date+' 加權收 '+fmtN(j.close)+'（'+fmtPct(dayChg)+'，盤後口徑），MA5 '+fmtN(j.ma5)+'／MA10 '+fmtN(j.ma10)+'／月線MA20 '+fmtN(j.ma20)+'／季線MA60 '+fmtN(j.ma60)+'，綜合 '+(score>0?'+':'')+score+' 分＝'+label+'，'+envTxt)
+   :'均線資料載入中，尚未查證前不硬判';
+ let chipsReason=m?('籌碼：'+m.date+' 盤後法人合計'+(chipsYi==null?'尚未抓到':(chipsYi>=0?'買超':'賣超')+'估算約'+Math.abs(chipsYi).toLocaleString()+'億')+'、融資'+(margin==null?'尚未抓到':(margin>=0?'+':'')+margin.toLocaleString()+'張')+(m.date==='2026-12-21'?'、外資台指期淨空107,488口（12/21）':'、外資期貨淨空今日資料尚未抓到'))
+   :'籌碼資料載入中，尚未查證';
+ let usReason=usW!=null?('美股：'+(usDate||'日期不明')+' 收盤加權 '+fmtPct(usW)+'（費半 '+fmtPct(us.SOX?.chg)+'、那指 '+fmtPct(us.NDQ?.chg)+'、標普 '+fmtPct(us.SPX?.chg)+'、台積電ADR '+fmtPct(us.TSM?.chg)+'）')
+   :'美股收盤資料尚未抓到，不納入這次判斷';
+ let crReason=cr&&cr.c&&cr.c.BTC?('虛擬貨幣：BTC '+fmtN(cr.c.BTC.usd)+'（24h '+fmtPct(btc)+'）、ETH '+fmtN(cr.c.ETH?.usd)+'（24h '+fmtPct(eth)+'），'+fmtTP(cr.iso)+' 台北・'+cr.src+(cr.stale?'・已停滯，不當即時':''))
+   :'虛擬貨幣即時價尚未抓到，不拿舊值充數';
+ let newsReason=relNews.length?('新聞：可判讀標題 '+relNews.length+' 則，關鍵字情緒 '+(sent>0?'偏多':sent<0?'偏空':'中性')+'（權重小，明細在下方新聞依據）')
+   :'新聞：今日可判讀標題尚未抓到，不硬湊理由';
+ let allReasons={fut:futReason,ma:maReason,chips:chipsReason,us:usReason,cr:crReason,news:newsReason};
+ let order=scen==='開高走低'?['fut','us','cr','chips','ma','news']:scen==='開低走高'?['fut','chips','ma','us','cr','news']:['fut','ma','us','cr','chips','news'];
+ let reasons=order.map(k=>allReasons[k]);
+ // 結論
+ let verdict=document.getElementById('todayVerdict');if(verdict)verdict.textContent=label+(score!=null?' '+(score>0?'+':'')+score:'')+'・'+scen;
+ let cb=document.getElementById('conclusionBody');
+ if(cb)cb.innerHTML='<p>'+(morning?'早盤先看隔夜：':'盤後先講隔日：')+'<span class="hl">'+escH(label)+'</span>，情境判讀 <span class="hlp">'+scen+'</span>。'+escH(scenSub)+'。</p>'
+  +'<p class="todayMeta">口徑：期貨 '+(livePx!=null?liveTime+' 鉅亨公開報價':'尚未抓到即時價，以'+refTxt+' '+fmtN(ref)+' 為基準')+'；均線／籌碼／選股 '+(m?m.date+' 盤後':'載入中')+(seedActive?'；支撐壓力為 '+TODAY_SEED.date+' 日盤口徑（收 '+fmtN(TODAY_SEED.futClose)+'、低 '+fmtN(TODAY_SEED.futLow)+'）':'')+'。期貨明細只在「期貨階梯」分頁。</p>';
+ let st=document.getElementById('scenarioTitle');if(st)st.textContent=morning?'開盤情境預測（早盤）':'隔日情境預測（夜盤／盤後）';
+ let sb=document.getElementById('scenarioBody');
+ if(sb)sb.innerHTML='<p><span class="scenarioName">'+scen+'</span>　'+escH(scenSub)+'。</p><ul class="reasonList">'+reasons.map(r=>'<li>'+escH(r)+'</li>').join('')+'</ul>'
+  +'<p><b>失效／改判：</b>'+(scen==='開低走高'?'跌破支撐下緣 '+fmtN(supLo)+' 站不回，偏多失效、不攤平；站穩壓力 '+fmtN(resHi)+' 則改看偏續強。':scen==='開高走低'?'站穩壓力 '+fmtN(resHi)+' 且價格站穩不回落，開高走低失效、不逆勢硬空；跌破支撐 '+fmtN(supLo)+' 轉偏續弱。':'站穩壓力 '+fmtN(resHi)+' 或跌破支撐 '+fmtN(supLo)+'，走平失效、依突破方向改判。')+'</p>'
+  +'<p class="todayMeta">規則計算：開盤力道（期貨跳空／美股加權／BTC／新聞）＋支撐壓力距離＋均線環境＋籌碼，資料更新自動重算；穆穆畫面數值優先。</p>';
+ // 大盤環境・綜合分析（展開式）
+ let env=document.getElementById('envTodayBody');
+ if(env)env.innerHTML=j?('<p>環境 <span class="env env2">'+escH(envTxt)+'</span> 綜合 '+(score>0?'+':'')+score+' 分（'+escH(label)+'）。</p><p>'+escH(maReason)+'。</p>'
+  +'<p>選擇權牆：現有整理為 2026-12-21 盤後月選 SC 40,000／42,000（現貨座標），今日新牆尚未抓到，不拿舊牆當今日觸發；期貨觸發＝現貨牆＋基差'+(basis!=null?'（目前基差 '+(basis>0?'+':'')+basis+'）':'（基差尚未抓到）')+'。</p>'
+  +'<p>'+escH(chipsReason)+'。</p><p>'+escH(usReason)+'；'+escH(crReason)+'。</p>'):'<p>大盤資料載入中，尚未查證前安不硬判。</p>';
+ // 期貨摘要（明細在期貨分頁）
+ let fs=document.getElementById('futSummaryBody');
+ if(fs)fs.innerHTML='<p>'+escH(futReason)+'。</p><p>判讀：<span class="hl">'+scen+'</span>，'+escH(scenSub)+'。支撐守住＋價格站穩支撐上緣評估接多；壓力站不穩轉弱才短空；跌破 '+fmtN(supLo)+' 偏多失效。</p><p class="todayMeta">K線、階梯與均線明細在「期貨階梯」分頁，這裡只放摘要。</p>';
+ let ch=document.getElementById('chipsTodayBody');
+ if(ch)ch.innerHTML='<p>'+escH(chipsReason)+'。</p><p>'+(chipsYi!=null&&chipsYi>0?'現貨買盤偏多，開低較有承接；':chipsYi!=null&&chipsYi<0?'現貨賣壓偏空，開高較易被壓；':'')+(margin!=null&&margin>0?'融資增加＝槓桿回升，追高要更小心。':margin!=null?'融資退場＝籌碼較健康。':'')+'</p>';
+ let uc=document.getElementById('usCryptoTodayBody');
+ if(uc)uc.innerHTML='<p>'+escH(usReason)+'。</p><p>'+escH(crReason)+'。</p><p>'+(usW!=null&&usW<-0.3?'美股半導體偏弱，台股開盤先防震盪；':usW!=null&&usW>0.3?'美股偏多支持開盤氣氛，但壓力前不追；':'美股方向不明，不單獨作追價理由；')+(btc!=null&&btc<=-2?'BTC 24h跌幅較大，風險偏好轉弱、部位先小。':btc!=null&&btc>=2?'BTC轉強支持風險偏好，但不追高。':'虛擬貨幣只作輔助權重，不改變大盤判讀。')+'</p>';
+ let nb=document.getElementById('newsTodayBody');
+ if(nb)nb.innerHTML=(relNews.length?'<ul class="reasonList">'+relNews.map(n=>'<li><a href="'+escH(n.url)+'" target="_blank" rel="noopener">'+escH(n.title)+' ↗</a> <small>'+escH(n.topic||'')+'</small></li>').join('')+'</ul><p class="todayMeta">新聞日期以來源頁為準；關鍵字情緒只作小權重，價格與籌碼優先。</p>'
+   :'<p>今日可判讀新聞標題尚未抓到，安不硬湊；情境先依期貨、均線、籌碼、美股與虛擬貨幣判斷。</p>')
+  +'<p><small>事件：12/23晚 美國Q3 GDP終值＋11月核心PCE；12/24美股提早收、12/25休市 → 節前降風險、不抱重倉過節。</small></p>';
+}catch(e){console.warn('renderToday',e)}}
+
 // 當日多空判讀＋大盤環境：公開盤後資料規則計算（與小房間同邏輯，HTML5版）
 window._judgeDate='2026-12-21';
 function renderJudge(m){try{
@@ -601,6 +676,7 @@ function renderJudge(m){try{
  let pos=pos60>80?-10:pos60<20?5:0;
  let score=Math.max(-100,Math.min(100,trend+mom+us+chips+margin+pos));
  let label=score>=40?'偏多':score>=15?'中性偏多':score>-15?'中性':score>-40?'中性偏空':'偏空';
+ window._market=m;
  let env=(close<ma20&&ma20<ma60)?'空方環境':(close>ma20&&ma20>ma60)?'多方環境':'中性環境';
  let sub=env=='空方環境'?(score<=-15?'偏續弱':score>=15?'偏轉多':'偏反彈'):env=='多方環境'?(score>=15?'偏續強':score<=-15?'偏轉空':'偏回檔'):(score>=15?'偏突破':score<=-15?'偏跌破':'偏震盪');
  const res=close<wma4?['週MA4',wma4]:close<ma20?['日MA20（月線）',ma20]:['樞紐 R1',r1];
@@ -618,6 +694,7 @@ function renderJudge(m){try{
  $('envLong').innerHTML='<span class="hlp">▲ 找做多</span> '+(env=='空方環境'?'只放觀察：跌深＋法人開始認養＋融資退場的先追蹤，等站回月線才出手，不接刀。':'回測月線／10日守住＋法人連買的優先，站穩壓力再加。');
  $('envShort').innerHTML='<span class="hlb">▼ 找做空／避開</span> '+(env=='多方環境'?'只避開破月線＋法人連賣的，不逆勢摸頭。':'反彈到壓力、跌破月線又融資接刀的優先避開；殺低不追空，防回補。');
  $('envConfirm').innerHTML='<span class="pill">進一步確定</span> '+(sub=='偏續弱'?'短線力道轉正或站穩 '+res[0]+' '+F(res[1])+'（台指期座標），才從續弱改看反彈。':sub=='偏反彈'?'站穩月線 '+F(ma20)+' 並回測不破，才升級偏轉多；跌破 S1 '+F(s1)+' 轉偏續弱。':'站穩 '+res[0]+' '+F(res[1])+' 或跌破 S1 '+F(s1)+'，方向才進一步確定。');
+ window._judgeCalc={score,label,env,sub,close,chg,ma5,ma10,ma20,ma60,s1F:s1+basis,s2F:s2+basis,r1F:r1+basis,atr,ret5,pos60};renderToday();
  let G=v=>Math.round(v).toLocaleString();$('judgeMA').textContent='加權現貨均線（'+m.date.slice(5).replace('-','/')+'收盤）日MA5 '+G(ma5)+'／MA10 '+G(ma10)+'／MA20 '+G(ma20)+'／MA60 '+G(ma60);
 }catch(e){}}
 
@@ -673,10 +750,9 @@ async function loadDaily(){try{let r=await fetch('data.json?t='+Date.now(),{cach
  document.querySelectorAll('.screenMeta').forEach(e=>e.textContent='選股 '+sdTxt+'・'+fmtTP(d.updatedAt).slice(11,16)+(pxD&&pxD<sd?'・價格 '+dateTxt8(pxD)+' 落後':'' ));
  if(d.stocks&&(!window._pxAt||new Date(d.updatedAt)>=new Date(window._pxAt))){window._pxAt=d.updatedAt;if(pxD)window._pxDate=pxD;stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg}})}
  renderLists();renderTrack();renderEtf(d.etfDividend);
- if(d.us&&Object.keys(d.us).length){document.getElementById('usTitle').textContent=' 美股收盤（每日更新）';
-  document.getElementById('usLive').innerHTML='<table>'+Object.entries(d.us).map(([k,v])=>`<tr><th>${k}</th><td>${v.close??'—'}</td><td class="${v.chg>=0?'up':'down'}">${v.chg==null?'':(v.chg>0?'+':'')+v.chg+'%'}</td><td><small>${v.date||''}</small></td></tr>`).join('')+'</table>'}
+ if(d.us&&Object.keys(d.us).length)window._todayUS=d.us;
  if(d.crypto&&d.crypto.BTC&&!window._cryptoLiveAt)renderCrypto({BTC:d.crypto.BTC,ETH:d.crypto.ETH},d.updatedAt,'data.json每日更新（即時抓取失敗時備援）',true);
- if(d.news&&d.news.length)document.getElementById('newsLive').innerHTML=d.news.map(n=>`<li><a href="${n.url}" target="_blank" rel="noopener">${n.title} ↗</a> <small>${n.topic||''}</small></li>`).join('');
+ if(d.news&&d.news.length)window._todayNews=d.news;renderToday();
 }catch(e){if(window._dailyState==='loading'){window._dailyState='snapshot';document.querySelectorAll('.screenMeta').forEach(x=>x.textContent='選股 2026-12-21 盤後名單（data.json 載入失敗，價格可能舊，安重試中）');renderLists();renderTrack()}if(window._dailyState!=='loaded')setTimeout(loadDaily,60000)}}
 
 // 虛擬貨幣：CoinGecko公開免登入即時抓取（2026-12-22穆穆指出12/20停滯後修復），納入綜合判讀（輔助權重）
@@ -699,7 +775,7 @@ function renderCrypto(c,iso,src,stale){
  if(je)je.innerHTML='判讀：'+j.t+'。納入綜合分析作輔助（權重小）：'+(j.score>0?'支持風險資產、不追空':j.score<0?'開高防震盪、部位先小':'不改變大盤判讀')+'；BTC站回47,000才算風險偏好全面回來，跌破45,000偏空留意。';
  let v=document.getElementById('cryptoVerdict');
  if(v)v.innerHTML=' 加密貨幣輔助判讀：'+j.t+'，'+(j.score>0?'支持不追空':j.score<0?'提醒開高防震盪':'不改變判讀')+'。';
- window._cryptoJudge=j;
+ window._cryptoJudge=j;window._cryptoRaw={c,iso,src,stale};let cm=document.getElementById('cryptoMini');if(cm)cm.innerHTML='<small>BTC '+fmtN(c.BTC.usd)+'（24h '+fmtPct(c.BTC.chg24h)+'）・'+when+' 台北・'+escH(src)+(stale?'・已停滯':'')+'，判讀在今日重點。</small>';renderToday();
 }
 async function loadCrypto(){
  try{
@@ -711,6 +787,7 @@ async function loadCrypto(){
  }catch(e){/* data.json備援已標停滯；無備援則明說 */
   if(!window._cryptoLiveAt){let el=document.getElementById('cryptoLive');if(el&&el.textContent.includes('抓取中'))el.innerHTML='<p>即時抓取失敗，重試中；不拿舊值充數。</p>'}}
 }
+renderToday();setInterval(()=>{if(!document.hidden)renderToday()},60*1000);
 loadCrypto();setInterval(()=>{if(!document.hidden)loadCrypto()},5*60*1000);
 loadDaily();setInterval(()=>{if(!document.hidden&&window._dailyState==='loaded')loadDaily()},5*60*1000);
 // ---- Intraday 5-min refresh (no Muse tokens) ----
@@ -734,6 +811,7 @@ function renderFutLive(d,fetchErr){
  else{priceEl.textContent='價格暫缺'}
  metaEl.innerHTML='<span class="t">'+when+'</span>';
  if(noteEl)noteEl.textContent=stale?'已停滯，保留最後值':'';
+ renderToday();
 }
 function tpNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}))}
 function inTrading(){let d=tpNow(),m=d.getHours()*60+d.getMinutes(),day=d.getDay();return (day>=1&&day<=5&&m>=525&&m<=830)||(day>=1&&day<=5&&m>=900)||(day>=2&&day<=6&&m<=300)} // day + night session
@@ -850,8 +928,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-1400')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-1400');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.22-1400',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-1455')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-1455');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.22-1455',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 
