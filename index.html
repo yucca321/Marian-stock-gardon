@@ -72,7 +72,7 @@ th{font-size:12px}}
 
 <section id="today">
 <div class="card bubble"><b>安先講結論</b> <span class="env env2">中性偏多 +26</span> <span class="env env3">開高不追</span><br>
-2026-12-21 加權收 <b>39,520.69（+2.82%）</b>，站回月線 39,105；短線力道轉強，但季線仍在上方＝<b>中性偏多、不是全面翻多</b>：<span class="hl">回檔守支撐找做多機會，不追跳空</span>。期貨點位看「期貨階梯」分頁。</div>
+2026-12-21 加權收 <b>39,520.69（+2.82%）</b>，站回月線 39,105；短線力道轉強，但季線仍在上方＝<b>中性偏多、不是全面翻多</b>：<span class="hl">回檔守支撐找做多機會，不追跳空</span>。期貨點位看「期貨階梯」分頁。<span id="cryptoVerdict"></span></div>
 
 <div class="card fold open"><button class="head" onclick="fold(this)"><span> 大盤多空儀表（2026-12-21）</span><span class="arrow">▶</span></button><div class="body">
 <div class="gauge"><i style="left:63%"></i></div><p>環境判讀 <span class="env env2">中性偏多 +26</span>（站回月線、短線轉強；季線未站回前不追高）</p>
@@ -194,10 +194,9 @@ th{font-size:12px}}
 <p>判讀：指數偏多、半導體分化，台股<span class="hl">開高防震盪</span>。</p>
 <p><a href="https://wantrich.chinatimes.com/news/20261219900018-420201" target="_blank" rel="noopener">美股連3紅、美光拖累費半 ↗</a>・<a href="https://www.ffrich.com/%e5%9c%8b%e5%a4%96%e6%96%b0%e8%81%9e/us-stock-market-recap-2026-12-18/" target="_blank" rel="noopener">美股盤後重點 ↗</a></p>
 </div></div>
-<div class="card fold open"><button class="head" onclick="fold(this)"><span> 虛擬貨幣（12/20）</span><span class="arrow">▶</span></button><div class="body">
-<div id="cryptoLive"></div><table><tr><td>BTC</td><td>約46,375–47,096 <span class="down">週末回落</span></td><td>ETH</td><td>約1,548–1,564</td></tr></table>
-<p>判讀：BTC站不回47,000、47,500未確認，風險偏好未全面回來；跌破46,500偏空留意。</p>
-<p><a href="https://cubelv.com/share/41e8fdc2019eeea2fb5ca2e2/12-20-%E6%97%A5-%E6%AF%94%E7%89%B9%E5%B9%A3%E5%9B%9E%E5%88%B0-4-71-%E8%90%AC-etf-%E7%B5%95%E6%9D%9F%E5%85%AD%E5%A4%A9%E6%B5%81%E5%87%BA-%E6%81%90%E6%87%BC%E6%8C%87%E6%95%B8%E5%8D%87%E5%88%B0" target="_blank" rel="noopener">加密貨幣日報 ↗</a></p>
+<div class="card fold open"><button class="head" onclick="fold(this)"><span id="cryptoTitle"> 虛擬貨幣（載入中）</span><span class="arrow">▶</span></button><div class="body">
+<div id="cryptoLive"><p>抓取中…</p></div>
+<p id="cryptoJudge">判讀載入中…</p>
 </div></div>
 <div class="card fold open"><button class="head" onclick="fold(this)"><span> 重要新聞（附連結・每日更新）</span><span class="arrow">▶</span></button><div class="body"><ul id="newsLive"></ul><ul>
 <li><a href="https://vocus.cc/article/6b27a79cfd89780001dbd1e4" target="_blank" rel="noopener">下週注意：夜盤39,571、外資空單未退 ↗</a></li>
@@ -210,7 +209,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-1400（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-1445（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -676,9 +675,43 @@ async function loadDaily(){try{let r=await fetch('data.json?t='+Date.now(),{cach
  renderLists();renderTrack();renderEtf(d.etfDividend);
  if(d.us&&Object.keys(d.us).length){document.getElementById('usTitle').textContent=' 美股收盤（每日更新）';
   document.getElementById('usLive').innerHTML='<table>'+Object.entries(d.us).map(([k,v])=>`<tr><th>${k}</th><td>${v.close??'—'}</td><td class="${v.chg>=0?'up':'down'}">${v.chg==null?'':(v.chg>0?'+':'')+v.chg+'%'}</td><td><small>${v.date||''}</small></td></tr>`).join('')+'</table>'}
- if(d.crypto&&d.crypto.BTC)document.getElementById('cryptoLive').innerHTML=`<p>BTC <b>${d.crypto.BTC.usd?.toLocaleString()??'—'}</b> <span class="${d.crypto.BTC.chg24h>=0?'up':'down'}">${d.crypto.BTC.chg24h?.toFixed(2)??''}%</span>・ETH <b>${d.crypto.ETH?.usd?.toLocaleString()??'—'}</b> <span class="${d.crypto.ETH?.chg24h>=0?'up':'down'}">${d.crypto.ETH?.chg24h?.toFixed(2)??''}%</span> <small>24h・每日更新</small></p>`;
+ if(d.crypto&&d.crypto.BTC&&!window._cryptoLiveAt)renderCrypto({BTC:d.crypto.BTC,ETH:d.crypto.ETH},d.updatedAt,'data.json每日更新（即時抓取失敗時備援）',true);
  if(d.news&&d.news.length)document.getElementById('newsLive').innerHTML=d.news.map(n=>`<li><a href="${n.url}" target="_blank" rel="noopener">${n.title} ↗</a> <small>${n.topic||''}</small></li>`).join('');
 }catch(e){if(window._dailyState==='loading'){window._dailyState='snapshot';document.querySelectorAll('.screenMeta').forEach(x=>x.textContent='選股 2026-12-21 盤後名單（data.json 載入失敗，價格可能舊，安重試中）');renderLists();renderTrack()}if(window._dailyState!=='loaded')setTimeout(loadDaily,60000)}}
+
+// 虛擬貨幣：CoinGecko公開免登入即時抓取（2026-12-22穆穆指出12/20停滯後修復），納入綜合判讀（輔助權重）
+function cryptoJudge(c){
+ let b=c.BTC?.chg24h,e=c.ETH?.chg24h,px=c.BTC?.usd;
+ if(b==null)return{t:'資料不足，不納入判讀',score:0};
+ let score=b>=3?1:b<=-3?-1:0;
+ let mood=b>=3?'風險偏好回升':b<=-3?'風險偏好轉弱':b>=0?'風險偏好中性偏穩':'風險偏好偏謹慎';
+ let key=px?('BTC '+Math.round(px).toLocaleString()+(px>=47000?'站上47,000':px<45000?'跌破45,000':'在45,000–47,000之間')):'';
+ return{t:mood+'（BTC 24h '+(b>0?'+':'')+b.toFixed(2)+'%'+(e!=null?'、ETH '+(e>0?'+':'')+e.toFixed(2)+'%':'')+'，'+key+'）',score};
+}
+function renderCrypto(c,iso,src,stale){
+ if(!c||!c.BTC)return;
+ let when=fmtTP(iso),age=ageTxt(iso),j=cryptoJudge(c);
+ let d=new Date(iso),md=(+new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',month:'numeric'}).format(d))+'/'+new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',day:'numeric'}).format(d);
+ let t=document.getElementById('cryptoTitle');if(t)t.textContent=' 虛擬貨幣（'+md+' '+(stale?'已停滯・':'')+age+'）';
+ let el=document.getElementById('cryptoLive');
+ if(el)el.innerHTML=`<p>BTC <b>${c.BTC.usd?.toLocaleString()??'—'}</b> <span class="${c.BTC.chg24h>=0?'up':'down'}">${c.BTC.chg24h!=null?(c.BTC.chg24h>0?'+':'')+c.BTC.chg24h.toFixed(2)+'%':''}</span>・ETH <b>${c.ETH?.usd?.toLocaleString()??'—'}</b> <span class="${c.ETH?.chg24h>=0?'up':'down'}">${c.ETH?.chg24h!=null?(c.ETH.chg24h>0?'+':'')+c.ETH.chg24h.toFixed(2)+'%':''}</span> <small>24h・${when} 台北・${src}${stale?'・已停滯，不當即時':''}</small></p>`;
+ let je=document.getElementById('cryptoJudge');
+ if(je)je.innerHTML='判讀：'+j.t+'。納入綜合分析作輔助（權重小）：'+(j.score>0?'支持風險資產、不追空':j.score<0?'開高防震盪、部位先小':'不改變大盤判讀')+'；BTC站回47,000才算風險偏好全面回來，跌破45,000偏空留意。';
+ let v=document.getElementById('cryptoVerdict');
+ if(v)v.innerHTML=' 加密貨幣輔助判讀：'+j.t+'，'+(j.score>0?'支持不追空':j.score<0?'提醒開高防震盪':'不改變判讀')+'。';
+ window._cryptoJudge=j;
+}
+async function loadCrypto(){
+ try{
+  let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true',{cache:'no-store'});
+  if(!r.ok)throw 0;let j=await r.json();
+  if(!j.bitcoin?.usd)throw 0;
+  window._cryptoLiveAt=Date.now();
+  renderCrypto({BTC:{usd:j.bitcoin.usd,chg24h:j.bitcoin.usd_24h_change},ETH:{usd:j.ethereum?.usd,chg24h:j.ethereum?.usd_24h_change}},new Date((j.bitcoin.last_updated_at||Date.now()/1000)*1000).toISOString(),'CoinGecko公開報價・頁面直接抓取',false);
+ }catch(e){/* data.json備援已標停滯；無備援則明說 */
+  if(!window._cryptoLiveAt){let el=document.getElementById('cryptoLive');if(el&&el.textContent.includes('抓取中'))el.innerHTML='<p>即時抓取失敗，重試中；不拿舊值充數。</p>'}}
+}
+loadCrypto();setInterval(()=>{if(!document.hidden)loadCrypto()},5*60*1000);
 loadDaily();setInterval(()=>{if(!document.hidden&&window._dailyState==='loaded')loadDaily()},5*60*1000);
 // ---- Intraday 5-min refresh (no Muse tokens) ----
 // Browser cannot fetch TWSE/TAIFEX MIS directly (no CORS headers, verified 2026-12-21),

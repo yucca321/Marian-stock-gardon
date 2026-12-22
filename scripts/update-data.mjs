@@ -51,8 +51,8 @@ await Promise.all(Object.entries({DJI:'^dji',SPX:'^spx',NDQ:'^ndq',SOX:'^sox',TS
   else out.errors.push('us '+sym)}
 }));
 // Crypto
-let cg=await get('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true');
-if(cg){out.crypto={BTC:{usd:cg.bitcoin?.usd??null,chg24h:cg.bitcoin?.usd_24h_change??null},ETH:{usd:cg.ethereum?.usd??null,chg24h:cg.ethereum?.usd_24h_change??null}}}
+let cg=await get('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true');
+if(cg){out.crypto={BTC:{usd:cg.bitcoin?.usd??null,chg24h:cg.bitcoin?.usd_24h_change??null},ETH:{usd:cg.ethereum?.usd??null,chg24h:cg.ethereum?.usd_24h_change??null},updatedAt:cg.bitcoin?.last_updated_at?new Date(cg.bitcoin.last_updated_at*1000).toISOString():new Date().toISOString()}}
 else out.errors.push('CoinGecko');
 // News RSS (Google News zh-TW)
 for(const q of ['台股 大盤','美股 盤後','台積電']){
