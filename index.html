@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-1310"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-1310">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-1345"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-1345">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -208,13 +208,13 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-1310（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-1345（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
 const stocks=[
 S("2317","鴻海",222.5,3.01,6,0,["投信連買","站上月線","量增"],"法人偏多","回看月線","跌破月線","前高"),
-S("3035","文曄",0,0,6,1,["投信連7日"],"投信連買","拉回支撐","跌破5MA","前高"),
+S("3036","文曄",0,0,6,1,["投信連7日"],"投信連買","拉回支撐","跌破5MA","前高"),
 S("3532","台勝科",0,0,5,1,["多方選股"],"法人留意","支撐","破線","壓力"),
 S("6669","緯穎",0,0,5,1,["強勢"],"法人留意","不追高拉回","跌破10MA","前高"),
 S("3702","大聯大",0,0,5,1,["投信連8日"],"投信連買","拉回","破5MA","前高"),
@@ -283,11 +283,11 @@ function renderLists(){if(window._dailyState==='loading'){let h='<small>選股�
 document.getElementById('topLong').innerHTML=stocks.filter(s=>sideOf(s)=='long').sort((a,b)=>(b.long-b.short)-(a.long-a.short)).slice(0,5).map(card).join('')||'<small>目前無多方</small>';
 document.getElementById('topShort').innerHTML=stocks.filter(s=>sideOf(s)=='short').sort((a,b)=>(b.short-b.long)-(a.short-a.long)).slice(0,5).map(card).join('')||'<small>目前無空方</small>';
 const methods=[
-[" 權證小哥（公開版）","投信連買3天以上、主投同買、月線斜率>1%、靠近月線主力買",["2382","3702","3035","2317"],["2344","2408"]],
+[" 權證小哥（公開版）","投信連買3天以上、主投同買、月線斜率>1%、靠近月線主力買",["2382","3702","3036","2317"],["2344","2408"]],
 [" 無聊詹（公開版）","葛蘭碧突破/低接/破線、均線糾結翻揚、突破頸線帶量",["2317","6669","3532"],["2344","6213"]],
 [" 艦長 SOP 七步","先判大盤環境→族群→個股籌碼技術→停損",["2317","2454"],["2408"]],
-[" 阿斯匹靈三大法人","三大法人同買、投信中短線、外資長線",["2317","3035"],["2330"]],
-[" 法人初夜・投信","投信久未買突然買超，公開盤後篩選",["3035","3702"],["2344"]],
+[" 阿斯匹靈三大法人","三大法人同買、投信中短線、外資長線",["2317","3036"],["2330"]],
+[" 法人初夜・投信","投信久未買突然買超，公開盤後篩選",["3036","3702"],["2344"]],
 [" 融資背離／券資比","價跌融資增=籌碼亂；高券資比留意回補",["6669"],["2344","6213"]],
 [" 朱家泓破線","跌破月線/週線空頭避開，站回才看",["2454"],["2344","2408","2327"]],
 [" 小哥天花板／地板","月線乖離95%天花板、5%地板；跌破地板＋量>20日均量2倍搶反彈（分10等份、買黑不買紅、3天有賺就跑）；碰天花板不追高、減碼不放空防軋",["2344","2408","2330"],["2317","6669"]],
@@ -300,7 +300,7 @@ let ranked=Object.entries(votes).map(([c,v])=>({s:byCode(c),v})).filter(x=>x.s).
 let vcard=x=>card(x.s).replace('</div>','<br><small>'+x.v+' 個方法選中</small></div>');
 window._voteCard='<div class="card fold"><button class="head" onclick="fold(this)"><span>歸納選股（九種方法投票）</span><span class="arrow">▶</span></button><div class="body"><h3>▲ 歸納多方選股</h3><div class="grid">'+(ranked.filter(x=>sideOf(x.s)=='long').map(vcard).join('')||'<small>目前無多方</small>')+'</div><h3>▼ 歸納空方／避開</h3><div class="grid">'+(ranked.filter(x=>sideOf(x.s)=='short').map(vcard).join('')||'<small>目前無空方</small>')+'</div><small>被越多方法選中排名越前；ETF填息四項合算一票（B成分計票）；條件變動自動轉邊。</small></div></div>'}
 document.getElementById('methodList').innerHTML=window._voteCard+methods.map(m=>{let codes=[...new Set([...m[2],...m[3]])];let grids=codes.length?`<h3>▲ 多方選股</h3><div class="grid">${codes.map(byCode).filter(s=>sideOf(s)=='long').map(card).join('')||'<small>條件變動後目前無多方</small>'}</div><h3>▼ 空方／避開</h3><div class="grid">${codes.map(byCode).filter(s=>sideOf(s)=='short').map(card).join('')||'<small>條件變動後目前無空方</small>'}</div>`:'';return `<div class="card fold"><button class="head" onclick="fold(this)"><span>${m[0]}</span><span class="arrow">▶</span></button><div class="body"><p>${m[1]}</p>${m[4]||''}${grids}</div></div>`}).join('');if(window._etfData)renderEtf(window._etfData);document.querySelectorAll('#methodList .fold').forEach((e,i)=>{e.classList.toggle('open',openIdx.includes(i))})}
-renderLists();
+renderLists();setTimeout(()=>{if(window._dailyState==='loading'){window._dailyState='snapshot';document.querySelectorAll('.screenMeta').forEach(x=>x.textContent='選股 2026-12-21 盤後名單（資料載入較慢，先顯示名單，安重試中）');renderLists();renderTrack();loadDaily()}},8000);
 function save(){try{localStorage.setItem('marianTrack',JSON.stringify(tracked))}catch(e){}}
 function renderTrack(){if(window._dailyState==='loading'){let h='<small>追蹤資料載入中…內建 12/18 快照先不顯示</small>';let a=document.getElementById('trackLong'),b=document.getElementById('trackShort');if(a)a.innerHTML=h;if(b)b.innerHTML=h;return}let arr=[...tracked].map(byCode);let v=document.getElementById('sortSel').value;
 if(v=='chgAsc')arr.sort((a,b)=>a.chg-b.chg);if(v=='chgDesc')arr.sort((a,b)=>b.chg-a.chg);if(v=='long')arr.sort((a,b)=>b.long-a.long);if(v=='code')arr.sort((a,b)=>a.code.localeCompare(b.code));
@@ -611,7 +611,7 @@ function futKNightMeta(when){drawFutK()}
 async function loadDaily(){try{let r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;let d=await r.json();
  // 整包單調守衛：screenDate/updatedAt 較舊、或舊格式無 screenDate/stocksDate，整包丟棄不覆寫（2026-12-22 線上舊包標籤新、價格舊的教訓）
  let sd=normDate8(d.screenDate||d.stocksDate),updMs=Date.parse(d.updatedAt||'');
- if(!sd||(window._dailyScreenDate&&sd<window._dailyScreenDate)||(!window._dailyScreenDate&&window._pxDate&&sd<window._pxDate)||(window._dailyUpdatedAt&&!(updMs>=Date.parse(window._dailyUpdatedAt)))){console.warn('loadDaily: 舊資料包已丟棄',{screenDate:sd,updatedAt:d.updatedAt});if(window._dailyState==='loading'){window._dailyState='snapshot';document.querySelectorAll('.screenMeta').forEach(e=>e.textContent='選股 2026-12-18 內建快照（線上資料包較舊已丟棄，價格可能舊，安重試中）');renderLists();renderTrack()}if(window._dailyState!=='loaded')setTimeout(loadDaily,60000);return}
+ if(!sd||(window._dailyScreenDate&&sd<window._dailyScreenDate)||(window._dailyUpdatedAt&&!(updMs>=Date.parse(window._dailyUpdatedAt)))){console.warn('loadDaily: 舊資料包已丟棄',{screenDate:sd,updatedAt:d.updatedAt});if(window._dailyState==='loading'){window._dailyState='snapshot';document.querySelectorAll('.screenMeta').forEach(e=>e.textContent='選股 2026-12-18 內建快照（線上資料包較舊已丟棄，價格可能舊，安重試中）');renderLists();renderTrack()}if(window._dailyState!=='loaded')setTimeout(loadDaily,60000);return}
  window._dailyScreenDate=sd;window._dailyState='loaded';
  if(!window._dailyUpdatedAt||new Date(d.updatedAt)>=new Date(window._dailyUpdatedAt)){window._dailyUpdatedAt=d.updatedAt;if(d.futuresK&&d.futuresK.length>5){window.FUTK=d.futuresK;drawFutK();futKMeta('Yahoo TWII日K＋基差約320（data.json每日更新）',fmtTP(d.updatedAt));try{localStorage.setItem('marianFutK',JSON.stringify({rows:d.futuresK,updatedAt:d.updatedAt,src:'Yahoo TWII日K＋基差約320（data.json每日更新）'}))}catch(e){}}} if(d.market){window._market=d.market;renderJudge(d.market);renderFutFolds(d.market)}
  let when=new Date(d.updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
@@ -764,8 +764,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-1310')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-1310');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.22-1310',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-1345')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-1345');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.22-1345',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 
