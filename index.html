@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-1455"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-1455">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-2100"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-2100">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -198,7 +198,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-1455（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-2100（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -519,18 +519,12 @@ async function loadPost(s,rows){
 function seasonJudge(){let v=parseFloat(document.getElementById('mtd').value||0);let avg=2.18;let left=(avg-v).toFixed(2);
 document.getElementById('seasonOut').innerHTML=v>=avg?`<span class="hlp">已漲${v}% ≥ 平均${avg}% → 預期已兌現，不宜追高；等回檔守住再做反彈</span>`:`<span class="hl">已漲${v}% ＜ 平均${avg}%，季節落後約${left}個百分點 → 跌深反彈空間在，但環境未轉多，只等回檔守住做反彈，仍設停損</span>`}
 seasonJudge();
-async function fetchPublic(){let msg='安正在抓公開資料…';['fetchResult','newsFetch'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=msg});
-try{let r=await fetch('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL');let j=await r.json();
-let rows=Array.isArray(j)?j:[],fetchDate=rows.reduce((a,r)=>{let d=normDate8(r.Date);return d>a?d:a},'');
-let curDate=window._pxDate||window._dailyScreenDate||'';
-if(curDate&&(!fetchDate||fetchDate<curDate)){let t='<span class="hl">公開資料日期 '+dateTxt8(fetchDate)+' 較舊，未覆寫目前 '+dateTxt8(curDate)+' 的價格</span>';['fetchResult','newsFetch'].forEach(id=>{let e=document.getElementById(id);if(e)e.innerHTML=t});return}
-rows.forEach(r=>{if(fetchDate&&normDate8(r.Date)&&normDate8(r.Date)<fetchDate)return;let s=stocks.find(x=>x.code==r.Code);if(s){let c=parseFloat(r.ClosingPrice),o=parseFloat(r.OpeningPrice);if(isFinite(c)&&c>0){s.price=c;if(isFinite(o)&&o>0)s.chg=+((c/o-1)*100).toFixed(2)}}});
-if(fetchDate){window._pxDate=fetchDate;window._pxAt=new Date().toISOString();if(window._dailyState!=='loaded'){window._dailyState='loaded';document.querySelectorAll('.screenMeta').forEach(e=>e.textContent='選股 '+dateTxt8(fetchDate)+'・公開資料')}}
-renderLists();renderTrack();
-let t=`<span class="hl">已抓到 TWSE 公開資料 ${rows.length} 筆（${dateTxt8(fetchDate)}）</span> ${new Date().toLocaleString('zh-TW')}`;
+async function fetchPublic(){let msg='安正在直接抓公開資料…';['fetchResult','newsFetch'].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=msg});
+try{await Promise.allSettled([loadCnyesStocks(),loadPostDirect(),loadCnyesDirect(),loadCrypto()]);
+let t='<span class="hl">已直接抓取：個股/加權/期貨/籌碼/虛擬貨幣</span> '+new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
 ['fetchResult','newsFetch'].forEach(id=>{let e=document.getElementById(id);if(e)e.innerHTML=t});
-let u=document.getElementById('upd');if(u)u.textContent='公開資料抓取 '+new Date().toLocaleString('zh-TW')}catch(e){
-let t='<span class="hl">暫時抓不到，保留快照</span> ';
+let u=document.getElementById('upd');if(u)u.textContent='直接抓取 '+new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})}catch(e){
+let t='<span class="hl">暫時抓不到，保留最後資料並標時間</span>';
 ['fetchResult','newsFetch'].forEach(id=>{let e=document.getElementById(id);if(e)e.innerHTML=t})}}
 
 // Pixel cover: canvas dot-matrix art, SVG fallback behind if canvas fails
@@ -620,7 +614,7 @@ function renderToday(){try{
    :'美股收盤資料尚未抓到，不納入這次判斷';
  let crReason=cr&&cr.c&&cr.c.BTC?('虛擬貨幣：BTC '+fmtN(cr.c.BTC.usd)+'（24h '+fmtPct(btc)+'）、ETH '+fmtN(cr.c.ETH?.usd)+'（24h '+fmtPct(eth)+'），'+fmtTP(cr.iso)+' 台北・'+cr.src+(cr.stale?'・已停滯，不當即時':''))
    :'虛擬貨幣即時價尚未抓到，不拿舊值充數';
- let newsReason=relNews.length?('新聞：可判讀標題 '+relNews.length+' 則，關鍵字情緒 '+(sent>0?'偏多':sent<0?'偏空':'中性')+'（權重小，明細在下方新聞依據）')
+ let newsReason=relNews.length?('新聞（'+(window._todayNewsAt?fmtTP(window._todayNewsAt).slice(0,16)+' 整理・':'')+'備援）：可判讀標題 '+relNews.length+' 則，關鍵字情緒 '+(sent>0?'偏多':sent<0?'偏空':'中性')+'（權重小，明細在下方新聞依據）')
    :'新聞：今日可判讀標題尚未抓到，不硬湊理由';
  let allReasons={fut:futReason,ma:maReason,chips:chipsReason,us:usReason,cr:crReason,news:newsReason};
  let order=scen==='開高走低'?['fut','us','cr','chips','ma','news']:scen==='開低走高'?['fut','chips','ma','us','cr','news']:['fut','ma','us','cr','chips','news'];
@@ -752,7 +746,7 @@ async function loadDaily(){try{let r=await fetch('data.json?t='+Date.now(),{cach
  renderLists();renderTrack();renderEtf(d.etfDividend);
  if(d.us&&Object.keys(d.us).length)window._todayUS=d.us;
  if(d.crypto&&d.crypto.BTC&&!window._cryptoLiveAt)renderCrypto({BTC:d.crypto.BTC,ETH:d.crypto.ETH},d.updatedAt,'data.json每日更新（即時抓取失敗時備援）',true);
- if(d.news&&d.news.length)window._todayNews=d.news;renderToday();
+ if(d.news&&d.news.length){window._todayNews=d.news;window._todayNewsAt=d.updatedAt}renderToday();
 }catch(e){if(window._dailyState==='loading'){window._dailyState='snapshot';document.querySelectorAll('.screenMeta').forEach(x=>x.textContent='選股 2026-12-21 盤後名單（data.json 載入失敗，價格可能舊，安重試中）');renderLists();renderTrack()}if(window._dailyState!=='loaded')setTimeout(loadDaily,60000)}}
 
 // 虛擬貨幣：CoinGecko公開免登入即時抓取（2026-12-22穆穆指出12/20停滯後修復），納入綜合判讀（輔助權重）
@@ -789,7 +783,7 @@ async function loadCrypto(){
 }
 renderToday();setInterval(()=>{if(!document.hidden)renderToday()},60*1000);
 loadCrypto();setInterval(()=>{if(!document.hidden)loadCrypto()},5*60*1000);
-loadDaily();setInterval(()=>{if(!document.hidden&&window._dailyState==='loaded')loadDaily()},5*60*1000);
+loadDaily();setInterval(()=>{if(!document.hidden)loadDaily()},5*60*1000);
 // ---- Intraday 5-min refresh (no Muse tokens) ----
 // Browser cannot fetch TWSE/TAIFEX MIS directly (no CORS headers, verified 2026-12-21),
 // so GitHub Actions fetches public MIS every 5 min into intraday.json; page polls it.
@@ -869,6 +863,64 @@ setInterval(()=>{if(!document.hidden)loadCnyesDirect()},60*1000);
 setInterval(()=>{if(!document.hidden&&inTrading())loadIntraday()},5*60*1000);
 setInterval(()=>{if(window.LIVE)renderFutLive(window.LIVE,window._futFetchErr)},60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&inTrading())loadIntraday()});
+// ===== 全自動直抓（2026-12-22 穆穆：不用安手動更新）=====
+// CORS 實測 2026-12-22：鉅亨 quotes *、TWSE www *；openapi.twse/tpex/yahoo/google-news 無 CORS，
+// 故個股/加權/期貨走鉅亨、盤後籌碼/加權日收走 TWSE www；美股/新聞/ETF/櫃買籌碼保留 data.json 備援並標時間。
+async function loadCnyesStocks(){try{
+ let syms=stocks.map(x=>'TWS:'+x.code+':STOCK').concat(['TWS:TSE01:INDEX']);
+ let r=await fetch('https://ws.api.cnyes.com/ws/api/v1/quote/quotes/'+syms.join(','),{cache:'no-store'});if(!r.ok)throw 0;
+ let j=await r.json(),rows=j.data||[];if(!rows.length)throw 0;
+ let prev=window.LIVE||{},liveStocks={...(prev.stocks||{})},newest=0;
+ for(let q of rows){let code=q['200010'],price=+q['6'];if(!code||!(price>0))continue;
+  let epoch=+q['200007']||0;if(epoch>newest)newest=epoch;
+  let rec={name:q['200009'],price,prev:+q['21']||null,chg:+q['56'],open:+q['19']||null,high:+q['12']||null,low:+q['13']||null,volume:+q['800001']?Math.round(+q['800001']*1000):null,time:epoch?new Date(epoch*1000).toLocaleTimeString('en-GB',{timeZone:'Asia/Taipei',hour12:false}):null};
+  if(code==='TSE01'||q['0']==='TWS:TSE01:INDEX'){prev.index={name:'發行量加權股價指數',...rec,date:epoch?new Date(epoch*1000).toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'}).replaceAll('-',''):null}}
+  else{liveStocks[code]=rec;let st=stocks.find(x=>x.code===code);if(st){st.price=price;if(isFinite(rec.chg))st.chg=rec.chg;st.liveVol=rec.volume}}}
+ let iso=newest?new Date(newest*1000).toISOString():new Date().toISOString();
+ if(prev.futures&&prev.index&&prev.index.price)prev.basis=Math.round(prev.futures.price-prev.index.price);
+ window.LIVE={...prev,stocks:liveStocks};window._pxAt=iso;window._cnyesStocksAt=iso;
+ if(window._dailyState==='loading'){window._dailyState='loaded'}
+ renderLists();renderTrack();renderFutLive(window.LIVE,false);
+ let code=window._detailCode;if(code&&document.getElementById('detail').classList.contains('on')){let dp=document.getElementById('detailPrice');if(dp)dp.innerHTML=priceBar(byCode(code))}
+}catch(e){/* 保留 intraday.json/data.json 備援，時間已標 */}}
+async function loadPostDirect(){try{
+ let tp=tpNow(),days=[];let d=new Date(tp);
+ while(days.length<8){if(d.getDay()>0&&d.getDay()<6)days.push(`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`);d.setDate(d.getDate()-1)}
+ let res=await Promise.all(days.map(async ds=>{try{let r=await fetch(`https://www.twse.com.tw/fund/T86?response=json&date=${ds}&selectType=ALLBUT0999`,{cache:'no-store'});let j=await r.json();return j.data&&j.data.length?{date:ds,data:j.data}:null}catch(e){return null}}));
+ res=res.filter(Boolean);if(!res.length)return;
+ let latest=res[0].date;
+ if(window._dailyScreenDate&&latest<window._dailyScreenDate)return; // 防舊覆蓋新
+ let streak=(code,idx,idx2)=>{let s=0;for(let day of res){let row=day.data.find(a=>a[0]==code);if(!row)break;let v=num(row[idx])+(idx2!=null?num(row[idx2]):0);if(!v)break;if(!s)s=v>0?1:-1;else if((v>0)===(s>0))s+=s>0?1:-1;else break}return s};
+ let chips={...(window.dailyChips||{})};
+ for(let row of res[0].data)chips[row[0]]={...(chips[row[0]]||{}),date:latest,f:num(row[4])+num(row[7]),t:num(row[10]),dl:num(row[11]),tot:num(row[18]),fStreak:streak(row[0],4,7),tStreak:streak(row[0],10,null)};
+ // 融資（最新日）
+ try{let r=await fetch(`https://www.twse.com.tw/exchangeReport/MI_MARGN?response=json&date=${latest}&selectType=ALL`,{cache:'no-store'});let j=await r.json();
+  for(let row of (j.tables?.[1]?.data||[])){let c=chips[row[0]];if(c){c.margin=num(row[6]);c.marginChg=num(row[6])-num(row[5]);c.short=num(row[12]);c.shortChg=num(row[12])-num(row[11])}}}catch(e){}
+ window.dailyChips=chips;window.dailyDate=latest;
+ // 加權日收 FMTQIK（本月+上月）
+ let yms=[0,1].map(back=>{let x=new Date(tp.getFullYear(),tp.getMonth()-back,1);return x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+'01'});
+ let fjs=await Promise.all(yms.map(async ym=>{try{let r=await fetch('https://www.twse.com.tw/exchangeReport/FMTQIK?response=json&date='+ym,{cache:'no-store'});return await r.json()}catch(e){return null}}));
+ let rows=fjs.flatMap(j=>j?.data||[]).map(r=>{let m=String(r[0]).trim().match(/^(\d{3})\/(\d{2})\/(\d{2})$/);return{d:m?`${+m[1]+1911}-${m[2]}-${m[3]}`:null,c:num(r[4])}}).filter(r=>r.d&&r.c).sort((a,b)=>a.d.localeCompare(b.d));
+ if(rows.length&&window._market&&window._market.closes){
+  let m={...window._market,closes:[...window._market.closes],highs:[...window._market.highs],lows:[...window._market.lows]};
+  // 以 FMTQIK 對齊尾端：同日覆寫、新日追加（closes 歷史長度由 data.json 提供）
+  let lastRow=rows[rows.length-1];
+  if(lastRow.d>m.date){m.closes.push(lastRow.c);m.highs.push(lastRow.c);m.lows.push(lastRow.c)}
+  else if(lastRow.d===m.date){m.closes[m.closes.length-1]=lastRow.c}
+  if(lastRow.d>=m.date){m.date=lastRow.d;m.chg=rows.length>1?+((lastRow.c/rows[rows.length-2].c-1)*100).toFixed(2):m.chg;
+   let chipsYi=0,marginChg=0;for(let [code,c] of Object.entries(chips)){let px=(window.LIVE?.stocks?.[code]?.price)||stocks.find(x=>x.code===code)?.price;if(px&&c.tot)chipsYi+=c.tot*px/1e8;if(c.marginChg)marginChg+=c.marginChg}
+   m.chipsYi=+chipsYi.toFixed(1);m.marginChg=marginChg;
+   window._market=m;renderJudge(m);renderFutFolds(m)}}
+ if(latest>=(window._dailyScreenDate||'')){window._dailyScreenDate=latest;window._dailyState='loaded';
+  document.querySelectorAll('.screenMeta').forEach(e=>e.textContent='選股 '+dateTxt8(latest)+'・盤後直抓 '+new Date().toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false}));
+  let u=document.getElementById('upd');if(u)u.textContent='盤後直抓 '+dateTxt8(latest)+'・'+new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})}
+ renderLists();renderTrack();renderToday();
+}catch(e){/* 備援 data.json，標時間 */}}
+loadCnyesStocks();loadPostDirect();
+setInterval(()=>{if(!document.hidden)loadCnyesStocks()},60*1000);
+setInterval(()=>{if(!document.hidden)loadPostDirect()},5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadCnyesStocks();loadPostDirect();loadDaily()}});
+
 
 
 window.FUTKN=[];window._futChartManual=false;window._futChartWhich=null;
@@ -928,8 +980,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-1455')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-1455');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.22-1455',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-2100')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-2100');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.22-2100',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 

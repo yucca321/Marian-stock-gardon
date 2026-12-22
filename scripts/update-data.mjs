@@ -4,20 +4,20 @@ import {writeFile,readFile} from 'node:fs/promises';
 const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite(n)?n:null};
 // Normalize ROC (1151221 / 115/12/21) or Gregorian (20261221 / 2026-12-21) dates to YYYYMMDD; null if unparseable.
 const normDate=v=>{const d=String(v??'').replace(/\D/g,'');if(d.length===7)return String(+d.slice(0,3)+1911)+d.slice(3);if(d.length===8)return d;return null};
-async function get(url,type='json'){try{const r=await fetch(url,{headers:{'user-agent':'marian-garden/1.0'},signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error(r.status);return type==='json'?await r.json():await r.text()}catch(e){console.error(url,e.message);return null}}
+async function get(url,type='json'){for(let i=0;i<2;i++)try{const r=await fetch(url,{headers:{'user-agent':'marian-garden/1.0'},signal:AbortSignal.timeout(20000)});if(!r.ok)throw new Error(r.status);return type==='json'?await r.json():await r.text()}catch(e){console.error(url,e.message);if(i)return null;await new Promise(r=>setTimeout(r,2000))}}
 const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/CoinGecko/GoogleNewsRSS',stocks:{},stocksDate:null,tpexStocksDate:null,screenDate:null,chips:{},chipsDate:null,us:{},crypto:{},news:[],futuresK:[],market:null,etfDividend:null,errors:[]};
 // TWSE all listed
 let j=await get('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL');
-if(Array.isArray(j))for(const r of j){const c=num(r.ClosingPrice),o=num(r.OpeningPrice);const ds=normDate(r.Date);if(ds&&(!out.stocksDate||ds>out.stocksDate))out.stocksDate=ds;if(r.Code&&c)out.stocks[r.Code]={name:r.Name,price:c,chg:o?+((c/o-1)*100).toFixed(2):null,volume:num(r.TradeVolume),date:ds}}
+if(Array.isArray(j))for(const r of j){const c=num(r.ClosingPrice),o=num(r.OpeningPrice);const ds=normDate(r.Date);if(ds&&(!out.stocksDate||ds>out.stocksDate))out.stocksDate=ds;if(r.Code&&c)out.stocks[r.Code]={name:r.Name,price:c,chg:(num(r.Change)!=null&&c-num(r.Change)>0)?+(num(r.Change)/(c-num(r.Change))*100).toFixed(2):null,volume:num(r.TradeVolume),date:ds}}
 else out.errors.push('TWSE STOCK_DAY_ALL');
 // TPEx mainboard quotes
-let t=await get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes');
-if(Array.isArray(t))for(const r of t){const code=r.SecuritiesCompanyCode||r.Code,c=num(r.Close||r.ClosingPrice),ds=normDate(r.Date);if(ds&&(!out.tpexStocksDate||ds>out.tpexStocksDate))out.tpexStocksDate=ds;if(code&&c&&!out.stocks[code])out.stocks[code]={name:r.CompanyName||r.Name,price:c,chg:null,volume:num(r.TradingShares||r.TradeVolume),date:ds}}
+let [t,tp,tm]=await Promise.all([get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes'),get('https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading'),get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance')]);
+if(Array.isArray(t))for(const r of t){const code=r.SecuritiesCompanyCode||r.Code,c=num(r.Close||r.ClosingPrice),ds=normDate(r.Date);if(ds&&(!out.tpexStocksDate||ds>out.tpexStocksDate))out.tpexStocksDate=ds;if(code&&c&&!out.stocks[code])out.stocks[code]={name:r.CompanyName||r.Name,price:c,chg:(num(r.Change)!=null&&c-num(r.Change)>0)?+(num(r.Change)/(c-num(r.Change))*100).toFixed(2):null,volume:num(r.TradingShares||r.TradeVolume),date:ds}}
 else out.errors.push('TPEx quotes');
 
 // Per-stock post-market chips: TWSE T86 (streaks, ~14 trading days) + MI_MARGN, TPEx 3insti+margin
 const ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
-let cand=[];{let d=new Date();while(cand.length<20){if(d.getDay()>0&&d.getDay()<6)cand.push(ymd(d));d.setDate(d.getDate()-1)}}
+let cand=[];{let d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));while(cand.length<20){if(d.getDay()>0&&d.getDay()<6)cand.push(ymd(d));d.setDate(d.getDate()-1)}}
 let t86days=[];
 for(const ds of cand){if(t86days.length>=14)break;
  const j=await get(`https://www.twse.com.tw/fund/T86?response=json&date=${ds}&selectType=ALLBUT0999`);
@@ -33,11 +33,9 @@ if(t86days.length){out.chipsDate=t86days[0].date;
  if(m5)for(const r of m5){const c=out.chips[r[0]];if(c)c.margin5=num(r[6])}
 }else out.errors.push('TWSE T86');
 // TPEx chips (latest only; streaks unavailable -> null)
-let tp=await get('https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading');
 if(Array.isArray(tp))for(const r of tp){const code=r.SecuritiesCompanyCode;if(!code||out.chips[code])continue;
  const g=k=>num(r[Object.keys(r).find(x=>x.trim()===k)||'']);
  out.chips[code]={date:normDate(r.Date)||'',f:g('Foreign Investors include Mainland Area Investors (Foreign Dealers excluded)-Difference'),t:g('Securities Investment Trust Companies-Difference'),dl:g('Dealers-Difference'),tot:g('Total Difference'),fStreak:null,tStreak:null}}
-let tm=await get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_margin_balance');
 if(Array.isArray(tm))for(const r of tm){const c=out.chips[r.SecuritiesCompanyCode];if(c&&c.margin==null){c.margin=num(r.MarginPurchaseBalance);c.marginChg=(num(r.MarginPurchaseBalance)||0)-(num(r.MarginPurchaseBalancePreviousDay)||0);c.short=num(r.ShortSaleBalance);c.shortChg=(num(r.ShortSaleBalance)||0)-(num(r.ShortSaleBalancePreviousDay)||0)}}
 
 // US indices via Stooq daily csv (last two rows -> chg%)
@@ -132,6 +130,7 @@ if(old){
   retained=true;out.stocks=old.stocks;out.stocksDate=old.stocksDate;out.errors.push('stocks retained from previous data.json')}
  if(old.market?.date&&(!out.market?.date||out.market.date<old.market.date)){out.market=old.market;if(old.futuresK?.length)out.futuresK=old.futuresK;out.errors.push('market retained from previous data.json')}
 }
+out.heartbeat={ranAt:new Date().toISOString(),screenDate:normDate(out.chipsDate)||normDate(out.stocksDate),errors:out.errors.length};
 out.screenDate=normDate(out.chipsDate)||normDate(out.stocksDate);
 const oldScreen=old?normDate(old.screenDate||old.chipsDate||old.stocksDate):null;
 if(retained&&oldScreen&&out.screenDate===oldScreen){

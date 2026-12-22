@@ -199,6 +199,7 @@ if (session === 'night') {
     }
   } catch {}
 }
+out.heartbeat={ranAt:new Date().toISOString(),session,futuresTime:out.futures?.dataTime||null,errors:out.errors.length};
 if (out.futures?.price && out.index?.price) out.basis = Math.round(out.futures.price - out.index.price);
 writeFileSync(new URL('../intraday.json', import.meta.url), JSON.stringify(out, null, 1));
 console.log('intraday', out.updatedAt, 'index', out.index?.price, 'futures TXF', out.futures?.price, out.futures?.contract, out.futures?.source, 'stocks', Object.keys(out.stocks).length, out.errors);
