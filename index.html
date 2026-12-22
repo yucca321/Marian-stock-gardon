@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-1300"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-1300">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-1310"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-1310">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -130,7 +130,7 @@ th{font-size:12px}}
 <div class="box" id="envLong"><span class="hlp">▲ 找做多</span> 只放觀察：跌深＋法人開始認養＋融資退場的先追蹤，等站回月線才出手，不接刀。</div>
 <div class="box" id="envShort"><span class="hlb">▼ 找做空／避開</span> 反彈到壓力、跌破月線又融資接刀的優先避開；殺低不追空，防回補。</div>
 <div class="box" id="envConfirm"><span class="pill">進一步確定</span> 站穩 樞紐 R1 40,152 或跌破 S1 39,305，方向才進一步確定。</div>
-<small id="judgeMA">日MA5 38,159／MA10 38,273／MA20 39,425／MA60 43,465・週MA4 39,459／週MA13 43,356・月MA3 40,936（期貨座標＝現貨＋基差約320）</small></div>
+<small id="judgeMA">加權現貨均線（12/21收盤）日MA5 37,839／MA10 37,953／MA20 39,105／MA60 43,145</small></div>
 <div class="card fold open"><button class="head" onclick="fold(this)"><span> 當日多空支撐壓力（12/21盤後判讀）</span><span class="arrow">▶</span></button><div class="body">
 <p>基準：加權 12/21 收 <span class="hl">39,520.69（+2.82%）</span>、站回月線 39,105；台指期夜盤收 <span class="hl">39,880</span>。盤後判讀，非即時盯盤；即時價看上方時間。</p>
 <table><tr><th>方向</th><th>看哪裡</th><th>條件</th></tr>
@@ -141,7 +141,7 @@ th{font-size:12px}}
 <p>結算因素：12月期貨已結算、主力1月；週選W4 Call 39,000/40,000/41,000、Put 38,000/37,000，月選SC 40,000/42,000。牆邊不追。</p>
 </div></div>
 <div class="card fold open"><button class="head" onclick="fold(this)"><span id="maFoldTitle"> 日／週／月均線支撐壓力（12/21盤後）</span><span class="arrow">▶</span></button><div class="body" id="maFoldBody">
-<p>價在上升均線上＝支撐，價在下降均線下＝解套賣壓。同一條均線角色隨環境變。</p>
+<p>以下為 <b>12/21 收盤口徑（不含今日盤中）</b>；含今日盤中的滾動日5MA會隨現價變、數值不同，兩者不要混看。價在上升均線上＝支撐，價在下降均線下＝解套賣壓。</p>
 <table><tr><th>均線</th><th>現貨／期貨</th><th>判斷／動作</th></tr>
 <tr><th>5日・週動能</th><td>37,838.78／37,990</td><td>價上、乖離約+4.4%→短多修復但乖離大，<b>不追、等回測</b>；收破轉偏續弱</td></tr>
 <tr><th>10日・短分界</th><td>37,952.67／38,020</td><td>價上→短線防守，<b>回檔守此搶反彈</b>；收破站不回短多失效</td></tr>
@@ -208,7 +208,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-1300（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-1310（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -566,7 +566,7 @@ function renderJudge(m){try{
  $('envLong').innerHTML='<span class="hlp">▲ 找做多</span> '+(env=='空方環境'?'只放觀察：跌深＋法人開始認養＋融資退場的先追蹤，等站回月線才出手，不接刀。':'回測月線／10日守住＋法人連買的優先，站穩壓力再加。');
  $('envShort').innerHTML='<span class="hlb">▼ 找做空／避開</span> '+(env=='多方環境'?'只避開破月線＋法人連賣的，不逆勢摸頭。':'反彈到壓力、跌破月線又融資接刀的優先避開；殺低不追空，防回補。');
  $('envConfirm').innerHTML='<span class="pill">進一步確定</span> '+(sub=='偏續弱'?'短線力道轉正或站穩 '+res[0]+' '+F(res[1])+'（台指期座標），才從續弱改看反彈。':sub=='偏反彈'?'站穩月線 '+F(ma20)+' 並回測不破，才升級偏轉多；跌破 S1 '+F(s1)+' 轉偏續弱。':'站穩 '+res[0]+' '+F(res[1])+' 或跌破 S1 '+F(s1)+'，方向才進一步確定。');
- $('judgeMA').textContent='日MA5 '+F(ma5)+'／MA10 '+F(ma10)+'／MA20 '+F(ma20)+'／MA60 '+F(ma60)+'・週MA4 '+F(wma4)+(wma13?'／週MA13 '+F(wma13):'')+(mma3?'・月MA3 '+F(mma3):'')+'（期貨座標＝現貨＋基差約320）';
+ let G=v=>Math.round(v).toLocaleString();$('judgeMA').textContent='加權現貨均線（'+m.date.slice(5).replace('-','/')+'收盤）日MA5 '+G(ma5)+'／MA10 '+G(ma10)+'／MA20 '+G(ma20)+'／MA60 '+G(ma60);
 }catch(e){}}
 
 // 期貨均線/籌碼摺疊區：由 data.json market 驅動，日期跟資料走、不寫死（2026-12-22 修 12/18 舊內容）
@@ -583,7 +583,7 @@ function renderFutFolds(m){try{
    return '<tr><th>'+r[1]+'</th><td>'+F2(v)+'／'+fut(r[0],v)+'</td><td>價'+(close>=v?'上':'下')+'、乖離'+(dev>=0?'+':'')+dev+'%→'+r[2]+'</td></tr>'}).join('');
  let t=document.getElementById('maFoldTitle'),b=document.getElementById('maFoldBody');
  if(t)t.textContent=' 日／週／月均線支撐壓力（'+md+'盤後）';
- if(b)b.innerHTML='<p>價在上升均線上＝支撐，價在下降均線下＝解套賣壓。同一條均線角色隨環境變。</p>'
+ if(b)b.innerHTML='<p>以下為 <b>'+md+' 收盤口徑（不含今日盤中）</b>；含今日盤中的滾動日5MA會隨現價變、數值不同，兩者不要混看。價在上升均線上＝支撐，價在下降均線下＝解套賣壓。</p>'
   +'<table><tr><th>均線</th><th>現貨／期貨</th><th>判斷／動作</th></tr>'+rows+'</table>'
   +'<h3>今天只盯兩條</h3><table class="keep"><tr><th>均線</th><th class="num">期貨價</th><th>今天的角色</th></tr>'
   +'<tr><td>20日月線</td><td class="num">'+fut(20,ma(20))+'</td><td><span class="hlp">多空防線</span>，守住偏多、收破降偏續弱</td></tr>'
@@ -764,8 +764,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-1300')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-1300');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.22-1300',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-1310')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-1310');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.22-1310',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 
