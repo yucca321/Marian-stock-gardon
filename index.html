@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-2100"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-2100">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.22-2345"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.22-2345">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -190,6 +190,11 @@ th{font-size:12px}}
 </section>
 
 <section id="news">
+<div class="card"><b>出口管制現代化法案對台股（2026-12-22）</b>
+<p><b>短空情緒、長線台積電偏多。</b>台積電不直接賣晶片給中國，實質影響小；中國廠拿不到先進設備與維修，追趕拉長，護城河更深。</p>
+<p>▲ 可能受惠：成熟製程聯電、力積電（中國擴產殺價放緩）；資安、網通、軍工是資金避風港。</p>
+<p>▼ 受壓：鴻海、廣達合規成本與出貨審查變嚴；半導體設備零件中國占比高者敏感。</p>
+<p><small>判讀：費半殺先反應輝達中國想像空間變小，不是台積電基本面壞掉；守支撐、不追殺。</small></p></div>
 <div class="card"><b>新聞觀點（精簡）</b>
 <p>新聞已整併進「今日重點 → 新聞依據」作情境判斷，不在這裡重複列。美股與虛擬貨幣的判讀也在今日重點的「美股／虛擬貨幣」。HTML5新聞全文情緒已取消（公開來源只有標題），只用標題關鍵字小權重；完整功能以小花園為主，不假裝同步。</p>
 <p id="cryptoMini"><small>虛擬貨幣即時抓取中…</small></p>
@@ -198,7 +203,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-2100（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.22-2345（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -980,8 +985,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-2100')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-2100');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.22-2100',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.22-2345')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.22-2345');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.22-2345',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 
