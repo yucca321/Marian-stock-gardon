@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.23-0800"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.23-0800">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.23-0825"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.23-0825">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -196,7 +196,7 @@ th{font-size:12px}}
 <p>▼ 受壓：鴻海、廣達合規成本與出貨審查變嚴；半導體設備零件中國占比高者敏感。</p>
 <p><small>判讀：費半殺先反應輝達中國想像空間變小，不是台積電基本面壞掉；守支撐、不追殺。</small></p></div>
 <div class="card"><b>關鍵字追蹤（規則評分）</b>
-<p><small>重大政策／美國數據優先：出口管制法案・PCE・CPI・非農・GDP・聯準會・升息降息・關稅・輝達・台積電ADR・費半。命中加權排序，新聞更新自動跟上。</small></p>
+<p><small>重大政策／美國數據優先：出口管制法案・PCE・CPI・非農・GDP・聯準會・升息降息・關稅・輝達・台積電ADR・費半；另追蹤加密貨幣／比特幣（Anthropic・Claude・OpenAI發布、Zcash、穩定幣、交易所）與後量子加密／資安。命中加權排序，新聞更新自動跟上。</small></p>
 <div id="kwTrack"><small>追蹤載入中…</small></div></div>
 <div class="card"><b>新聞觀點（精簡）</b>
 <p>新聞已整併進「今日重點 → 新聞依據」作情境判斷，不在這裡重複列。美股與虛擬貨幣的判讀也在今日重點的「美股／虛擬貨幣」。HTML5新聞全文情緒已取消（公開來源只有標題），只用標題關鍵字小權重；完整功能以小花園為主，不假裝同步。</p>
@@ -206,7 +206,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.23-0800（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.23-0825（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -582,14 +582,16 @@ function fmtPct(v,d=2){return v==null||isNaN(v)?'—':(v>0?'+':'')+Number(v).toF
 const NEWS_KW=[['重大政策',5,/出口管制|晶片法案|關稅|制裁|禁令/,'台積電護城河、成熟製程、資安網通軍工','AI伺服器合規、設備零件中國占比高','短空情緒長線偏多，守支撐不追殺'],
 ['美國數據',5,/PCE|CPI|非農|GDP|聯準會|升息|降息|通膨|殖利率/,'數據降溫→科技權值、台指多單','數據過熱→高估值AI、費半','公布前降槓桿，公布後看那指守5MA再加碼'],
 ['半導體',4,/輝達|台積電ADR|費半|半導體|AI晶片|晶片/,'台積電、散熱、ABF/CCL龍頭','中國曝險設備、弱勢AI零組件','費半下影＋站穩才接多，破低不攤'],
+['加密貨幣／比特幣',3,/比特幣|以太幣|加密貨幣|虛擬貨幣|穩定幣|Zcash|Bitcoin|Ethereum|crypto|Anthropic|Claude|OpenAI|交易所|錢包/i,'後量子加密／資安先看普鴻6590、全景8272、精誠6214、中華資安7765、安碁6690；板卡撼訊6150、青雲2492、映泰2399次層情緒跟漲','追高已噴出的幣與概念股','BTC大動先找新聞原因，題材股等回檔守支撐、不追噴出'],
+['後量子加密／資安',3,/後量子|量子|密碼學|資安|加密|錢包安全|post-quantum|quantum|cryptography/i,'普鴻6590、全景8272、精誠6214、中華資安7765、安碁6690','追高已噴出的資安股','AI大廠發布＝題材催化，拉回守支撐再看、噴出不追'],
 ['台股籌碼',2,/台股|加權|外資|投信|法人|鴻海|廣達|聯發科|伺服器/,'法人連買權值、投信作帳股','外資賣超高價股','籌碼轉買＋支撐守住才進場'],
 ['美股',2,/美股|那指|標普|道瓊/,'道瓊標普穩→台股開盤有撐','那指破5MA→台指先防殺','美股穩、半導體弱＝選股不追指數']];
 const NEWS_META=Object.fromEntries(NEWS_KW.map(([g,w,re,b,pr,j])=>[g,{benefit:b,pressure:pr,judge:j}]));
 function newsScore(n){let t=(n.title||'')+' '+(n.topic||''),hits=[],score=0,group='其他';
- for(const[g,w,re]of NEWS_KW){let m=t.match(new RegExp(re.source,'g'));if(m){score+=w*m.length;hits.push(g);if(group==='其他')group=g}}
- if(/暴漲|暴跌|重挫|大漲|大跌|收盤|開盤》/.test(t)&&score<5)score=Math.max(1,score-2);return{...n,score:n.score??score,hits:n.hits?.length?n.hits:hits,group:n.group||group}}
-function newsRanked(list){return(list||[]).map(newsScore).filter(n=>n.score>0).sort((a,b)=>b.score-a.score||String(b.date||'').localeCompare(String(a.date||'')))}
-function newsRelevant(list){return newsRanked(list).slice(0,4)}
+ for(const[g,w,re]of NEWS_KW){let m=t.match(new RegExp(re.source,'g'));if(m){score+=w*Math.min(m.length,2);hits.push(g);if(group==='其他')group=g}}
+ if(/暴漲|暴跌|重挫|大漲|大跌|收盤|開盤》/.test(t)&&score<5)score=Math.max(1,score-2);return{...n,score,hits,group}}
+function newsRanked(list){let cut=Date.now()-3*864e5;return(list||[]).filter(n=>{let t=Date.parse(n.date||'');return isNaN(t)||t>=cut}).map(newsScore).filter(n=>n.score>0).sort((a,b)=>b.score-a.score||String(b.date||'').localeCompare(String(a.date||'')))}
+function newsRelevant(list){return newsRanked(list).slice(0,6)}
 function renderKwTrack(){let el=document.getElementById('kwTrack');if(!el)return;let r=newsRanked(window._todayNews).slice(0,8);
  let groups=[...new Set(r.map(n=>n.group))].filter(g=>NEWS_META[g]);
  el.innerHTML=(r.length?'<ul class="reasonList">'+r.map(n=>'<li><b>'+escH(n.group)+'</b> <small>權重'+n.score+'</small> <a href="'+escH(n.url)+'" target="_blank" rel="noopener">'+escH(n.title)+' ↗</a></li>').join('')+'</ul>'
@@ -811,7 +813,7 @@ async function loadCrypto(){
   let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true',{cache:'no-store'});
   if(!r.ok)throw 0;let j=await r.json();
   if(!j.bitcoin?.usd)throw 0;
-  window._cryptoLiveAt=Date.now();
+  window._cryptoLiveAt=Date.now();if(Math.abs(j.bitcoin.usd_24h_change||0)>=3&&Date.now()-(window._btcNewsTriggerAt||0)>30*60e3){window._btcNewsTriggerAt=Date.now();loadDaily()}
   renderCrypto({BTC:{usd:j.bitcoin.usd,chg24h:j.bitcoin.usd_24h_change},ETH:{usd:j.ethereum?.usd,chg24h:j.ethereum?.usd_24h_change}},new Date((j.bitcoin.last_updated_at||Date.now()/1000)*1000).toISOString(),'CoinGecko公開報價・頁面直接抓取',false);
  }catch(e){/* data.json備援已標停滯；無備援則明說 */
   if(!window._cryptoLiveAt){let el=document.getElementById('cryptoLive');if(el&&el.textContent.includes('抓取中'))el.innerHTML='<p>即時抓取失敗，重試中；不拿舊值充數。</p>'}}
@@ -1015,8 +1017,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.23-0800')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.23-0800');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.23-0800',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.23-0825')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.23-0825');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.23-0825',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 

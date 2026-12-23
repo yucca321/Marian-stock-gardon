@@ -53,18 +53,22 @@ let cg=await get('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethe
 if(cg){out.crypto={BTC:{usd:cg.bitcoin?.usd??null,chg24h:cg.bitcoin?.usd_24h_change??null},ETH:{usd:cg.ethereum?.usd??null,chg24h:cg.ethereum?.usd_24h_change??null},updatedAt:cg.bitcoin?.last_updated_at?new Date(cg.bitcoin.last_updated_at*1000).toISOString():new Date().toISOString()}}
 else out.errors.push('CoinGecko');
 // News RSS (Google News zh-TW) + keyword tracking rules (no AI: weighted hits, grouped, major policy/US data first)
-const NEWS_KW=[['重大政策',5,/出口管制|晶片法案|關稅|制裁|禁令/g],['美國數據',5,/PCE|CPI|非農|GDP|聯準會|升息|降息|通膨|殖利率/g],['半導體',4,/輝達|台積電ADR|費半|半導體|AI晶片|晶片/g],['台股籌碼',2,/台股|加權|外資|投信|法人|鴻海|廣達|聯發科|伺服器/g],['美股',2,/美股|那指|標普|道瓊/g]];
-const NEWS_META={'重大政策':{benefit:'台積電護城河、成熟製程、資安網通軍工',pressure:'AI伺服器合規、設備零件中國占比高',judge:'短空情緒長線偏多，守支撐不追殺'},'美國數據':{benefit:'數據降溫→科技權值',pressure:'數據過熱→高估值AI、費半',judge:'公布前降槓桿，公布後看那指守5MA'},'半導體':{benefit:'台積電、散熱、ABF/CCL龍頭',pressure:'中國曝險設備、弱勢AI零組件',judge:'費半下影站穩才接多'},'台股籌碼':{benefit:'法人連買權值',pressure:'外資賣超高價股',judge:'籌碼轉買加支撐守住才進場'},'美股':{benefit:'道瓊標普穩台股有撐',pressure:'那指破5MA台指防殺',judge:'美股穩半導體弱選股不追指數'}};
+const NEWS_KW=[['重大政策',5,/出口管制|晶片法案|關稅|制裁|禁令/g],['美國數據',5,/PCE|CPI|非農|GDP|聯準會|升息|降息|通膨|殖利率/g],['半導體',4,/輝達|台積電ADR|費半|半導體|AI晶片|晶片/g],['加密貨幣／比特幣',3,/比特幣|以太幣|加密貨幣|虛擬貨幣|穩定幣|Zcash|Bitcoin|Ethereum|crypto|Anthropic|Claude|OpenAI|交易所|錢包/gi],['後量子加密／資安',3,/後量子|量子|密碼學|資安|加密|錢包安全|post-quantum|quantum|cryptography/gi],['台股籌碼',2,/台股|加權|外資|投信|法人|鴻海|廣達|聯發科|伺服器/g],['美股',2,/美股|那指|標普|道瓊/g]];
+const NEWS_META={'重大政策':{benefit:'台積電護城河、成熟製程、資安網通軍工',pressure:'AI伺服器合規、設備零件中國占比高',judge:'短空情緒長線偏多，守支撐不追殺'},'美國數據':{benefit:'數據降溫→科技權值',pressure:'數據過熱→高估值AI、費半',judge:'公布前降槓桿，公布後看那指守5MA'},'半導體':{benefit:'台積電、散熱、ABF/CCL龍頭',pressure:'中國曝險設備、弱勢AI零組件',judge:'費半下影站穩才接多'},'台股籌碼':{benefit:'法人連買權值',pressure:'外資賣超高價股',judge:'籌碼轉買加支撐守住才進場'},'加密貨幣／比特幣':{benefit:'後量子加密／資安先看普鴻6590、全景8272、精誠6214、中華資安7765、安碁6690；板卡撼訊6150、青雲2492、映泰2399次層情緒跟漲',pressure:'追高已噴出的幣與概念股',judge:'BTC大動先找新聞原因，題材股等回檔守支撐、不追噴出'},'後量子加密／資安':{benefit:'普鴻6590、全景8272、精誠6214、中華資安7765、安碁6690',pressure:'追高已噴出的資安股',judge:'AI大廠發布＝題材催化，拉回守支撐再看、噴出不追'},'美股':{benefit:'道瓊標普穩台股有撐',pressure:'那指破5MA台指防殺',judge:'美股穩半導體弱選股不追指數'}};
 out.newsKeywords=NEWS_KW.map(([g,w,re])=>({group:g,weight:w,pattern:re.source,...NEWS_META[g]}));
-const scoreNews=n=>{let t=n.title+' '+n.topic,hits=[],score=0,group='其他';for(const[g,w,re]of NEWS_KW){let m=t.match(re);if(m){score+=w*m.length;hits.push(g);if(group==='其他')group=g}}if(/暴漲|暴跌|重挫|大漲|大跌|收盤|開盤》/.test(t)&&score<5)score=Math.max(1,score-2);return{...n,score,hits,group,...(NEWS_META[group]||{})}};
-for(const q of ['出口管制 晶片法案','PCE CPI 聯準會','非農 GDP 美國數據','關稅 制裁','輝達 台積電ADR 費半','台股 大盤','美股 盤後']){
- const xml=await get(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`,'text');
+const scoreNews=n=>{let t=n.title+' '+n.topic,hits=[],score=0,group='其他';for(const[g,w,re]of NEWS_KW){let m=t.match(re);if(m){score+=w*Math.min(m.length,2);hits.push(g);if(group==='其他')group=g}}if(/暴漲|暴跌|重挫|大漲|大跌|收盤|開盤》/.test(t)&&score<5)score=Math.max(1,score-2);return{...n,score,hits,group,...(NEWS_META[group]||{})}};
+const NEWS_QUERIES=[['出口管制 晶片法案','zh'],['PCE CPI 聯準會','zh'],['非農 GDP 美國數據','zh'],['關稅 制裁','zh'],['輝達 台積電ADR 費半','zh'],['台股 大盤','zh'],['美股 盤後','zh'],['Anthropic Claude 加密貨幣 比特幣','zh'],['後量子加密 資安 台股','zh'],['穩定幣 交易所 加密貨幣','zh'],['Bitcoin Zcash Anthropic cryptography quantum wallet','en'],['Anthropic Claude OpenAI crypto','en']];
+for(const [q,lang] of NEWS_QUERIES){
+ const loc=lang==='en'?'hl=en-US&gl=US&ceid=US:en':'hl=zh-TW&gl=TW&ceid=TW:zh-Hant';
+ const xml=await get(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&${loc}`,'text');
  if(xml){let c=0;for(const m of xml.matchAll(/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>[\s\S]*?<link>([\s\S]*?)<\/link>[\s\S]*?<pubDate>([\s\S]*?)<\/pubDate>/g)){
-  const title=m[1].replace(/&amp;/g,'&').trim();if(title&&!out.news.some(n=>n.title===title)){out.news.push({title,url:m[2].trim(),date:m[3].trim(),topic:q});if(++c>=6)break}}}
+  const title=m[1].replace(/&amp;/g,'&').trim(),d=m[3].trim(),ts=Date.parse(d);
+  if(title&&!isNaN(ts)&&ts<Date.now()-3*864e5)continue; // 舊文過濾:超過3日不佔名額
+  if(title&&!out.news.some(n=>n.title===title)){out.news.push({title,url:m[2].trim(),date:d,topic:q});if(++c>=6)break}}}
  else out.errors.push('news '+q);
 }
 if(!out.news.length){for(const u of ['https://feeds.feedburner.com/rsscna/finance','https://money.udn.com/rssfeed/news/1001/5591?ch=money']){const xml=await get(u,'text');if(xml)for(const m of xml.matchAll(/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>[\s\S]*?<link>([\s\S]*?)<\/link>/g)){out.news.push({title:m[1].trim(),url:m[2].trim(),date:'',topic:'財經'});if(out.news.length>=16)break}}}
-out.news=out.news.map(scoreNews).sort((a,b)=>b.score-a.score||String(b.date).localeCompare(String(a.date))).slice(0,16);
+out.news=out.news.map(scoreNews).sort((a,b)=>b.score-a.score||String(b.date).localeCompare(String(a.date))).slice(0,24);
 // Micro TAIEX near-month daily K coordinates: TWII daily + basis 320
 {const y=await get('https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range=1y&interval=1d');const r=y?.chart?.result?.[0],q=r?.indicators?.quote?.[0];
  if(r&&q){const meta=r.meta||{};const rows=r.timestamp.map((t,i)=>{let c=q.close[i];const d=new Date(t*1000+8*3600e3),md=meta.regularMarketTime?new Date(meta.regularMarketTime*1000+8*3600e3):null;if(c==null&&meta.regularMarketPrice!=null&&md&&d.getUTCFullYear()===md.getUTCFullYear()&&d.getUTCMonth()===md.getUTCMonth()&&d.getUTCDate()===md.getUTCDate())c=meta.regularMarketPrice;return {t,o:q.open[i],h:q.high[i],l:q.low[i],c}}).filter(a=>[a.o,a.h,a.l,a.c].every(v=>v!=null&&!Number.isNaN(v)));
