@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.23-0825"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.23-0825">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.23-0840"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.23-0840">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -87,6 +87,8 @@ th{font-size:12px}}
 <div class="card fold"><button class="head" onclick="fold(this)"><span>籌碼</span><span class="arrow">▶</span></button><div class="body todayBody" id="chipsTodayBody">載入中…</div></div>
 
 <div class="card fold"><button class="head" onclick="fold(this)"><span>美股／虛擬貨幣</span><span class="arrow">▶</span></button><div class="body todayBody" id="usCryptoTodayBody">載入中…</div></div>
+
+<div class="card fold"><button class="head" onclick="fold(this)"><span>日韓股市參考（規則情境）</span><span class="arrow">▶</span></button><div class="body todayBody" id="asiaTodayBody">載入中…</div></div>
 
 <div class="card fold"><button class="head" onclick="fold(this)"><span>新聞依據</span><span class="arrow">▶</span></button><div class="body todayBody" id="newsTodayBody">載入中…</div></div>
 
@@ -206,7 +208,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.23-0825（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.23-0840（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -574,6 +576,28 @@ P(38,110,116,8,'rgba(20,26,46,.88)');x.fillStyle='#f3c6dd';x.font='bold 7px mono
 // 模式：台北 05:00–13:45 早盤（隔夜美股/夜盤收/開盤情境）；其餘夜盤(盤後)（日盤收/籌碼/隔日預測）。可手動切換，自動鍵回自動。
 // 情境只顯示規則算出的那一個；分數由期貨跳空、支撐壓力距離、均線環境、籌碼、美股加權、BTC、新聞關鍵字即時計算，不寫死。
 window._todayModeManual=null;window._todayUS=null;window._todayNews=null;window._cryptoRaw=null;
+window._asia=null;
+// 日韓參考(2026-12-23穆穆):台北08:00開盤,約08:20走勢當台股早盤依據;HTML5無AI,純規則算情境,小權重不壓過法案/美國數據
+function asiaJudge(kr,jp){ // kr=KOSPI chg%, jp=日經225 chg%
+ if(kr==null||jp==null||isNaN(kr)||isNaN(jp))return{label:'日韓資料不足',bias:0,note:'抓不到就明說,不編造、不計分'};
+ if((kr>0.5&&jp>0.5)||kr>1)return{label:'亞股偏多，台股開低走高加分',bias:0.3,note:'日韓同向強,晶片情緒修復,開低較有承接'};
+ if(kr<-0.5&&jp<-0.5)return{label:'亞股偏空，防守',bias:-0.3,note:'日韓同向弱,開高防壓、部位先小'};
+ if(kr>0.5&&jp<=0.5)return{label:'韓國晶片強，偏多但留意',bias:0.15,note:'韓強日弱,三星/SK海力士撐晶片情緒,偏多但不追高'};
+ if(jp>0.5&&kr<=-0.5)return{label:'韓國晶片弱，偏保守',bias:-0.15,note:'日強韓弱,晶片情緒未修復,偏保守'};
+ return{label:'亞股中性',bias:0,note:'日韓平盤附近,不改變台股判讀'}}
+function asiaState(){let a=window._asia;if(!a||!a.KS11||!a.N225||a.KS11.chg==null||a.N225.chg==null)return null;
+ let t=a.KS11.time||a.N225.time||a.updatedAt,ageMin=t?(Date.now()-Date.parse(t))/60000:1e9;
+ let tp=tpNow(),today=tp.getFullYear()+'-'+String(tp.getMonth()+1).padStart(2,'0')+'-'+String(tp.getDate()).padStart(2,'0');
+ let dstr=t?new Date(t).toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'}):'';
+ let fresh=dstr===today&&ageMin<=180; // 非今日或逾3小時=停滯,不計分
+ let j=asiaJudge(a.KS11.chg,a.N225.chg);if(!fresh)j={label:j.label+'（資料停滯，不計分）',bias:0,note:'非今日開盤後資料,只作參考不進情境計分'};
+ return{kr:a.KS11,jp:a.N225,time:t,ageMin,fresh,judge:j,src:a.source||'data.json'}}
+async function loadAsiaDirect(){try{ // 前端直抓優先(Yahoo無CORS多半失敗,失敗保留data.json備援並標時間)
+ let out={};
+ for(const[k,sym]of[['N225','%5EN225'],['KS11','%5EKS11']]){let r=await fetch('https://query2.finance.yahoo.com/v8/finance/chart/'+sym+'?range=1d&interval=5m',{cache:'no-store'});if(!r.ok)throw 0;let m=(await r.json())?.chart?.result?.[0]?.meta;if(!m||m.regularMarketPrice==null)throw 0;
+  out[k]={close:m.regularMarketPrice,chg:m.regularMarketChangePercent??(m.chartPreviousClose?+((m.regularMarketPrice/m.chartPreviousClose-1)*100).toFixed(2):null),time:new Date((m.regularMarketTime||Date.now()/1000)*1000).toISOString()}}
+ out.updatedAt=new Date().toISOString();out.source='Yahoo公開報價・頁面直接抓取';window._asia=out;renderToday();
+}catch(e){/* data.json備援,時間已標 */}}
 const TODAY_SEED={date:'2026-12-22',futClose:38952,futLow:38743,support:[38500,38612,38739],pressure:[39000,39148]}; // 12/22日盤收/低與支撐壓力（穆穆畫面口徑）；data.json盤後更新到12/22後自動失效
 function todayAutoMode(){let t=tpNow(),m=t.getHours()*60+t.getMinutes();return (m>=300&&m<825)?'morning':'night'}
 function setTodayMode(m){window._todayModeManual=(m==='auto'?null:m);renderToday()}
@@ -624,7 +648,7 @@ function renderToday(){try{
  let cr=window._cryptoRaw,btc=cr&&cr.c&&cr.c.BTC?cr.c.BTC.chg24h:null,eth=cr&&cr.c&&cr.c.ETH?cr.c.ETH.chg24h:null;
  let relNews=newsRelevant(window._todayNews),sent=newsSentiment(relNews);
  let score=j?j.score:null,label=j?j.label:'判讀載入中',envTxt=j?(j.env+'／'+j.sub):'—';
- let openBias=gap*1.6+(usW!=null?usW*.55:0)+(btc!=null?btc*.12:0)+sent*.05;
+ let asia=asiaState();let openBias=gap*1.6+(usW!=null?usW*.55:0)+(btc!=null?btc*.12:0)+sent*.05+(asia?asia.judge.bias:0);
  let distSup=(px!=null&&supHi!=null)?(px-supHi)/px*100:null,distRes=(px!=null&&resLo!=null)?(resLo-px)/px*100:null;
  let chipsYi=m?m.chipsYi:null,margin=m?m.marginChg:null,dayChg=m?m.chg:null;
  let sHL=2+Math.max(openBias,0)*6+((distRes!=null&&distRes<0.6?2.5:distRes!=null&&distRes<1.2?1:0)*(openBias>0.15?1:0.4))+(dayChg!=null&&dayChg>2?1.5:0)+(margin!=null&&margin>0?1:0)+(btc!=null&&btc<-2?1:0)+(us.SOX&&us.SOX.chg<-1?1:0)-((score!=null&&score>=40&&usW>0.3&&btc>1)?2:0);
@@ -653,8 +677,10 @@ function renderToday(){try{
    :'虛擬貨幣即時價尚未抓到，不拿舊值充數';
  let newsReason=relNews.length?('新聞（'+(window._todayNewsAt?fmtTP(window._todayNewsAt).slice(0,16)+' 整理・':'')+'備援）：可判讀標題 '+relNews.length+' 則，關鍵字情緒 '+(sent>0?'偏多':sent<0?'偏空':'中性')+'（權重小，明細在下方新聞依據）')
    :'新聞：今日可判讀標題尚未抓到，不硬湊理由';
- let allReasons={fut:futReason,ma:maReason,chips:chipsReason,us:usReason,cr:crReason,news:newsReason};
- let order=scen.startsWith('開高')?['fut','us','cr','chips','ma','news']:scen.startsWith('開低')?['fut','chips','ma','us','cr','news']:['fut','ma','us','cr','chips','news'];
+ let asiaReason=asia?('日韓參考（台北08:00開盤、約08:20看）：KOSPI '+fmtPct(asia.kr.chg)+'、日經225 '+fmtPct(asia.jp.chg)+'，'+(asia.time?fmtTP(asia.time).slice(0,16)+' 台北・':'')+asia.src+(asia.fresh?'':'・已停滯')+' → 規則情境「'+asia.judge.label+'」（小權重）')
+   :'日韓參考：KOSPI／日經225 尚未抓到（公開來源前端跨域受限、靠data.json備援），不編造、不計分';
+ let allReasons={fut:futReason,ma:maReason,chips:chipsReason,us:usReason,asia:asiaReason,cr:crReason,news:newsReason};
+ let order=scen.startsWith('開高')?['fut','us','asia','cr','chips','ma','news']:scen.startsWith('開低')?['fut','chips','ma','us','asia','cr','news']:['fut','ma','us','asia','cr','chips','news'];
  let reasons=order.map(k=>allReasons[k]);
  // 結論
  let verdict=document.getElementById('todayVerdict');if(verdict)verdict.textContent=label+(score!=null?' '+(score>0?'+':'')+score:'')+'・'+scen;
@@ -678,6 +704,11 @@ function renderToday(){try{
  if(ch)ch.innerHTML='<p>'+escH(chipsReason)+'。</p><p>'+(chipsYi!=null&&chipsYi>0?'現貨買盤偏多，開低較有承接；':chipsYi!=null&&chipsYi<0?'現貨賣壓偏空，開高較易被壓；':'')+(margin!=null&&margin>0?'融資增加＝槓桿回升，追高要更小心。':margin!=null?'融資退場＝籌碼較健康。':'')+'</p>';
  let uc=document.getElementById('usCryptoTodayBody');
  if(uc)uc.innerHTML='<p>'+escH(usReason)+'。</p><p>'+escH(crReason)+'。</p><p>'+(usW!=null&&usW<-0.3?'美股半導體偏弱，台股開盤先防震盪；':usW!=null&&usW>0.3?'美股偏多支持開盤氣氛，但壓力前不追；':'美股方向不明，不單獨作追價理由；')+(btc!=null&&btc<=-2?'BTC 24h跌幅較大，風險偏好轉弱、部位先小。':btc!=null&&btc>=2?'BTC轉強支持風險偏好，但不追高。':'虛擬貨幣只作輔助權重，不改變大盤判讀。')+'</p>';
+ let ab=document.getElementById('asiaTodayBody');
+ if(ab)ab.innerHTML=asia?('<p>KOSPI <b>'+fmtN(asia.kr.close)+'</b> <span class="'+(asia.kr.chg>=0?'up':'down')+'">'+fmtPct(asia.kr.chg)+'</span>・日經225 <b>'+fmtN(asia.jp.close)+'</b> <span class="'+(asia.jp.chg>=0?'up':'down')+'">'+fmtPct(asia.jp.chg)+'</span></p>'
+  +'<p>規則情境：<span class="hlp">'+escH(asia.judge.label)+'</span>。'+escH(asia.judge.note)+'。</p>'
+  +'<p class="todayMeta">資料 '+(asia.time?fmtTP(asia.time)+' 台北':'時間不明')+'・'+escH(asia.src)+(asia.fresh?'':'・已停滯（非今日開盤後或逾3小時），不計分')+'。日韓台北08:00開盤，約08:20走勢最有參考性；韓國三星/SK海力士權重高，晶片情緒傳導優先看KOSPI。HTML5無AI，情境由漲跌幅規則計算，小權重不壓過重大法案/美國數據。</p>')
+  :'<p>日韓資料尚未抓到，安不編造。公開來源前端跨域受限，靠 data.json 備援更新（標時間）；抓到後自動算情境。</p>';
  renderKwTrack();let nb=document.getElementById('newsTodayBody');
  if(nb)nb.innerHTML=(relNews.length?'<ul class="reasonList">'+relNews.map(n=>'<li><a href="'+escH(n.url)+'" target="_blank" rel="noopener">'+escH(n.title)+' ↗</a> <small>'+escH(n.topic||'')+'</small></li>').join('')+'</ul><p class="todayMeta">新聞日期以來源頁為準；關鍵字情緒只作小權重，價格與籌碼優先。</p>'
    :'<p>今日可判讀新聞標題尚未抓到，安不硬湊；情境先依期貨、均線、籌碼、美股與虛擬貨幣判斷。</p>')
@@ -782,6 +813,7 @@ async function loadDaily(){try{let r=await fetch('data.json?t='+Date.now(),{cach
  if(d.stocks&&(!window._pxAt||new Date(d.updatedAt)>=new Date(window._pxAt))){window._pxAt=d.updatedAt;if(pxD)window._pxDate=pxD;stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg}})}
  renderLists();renderTrack();renderEtf(d.etfDividend);
  if(d.us&&Object.keys(d.us).length)window._todayUS=d.us;
+ if(d.asia&&d.asia.KS11&&d.asia.N225&&(!window._asia||!window._asia.updatedAt||Date.parse(d.asia.updatedAt||d.updatedAt)>=Date.parse(window._asia.updatedAt)))window._asia={...d.asia,updatedAt:d.asia.updatedAt||d.updatedAt,source:d.asia.source||'data.json備援（Yahoo公開報價）'};
  if(d.crypto&&d.crypto.BTC&&!window._cryptoLiveAt)renderCrypto({BTC:d.crypto.BTC,ETH:d.crypto.ETH},d.updatedAt,'data.json每日更新（即時抓取失敗時備援）',true);
  if(d.news&&d.news.length){window._todayNews=d.news;window._todayNewsAt=d.updatedAt}renderToday();
 }catch(e){if(window._dailyState==='loading'){window._dailyState='snapshot';document.querySelectorAll('.screenMeta').forEach(x=>x.textContent='選股 2026-12-21 盤後名單（data.json 載入失敗，價格可能舊，安重試中）');renderLists();renderTrack()}if(window._dailyState!=='loaded')setTimeout(loadDaily,60000)}}
@@ -820,6 +852,7 @@ async function loadCrypto(){
 }
 renderToday();setInterval(()=>{if(!document.hidden)renderToday()},60*1000);
 loadCrypto();setInterval(()=>{if(!document.hidden)loadCrypto()},5*60*1000);
+loadAsiaDirect();setInterval(()=>{if(!document.hidden)loadAsiaDirect()},5*60*1000);
 loadDaily();setInterval(()=>{if(!document.hidden)loadDaily()},5*60*1000);
 // ---- Intraday 5-min refresh (no Muse tokens) ----
 // Browser cannot fetch TWSE/TAIFEX MIS directly (no CORS headers, verified 2026-12-21),
@@ -1017,8 +1050,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.23-0825')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.23-0825');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.23-0825',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.23-0840')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.23-0840');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.23-0840',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 

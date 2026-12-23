@@ -5,7 +5,7 @@ const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite
 // Normalize ROC (1151221 / 115/12/21) or Gregorian (20261221 / 2026-12-21) dates to YYYYMMDD; null if unparseable.
 const normDate=v=>{const d=String(v??'').replace(/\D/g,'');if(d.length===7)return String(+d.slice(0,3)+1911)+d.slice(3);if(d.length===8)return d;return null};
 async function get(url,type='json'){for(let i=0;i<2;i++)try{const r=await fetch(url,{headers:{'user-agent':'marian-garden/1.0'},signal:AbortSignal.timeout(20000)});if(!r.ok)throw new Error(r.status);return type==='json'?await r.json():await r.text()}catch(e){console.error(url,e.message);if(i)return null;await new Promise(r=>setTimeout(r,2000))}}
-const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/CoinGecko/GoogleNewsRSS',stocks:{},stocksDate:null,tpexStocksDate:null,screenDate:null,chips:{},chipsDate:null,us:{},crypto:{},news:[],futuresK:[],market:null,etfDividend:null,errors:[]};
+const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/Yahoo/CoinGecko/GoogleNewsRSS',stocks:{},stocksDate:null,tpexStocksDate:null,screenDate:null,chips:{},chipsDate:null,us:{},asia:{},crypto:{},news:[],futuresK:[],market:null,etfDividend:null,errors:[]};
 // TWSE all listed
 let j=await get('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL');
 if(Array.isArray(j))for(const r of j){const c=num(r.ClosingPrice),o=num(r.OpeningPrice);const ds=normDate(r.Date);if(ds&&(!out.stocksDate||ds>out.stocksDate))out.stocksDate=ds;if(r.Code&&c)out.stocks[r.Code]={name:r.Name,price:c,chg:(num(r.Change)!=null&&c-num(r.Change)>0)?+(num(r.Change)/(c-num(r.Change))*100).toFixed(2):null,volume:num(r.TradeVolume),date:ds}}
@@ -48,6 +48,17 @@ await Promise.all(Object.entries({DJI:'^dji',SPX:'^spx',NDQ:'^ndq',SOX:'^sox',TS
   const res=y?.chart?.result?.[0],m=res?.meta,cl=(res?.indicators?.quote?.[0]?.close||[]).filter(v=>v!=null); if(m?.regularMarketPrice)out.us[k]={date:new Date((m.regularMarketTime||Date.now()/1000)*1000).toISOString().slice(0,10),close:m.regularMarketPrice,chg:cl.length>1?+((cl.at(-1)/cl.at(-2)-1)*100).toFixed(2):null};
   else out.errors.push('us '+sym)}
 }));
+// Asia reference (2026-12-23): Nikkei225 + KOSPI, Taipei 08:00 open, ~08:20 read for TW open scenario (rule-based in page, no AI)
+await Promise.all(Object.entries({N225:'^N225',KS11:'^KS11'}).map(async([k,sym])=>{
+ for(const host of ['query2','query1']){const y=await get(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1d&interval=5m`);
+  const m=y?.chart?.result?.[0]?.meta;
+  if(m?.regularMarketPrice!=null){out.asia[k]={close:m.regularMarketPrice,chg:m.regularMarketChangePercent??(m.chartPreviousClose?+((m.regularMarketPrice/m.chartPreviousClose-1)*100).toFixed(2):null),time:new Date((m.regularMarketTime||Date.now()/1000)*1000).toISOString()};return}}
+ const csv=await get(`https://stooq.com/q/d/l/?s=${encodeURIComponent(k==='N225'?'^nkx':'^kospi')}&i=d`,'text');
+ if(csv&&csv.includes(',')){const rows=csv.trim().split('\n').slice(1).filter(Boolean);const last=rows.at(-1)?.split(','),prev=rows.at(-2)?.split(',');
+  if(last&&num(last[4])){out.asia[k]={close:num(last[4]),chg:prev&&num(prev[4])?+((num(last[4])/num(prev[4])-1)*100).toFixed(2):null,time:last[0]+'T00:00:00.000Z'};return}}
+ out.errors.push('asia '+sym);
+}));
+if(out.asia.N225||out.asia.KS11)out.asia={...out.asia,updatedAt:new Date().toISOString(),source:'data.json備援（Yahoo公開報價）'};
 // Crypto
 let cg=await get('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true');
 if(cg){out.crypto={BTC:{usd:cg.bitcoin?.usd??null,chg24h:cg.bitcoin?.usd_24h_change??null},ETH:{usd:cg.ethereum?.usd??null,chg24h:cg.ethereum?.usd_24h_change??null},updatedAt:cg.bitcoin?.last_updated_at?new Date(cg.bitcoin.last_updated_at*1000).toISOString():new Date().toISOString()}}
@@ -125,6 +136,7 @@ let old=null,retained=false;try{old=JSON.parse(await readFile(new URL('../data.j
 if(old){
  if(!out.news.length&&old.news?.length)out.news=old.news;
  if(!Object.keys(out.us).length&&old.us)out.us=old.us;
+ if(!(out.asia.N225&&out.asia.KS11)&&old.asia?.N225&&old.asia?.KS11)out.asia=old.asia;
  if(!out.crypto.BTC&&old.crypto)out.crypto=old.crypto;
  const oldChips=Object.keys(old.chips||{}).length,newChips=Object.keys(out.chips||{}).length;
  const oldChipsDate=normDate(old.chipsDate),newChipsDate=normDate(out.chipsDate);
