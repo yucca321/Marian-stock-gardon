@@ -7,6 +7,8 @@
 // Run by GitHub Actions every 5 min during Taiwan day session (08:45-13:50) AND night session
 // (15:00-05:00 next day, TAIFEX after-hours); writes intraday.json with session + source + time.
 // No Muse tokens: plain public-source fetch. Post-market data stays in data.json (07:30/16:30).
+// Asia reference (2026-12-23 穆穆): Nikkei225+KOSPI fetched here every 5 min into intraday.json asia
+// (Taipei 08:00 open, ~08:20 read); premarket session included so 08:00-08:45 updates flow. data.json asia stays fallback.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
@@ -52,7 +54,7 @@ try {
     else if (m.c === 'o00') out.otcIndex = rec;
     else if (price) out.stocks[m.c] = rec;
   }
-} catch (e) { if (session !== 'night') out.errors.push('TWSE MIS: ' + e.message); }
+} catch (e) { if (session !== 'night' && session !== 'premarket') out.errors.push('TWSE MIS: ' + e.message); }
 
 
 // ---- 玩股網台指期近一 WTXP&, 穆穆 2026-12-21) ----
@@ -164,10 +166,35 @@ async function fetchCnyesTxf() {
 
 // Sources (穆穆 2026-12-22 改台指期近一): night Cnyes -> WantGoo WTXP& -> TAIFEX MIS -> daily fallback.
 // Day TAIFEX MIS -> Cnyes -> WantGoo WTXP& -> daily. Public no-login only.
+
+// ---- 日韓參考 Nikkei225/KOSPI (Yahoo query2->query1, Stooq備援; 同 update-data 口徑) ----
+async function fetchAsiaOne(k,sym){
+  for(const host of ['query2','query1']){
+    try{const j=await getJSON(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1d&interval=5m`);
+      const m=j?.chart?.result?.[0]?.meta;
+      if(m?.regularMarketPrice!=null)return{close:m.regularMarketPrice,chg:m.regularMarketChangePercent??(m.chartPreviousClose?+((m.regularMarketPrice/m.chartPreviousClose-1)*100).toFixed(2):null),time:new Date((m.regularMarketTime||Date.now()/1000)*1000).toISOString()};
+    }catch(e){}
+  }
+  try{const r=await fetch(`https://stooq.com/q/d/l/?s=${encodeURIComponent(k==='N225'?'^nkx':'^kospi')}&i=d`,{headers:{'User-Agent':'Mozilla/5.0'},signal:AbortSignal.timeout(20000)});
+    const csv=await r.text();
+    if(csv&&csv.includes(',')){const rows=csv.trim().split('\n').slice(1).filter(Boolean);const last=rows.at(-1)?.split(','),prev=rows.at(-2)?.split(',');
+      if(last&&num(last[4]))return{close:num(last[4]),chg:prev&&num(prev[4])?+((num(last[4])/num(prev[4])-1)*100).toFixed(2):null,time:last[0]+'T00:00:00.000Z'};}
+  }catch(e){}
+  return null;
+}
+async function fetchAsia(){
+  const [n225,ks11]=await Promise.all([fetchAsiaOne('N225','^N225'),fetchAsiaOne('KS11','^KS11')]);
+  const asia={};if(n225)asia.N225=n225;if(ks11)asia.KS11=ks11;
+  if(asia.N225&&asia.KS11)return{...asia,updatedAt:new Date().toISOString(),source:'intraday.json每5分鐘更新（Yahoo公開報價）'};
+  out.errors.push('asia intraday incomplete N225='+(!!n225)+' KS11='+(!!ks11));
+  return null;
+}
+
 const chain = (session==='night'||session==='premarket') ? [[fetchCnyesTxf,'Cnyes TXF'],[fetchWantGooTxf,'WantGoo WTXP&'],[fetchTaifexMisTxf,'TAIFEX MIS TXF'],[fetchTaifexDailyTxf,'TAIFEX daily TXF fallback']]
   : [[fetchTaifexMisTxf,'TAIFEX MIS TXF'],[fetchCnyesTxf,'Cnyes TXF'],[fetchWantGooTxf,'WantGoo WTXP&'],[fetchTaifexDailyTxf,'TAIFEX daily TXF fallback']];
 for (const [fn,label] of chain) { try { out.futures=await fn(); break; } catch(e){ out.errors.push(label+': '+String(e.message).slice(0,160)); } }
 if (out.futures?.source) out.source = out.futures.source + ' via GitHub Actions' + (session === 'night' ? '（個股/加權=日盤收盤保留）' : '');
+out.asia=await fetchAsia();
 // preserve last good values when a source flakes, marked stale via updatedAt of that part
 try { if (existsSync(new URL('../intraday.json', import.meta.url))) {
   const prev = JSON.parse(readFileSync(new URL('../intraday.json', import.meta.url), 'utf8'));
@@ -175,6 +202,7 @@ try { if (existsSync(new URL('../intraday.json', import.meta.url))) {
   const prevFutOk = prev.futures && (prev.futures.code === 'TXF' || /台指期|TXF/.test(String(prev.futures.name || '') + String(prev.futures.contract || '')));
   if (prevFutOk && (!out.futures || (out.futures.fallback && prev.futures.dataTime && prev.futures.dataTime > out.futures.dataTime))) { out.futures = prev.futures; out.futuresStale = prev.futures.dataTime || prev.updatedAt; }
   if (!Object.keys(out.stocks).length && prev.stocks) out.stocks = prev.stocks;
+  if (!out.asia && prev.asia?.N225 && prev.asia?.KS11) out.asia = prev.asia;
 } } catch {}
 // Night basis must use today's spot close, not a pre-close intraday index snapshot
 // (2026-12-22: Actions stopped 13:15, preserved index 38,833.91 made basis -455 vs true close 38,667.49).
@@ -200,7 +228,8 @@ if (session === 'night'||session==='premarket') {
     }
   } catch {}
 }
+if(!out.asia){try{const daily=JSON.parse(readFileSync(new URL('../data.json',import.meta.url),'utf8'));if(daily.asia?.N225&&daily.asia?.KS11)out.asia=daily.asia;}catch{}}
 out.heartbeat={ranAt:new Date().toISOString(),session,futuresTime:out.futures?.dataTime||null,errors:out.errors.length};
 if (out.futures?.price && out.index?.price) out.basis = Math.round(out.futures.price - out.index.price);
 writeFileSync(new URL('../intraday.json', import.meta.url), JSON.stringify(out, null, 1));
-console.log('intraday', out.updatedAt, 'index', out.index?.price, 'futures TXF', out.futures?.price, out.futures?.contract, out.futures?.source, 'stocks', Object.keys(out.stocks).length, out.errors);
+console.log('intraday', out.updatedAt, 'index', out.index?.price, 'futures TXF', out.futures?.price, out.futures?.contract, out.futures?.source, 'stocks', Object.keys(out.stocks).length, 'asia', out.asia?('KOSPI '+out.asia.KS11?.chg+'% N225 '+out.asia.N225?.chg+'% @'+out.asia.updatedAt):null, out.errors);

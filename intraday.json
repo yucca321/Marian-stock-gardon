@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T00:43:02.315Z",
+ "updatedAt": "2026-12-23T00:43:46.672Z",
  "timezone": "Asia/Taipei",
  "session": "premarket",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤） via GitHub Actions",
@@ -423,9 +423,7 @@
    "time": "13:30:00"
   }
  },
- "errors": [
-  "TWSE MIS: night/premarket: TWSE closed, day values preserved below"
- ],
+ "errors": [],
  "futures": {
   "name": "台指期近一",
   "code": "TXF",
@@ -442,10 +440,24 @@
   "time": "04:59:58",
   "date": "20261223",
   "dataTime": "2026-12-22T20:59:58.000Z",
-  "fetchedAt": "2026-12-23T00:43:02.315Z",
+  "fetchedAt": "2026-12-23T00:43:46.672Z",
   "session": "premarket",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
+ },
+ "asia": {
+  "N225": {
+   "close": 60865.27,
+   "chg": -0.243,
+   "time": "2026-12-23T00:28:45.000Z"
+  },
+  "KS11": {
+   "close": 5263.82,
+   "chg": 1.748,
+   "time": "2026-12-23T00:23:40.000Z"
+  },
+  "updatedAt": "2026-12-23T00:43:47.540Z",
+  "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
   "name": "發行量加權股價指數",
@@ -459,12 +471,12 @@
   "time": "13:30:00",
   "date": "20261222"
  },
- "indexStale": "2026-12-22T20:34:51.322Z",
+ "indexStale": "2026-12-23T00:42:28.870Z",
  "heartbeat": {
-  "ranAt": "2026-12-23T00:43:02.628Z",
+  "ranAt": "2026-12-23T00:43:47.551Z",
   "session": "premarket",
   "futuresTime": "2026-12-22T20:59:58.000Z",
-  "errors": 1
+  "errors": 0
  },
  "basis": -75
 }

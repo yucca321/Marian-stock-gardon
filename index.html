@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.23-0840"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.23-0840">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.23-0845"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.23-0845">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -208,7 +208,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.23-0840（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.23-0845（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -678,7 +678,7 @@ function renderToday(){try{
  let newsReason=relNews.length?('新聞（'+(window._todayNewsAt?fmtTP(window._todayNewsAt).slice(0,16)+' 整理・':'')+'備援）：可判讀標題 '+relNews.length+' 則，關鍵字情緒 '+(sent>0?'偏多':sent<0?'偏空':'中性')+'（權重小，明細在下方新聞依據）')
    :'新聞：今日可判讀標題尚未抓到，不硬湊理由';
  let asiaReason=asia?('日韓參考（台北08:00開盤、約08:20看）：KOSPI '+fmtPct(asia.kr.chg)+'、日經225 '+fmtPct(asia.jp.chg)+'，'+(asia.time?fmtTP(asia.time).slice(0,16)+' 台北・':'')+asia.src+(asia.fresh?'':'・已停滯')+' → 規則情境「'+asia.judge.label+'」（小權重）')
-   :'日韓參考：KOSPI／日經225 尚未抓到（公開來源前端跨域受限、靠data.json備援），不編造、不計分';
+   :'日韓參考：KOSPI／日經225 尚未抓到（公開來源前端跨域受限、靠intraday.json每5分鐘更新／data.json備援），不編造、不計分';
  let allReasons={fut:futReason,ma:maReason,chips:chipsReason,us:usReason,asia:asiaReason,cr:crReason,news:newsReason};
  let order=scen.startsWith('開高')?['fut','us','asia','cr','chips','ma','news']:scen.startsWith('開低')?['fut','chips','ma','us','asia','cr','news']:['fut','ma','us','asia','cr','chips','news'];
  let reasons=order.map(k=>allReasons[k]);
@@ -708,7 +708,7 @@ function renderToday(){try{
  if(ab)ab.innerHTML=asia?('<p>KOSPI <b>'+fmtN(asia.kr.close)+'</b> <span class="'+(asia.kr.chg>=0?'up':'down')+'">'+fmtPct(asia.kr.chg)+'</span>・日經225 <b>'+fmtN(asia.jp.close)+'</b> <span class="'+(asia.jp.chg>=0?'up':'down')+'">'+fmtPct(asia.jp.chg)+'</span></p>'
   +'<p>規則情境：<span class="hlp">'+escH(asia.judge.label)+'</span>。'+escH(asia.judge.note)+'。</p>'
   +'<p class="todayMeta">資料 '+(asia.time?fmtTP(asia.time)+' 台北':'時間不明')+'・'+escH(asia.src)+(asia.fresh?'':'・已停滯（非今日開盤後或逾3小時），不計分')+'。日韓台北08:00開盤，約08:20走勢最有參考性；韓國三星/SK海力士權重高，晶片情緒傳導優先看KOSPI。HTML5無AI，情境由漲跌幅規則計算，小權重不壓過重大法案/美國數據。</p>')
-  :'<p>日韓資料尚未抓到，安不編造。公開來源前端跨域受限，靠 data.json 備援更新（標時間）；抓到後自動算情境。</p>';
+  :'<p>日韓資料尚未抓到，安不編造。公開來源前端跨域受限，靠 intraday.json 每5分鐘更新（data.json備援，標時間）；抓到後自動算情境。</p>';
  renderKwTrack();let nb=document.getElementById('newsTodayBody');
  if(nb)nb.innerHTML=(relNews.length?'<ul class="reasonList">'+relNews.map(n=>'<li><a href="'+escH(n.url)+'" target="_blank" rel="noopener">'+escH(n.title)+' ↗</a> <small>'+escH(n.topic||'')+'</small></li>').join('')+'</ul><p class="todayMeta">新聞日期以來源頁為準；關鍵字情緒只作小權重，價格與籌碼優先。</p>'
    :'<p>今日可判讀新聞標題尚未抓到，安不硬湊；情境先依期貨、均線、籌碼、美股與虛擬貨幣判斷。</p>')
@@ -882,7 +882,7 @@ function inTrading(){let d=tpNow(),m=d.getHours()*60+d.getMinutes(),day=d.getDay
 async function loadIntraday(){
   try{
     let r=await fetch('intraday.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
-    let d=await r.json();if(window.LIVE&&window.LIVE.futures&&window.LIVE.futures.dataTime&&(!d.futures||!d.futures.dataTime||new Date(window.LIVE.futures.dataTime)>new Date(d.futures.dataTime))){d.futures=window.LIVE.futures;d.updatedAt=window.LIVE.updatedAt;d.session=window.LIVE.session;d.source=window.LIVE.source}window.LIVE=d;window._futFetchErr=false;renderFutLive(d,false);updateFutZone(d.futures?d.futures.price:null);
+    let d=await r.json();if(window.LIVE&&window.LIVE.futures&&window.LIVE.futures.dataTime&&(!d.futures||!d.futures.dataTime||new Date(window.LIVE.futures.dataTime)>new Date(d.futures.dataTime))){d.futures=window.LIVE.futures;d.updatedAt=window.LIVE.updatedAt;d.session=window.LIVE.session;d.source=window.LIVE.source}window.LIVE=d;if(d.asia&&d.asia.KS11&&d.asia.N225&&(!window._asia||!window._asia.updatedAt||Date.parse(d.asia.updatedAt||d.updatedAt)>=Date.parse(window._asia.updatedAt)))window._asia={...d.asia,updatedAt:d.asia.updatedAt||d.updatedAt,source:d.asia.source||'intraday.json每5分鐘更新（Yahoo公開報價）'};window._futFetchErr=false;renderFutLive(d,false);updateFutZone(d.futures?d.futures.price:null);
     let when=fmtTP(d.updatedAt);
     let stale=(Date.now()-new Date(d.updatedAt))>15*60000;
     // stocks: price/chg/volume, then re-render screening+tracking (post-market chip conditions unchanged)
@@ -1050,8 +1050,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.23-0840')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.23-0840');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.23-0840',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.23-0845')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.23-0845');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.23-0845',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 
