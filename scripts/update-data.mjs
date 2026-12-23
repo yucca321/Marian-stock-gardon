@@ -5,7 +5,7 @@ const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite
 // Normalize ROC (1151221 / 115/12/21) or Gregorian (20261221 / 2026-12-21) dates to YYYYMMDD; null if unparseable.
 const normDate=v=>{const d=String(v??'').replace(/\D/g,'');if(d.length===7)return String(+d.slice(0,3)+1911)+d.slice(3);if(d.length===8)return d;return null};
 async function get(url,type='json'){for(let i=0;i<2;i++)try{const r=await fetch(url,{headers:{'user-agent':'marian-garden/1.0'},signal:AbortSignal.timeout(20000)});if(!r.ok)throw new Error(r.status);return type==='json'?await r.json():await r.text()}catch(e){console.error(url,e.message);if(i)return null;await new Promise(r=>setTimeout(r,2000))}}
-const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/Yahoo/CoinGecko/GoogleNewsRSS',stocks:{},stocksDate:null,tpexStocksDate:null,screenDate:null,chips:{},chipsDate:null,us:{},asia:{},crypto:{},news:[],futuresK:[],market:null,etfDividend:null,errors:[]};
+const out={updatedAt:new Date().toISOString(),timezone:'Asia/Taipei',source:'TWSE/TPEx/Stooq/Yahoo/CoinGecko/GoogleNewsRSS',stocks:{},stocksDate:null,tpexStocksDate:null,screenDate:null,chips:{},chipsDate:null,us:{},asia:{},crypto:{},news:[],futuresK:[],market:null,etfDividend:null,tofu:null,errors:[]};
 // TWSE all listed
 let j=await get('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL');
 if(Array.isArray(j))for(const r of j){const c=num(r.ClosingPrice),o=num(r.OpeningPrice);const ds=normDate(r.Date);if(ds&&(!out.stocksDate||ds>out.stocksDate))out.stocksDate=ds;if(r.Code&&c)out.stocks[r.Code]={name:r.Name,price:c,chg:(num(r.Change)!=null&&c-num(r.Change)>0)?+(num(r.Change)/(c-num(r.Change))*100).toFixed(2):null,volume:num(r.TradeVolume),date:ds}}
@@ -118,6 +118,52 @@ out.news=out.news.map(scoreNews).sort((a,b)=>b.score-a.score||String(b.date).loc
   const dense14=j.filter(r=>/^00/.test(r.Code||'')&&roc(r.Date)&&diff(roc(r.Date))>=0&&diff(roc(r.Date))<=14).length;
   out.etfDividend={source:'TWSE TWT48U_ALL 除權除息預告表',calendar:cal,dense14};
  }else out.errors.push('TWSE TWT48U_ALL')}
+
+// 吃豆腐 B 股期價差盤後榜（2026-12-23 穆穆點頭；權證小哥公開門檻1%強提示、0.5~1%觀察）
+// 來源：TAIFEX OpenAPI 股期日行情 + 期交所標的名單(兩碼->證券) + 本檔現股收盤。盤後榜，下單前看即時買賣價。
+try{
+ const [futRows,listHtml]=await Promise.all([get('https://openapi.taifex.com.tw/v1/DailyMarketReportFut'),get('https://www.taifex.com.tw/cht/2/stockLists','text')]);
+ if(Array.isArray(futRows)&&listHtml){
+  const map={};
+  for(const m of listHtml.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)){
+   const cells=[...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(c=>c[1].replace(/<[^>]+>/g,'').trim());
+   if(cells.length>=12&&/^[A-Z0-9]{2}$/.test(cells[0])&&cells[2])map[cells[0]+'F']={code:cells[2],name:cells[3],shares:num(cells[11])};
+  }
+  const byContract={};
+  for(const r of futRows){
+   if(r.TradingSession!=='一般'||!map[r.Contract])continue;
+   const month=r['ContractMonth(Week)'];if(!month||month.includes('/'))continue;
+   if(!byContract[r.Contract]||month<byContract[r.Contract]['ContractMonth(Week)'])byContract[r.Contract]=r;
+  }
+  const pairs=[];
+  for(const [contract,r] of Object.entries(byContract)){
+   const meta=map[contract],spot=out.stocks[meta.code]?.price,last=num(r.Last),vol=num(r.Volume);
+   if(!spot||!last||vol==null||vol<50)continue;
+   const pct=+(((last-spot)/spot)*100).toFixed(2),abs=Math.abs(pct);
+   if(abs<=0.5)continue;
+   const net=+(abs-0.45).toFixed(2);if(net<=0)continue;
+   const month=r['ContractMonth(Week)'];
+   const y=+month.slice(0,4),mo=+month.slice(4,6);
+   // 結算日近似：到期月第三個週三
+   let settle=new Date(y,mo-1,1);let add=(3-settle.getDay()+7)%7;settle.setDate(1+add+14);
+   const dataD=new Date(+r.Date.slice(0,4),+r.Date.slice(4,6)-1,+r.Date.slice(6,8));
+   const daysToExpiry=Math.round((settle-dataD)/864e5);
+   let score=Math.min(60,net*40)+(abs>1?20:0)+(daysToExpiry<=10?10:0);
+   score=Math.round(Math.min(100,score));
+   const lots=meta.shares===2000?'空2張現股':meta.shares===100?'空0.5張現股(50股)':meta.shares===10000?'空10張現股':meta.shares===1000?'空1張現股':'空等值現股';
+   const lotsLong=lots.replace('空','買');
+   pairs.push({code:meta.code,name:meta.name,contract,month,spot,fut:last,spreadPct:pct,netEdgePct:net,volume:vol,shares:meta.shares,daysToExpiry,score,
+    level:abs>1?'強提示':'觀察',
+    pair:pct<0?`買1口股期＋${lots}`:`賣1口股期＋${lotsLong}`,
+    exit:'價差縮回|價差比|<0.2%雙邊平倉'});
+  }
+  pairs.sort((a,b)=>b.score-a.score||Math.abs(b.spreadPct)-Math.abs(a.spreadPct));
+  const date=futRows.find(r=>r.Date)?.Date||null;
+  out.tofu={date,source:'TAIFEX OpenAPI股期日行情＋期交所標的名單＋現股收盤（盤後榜）',pairs:pairs.slice(0,15),
+   note:'門檻：|價差比|>1%強提示、0.5~1%觀察；淨邊際扣0.45%稅費滑價估計；量<50口不列；除權息/調整型契約可能假價差，下單前核對即時買賣價與一口股數'};
+ }else out.errors.push('tofu stock futures');
+}catch(e){out.errors.push('tofu '+e.message)}
+
 out.screenDate=out.chipsDate||out.stocksDate;
 // STOCK_DAY_ALL can lag a trading day (seen 2026-12-22: prices still 12/18 while chips/market 12/21).
 // Overlay screened-universe prices from TWSE MIS (last close at night) so screening shows latest day.
@@ -138,6 +184,7 @@ if(old){
  if(!Object.keys(out.us).length&&old.us)out.us=old.us;
  if(!(out.asia.N225&&out.asia.KS11)&&old.asia?.N225&&old.asia?.KS11)out.asia=old.asia;
  if(!out.crypto.BTC&&old.crypto)out.crypto=old.crypto;
+ if(!out.tofu?.pairs?.length&&old.tofu?.pairs?.length)out.tofu=old.tofu;
  const oldChips=Object.keys(old.chips||{}).length,newChips=Object.keys(out.chips||{}).length;
  const oldChipsDate=normDate(old.chipsDate),newChipsDate=normDate(out.chipsDate);
  if(oldChips&&(!newChips||(oldChipsDate&&(!newChipsDate||newChipsDate<oldChipsDate))||newChips<oldChips*0.5)){

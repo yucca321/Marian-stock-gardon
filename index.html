@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.23-0845"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.23-0845">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.23-1530"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.23-1530">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -115,6 +115,7 @@ th{font-size:12px}}
 <div class="futLiveMeta" id="futLiveMeta"><span class="t">載入中…</span></div>
 <div class="futLiveNote" id="futLiveNote"></div>
 </div>
+<div class="card fold open"><button class="head" onclick="fold(this)"><span>🍮 吃豆腐・基差BC（規則判斷）</span><span class="arrow">▶</span></button><div class="body" id="tofuBasisBody">基差計算中…</div></div>
 <div class="card"><b>台指期近一 K線</b>
 <div style="margin:6px 0"><button type="button" id="futDayBtn" onclick="showFutChart('day',true)">日盤圖</button> <button type="button" id="futNightBtn" onclick="showFutChart('night',true)">夜盤圖</button></div>
 <div class="legend"><span><i></i>壓力（紅）</span><span class="sup"><i></i>支撐（藍）</span><span id="futZone">位置判斷載入中…</span></div>
@@ -177,7 +178,8 @@ th{font-size:12px}}
 </div></div>
 </section>
 
-<section id="methods"><div class="card"><small class="screenMeta">選股載入中…</small></div><div id="methodList"></div>
+<section id="methods"><div class="card fold open"><button class="head" onclick="fold(this)"><span>🍮 吃豆腐・股期價差榜（盤後）</span><span class="arrow">▶</span></button><div class="body" id="tofuPairsBody">股期價差榜載入中…</div></div>
+<div class="card"><small class="screenMeta">選股載入中…</small></div><div id="methodList"></div>
 <div class="card"><small> 每個方法只留能產出多方/空方名單的公開條件；產不出判斷的資料已捨棄。標籤：多/空依九方法投票與條件分數、條件變動自動轉邊；產業別依 TWSE/TPEx 產業分類人工對照（2026-12-22）；概念股只標公開可查證主業，查不到不標、產業顯示「產業待查證」。點產業/概念標籤可篩選同類。</small></div>
 </section>
 
@@ -208,7 +210,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.23-0845（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.23-1530（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -804,7 +806,7 @@ async function loadDaily(){try{let r=await fetch('data.json?t='+Date.now(),{cach
  let sd=normDate8(d.screenDate||d.stocksDate),updMs=Date.parse(d.updatedAt||'');
  if(!sd||(window._dailyScreenDate&&sd<window._dailyScreenDate)||(window._dailyUpdatedAt&&!(updMs>=Date.parse(window._dailyUpdatedAt)))){console.warn('loadDaily: 舊資料包已丟棄',{screenDate:sd,updatedAt:d.updatedAt});if(window._dailyState==='loading'){window._dailyState='snapshot';document.querySelectorAll('.screenMeta').forEach(e=>e.textContent='選股 2026-12-21 盤後名單（線上資料包較舊已丟棄，價格可能舊，安重試中）');renderLists();renderTrack()}if(window._dailyState!=='loaded')setTimeout(loadDaily,60000);return}
  window._dailyScreenDate=sd;window._dailyState='loaded';
- if(!window._dailyUpdatedAt||new Date(d.updatedAt)>=new Date(window._dailyUpdatedAt)){window._dailyUpdatedAt=d.updatedAt;if(d.futuresK&&d.futuresK.length>5){window.FUTK=d.futuresK;drawFutK();futKMeta('Yahoo TWII日K＋基差約320（data.json每日更新）',fmtTP(d.updatedAt));try{localStorage.setItem('marianFutK',JSON.stringify({rows:d.futuresK,updatedAt:d.updatedAt,src:'Yahoo TWII日K＋基差約320（data.json每日更新）'}))}catch(e){}}} if(d.market){window._market=d.market;renderJudge(d.market);renderFutFolds(d.market)}
+ if(!window._dailyUpdatedAt||new Date(d.updatedAt)>=new Date(window._dailyUpdatedAt)){window._dailyUpdatedAt=d.updatedAt;if(d.futuresK&&d.futuresK.length>5){window.FUTK=d.futuresK;drawFutK();futKMeta('Yahoo TWII日K＋基差約320（data.json每日更新）',fmtTP(d.updatedAt));try{localStorage.setItem('marianFutK',JSON.stringify({rows:d.futuresK,updatedAt:d.updatedAt,src:'Yahoo TWII日K＋基差約320（data.json每日更新）'}))}catch(e){}}} if(d.market){window._market=d.market;renderJudge(d.market);renderFutFolds(d.market)} if(d.tofu)renderTofuPairs(d.tofu);
  let when=new Date(d.updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
  document.getElementById('upd').textContent=when;
  window.dailyChips=d.chips||{};window.dailyDate=d.chipsDate||'';
@@ -854,6 +856,48 @@ renderToday();setInterval(()=>{if(!document.hidden)renderToday()},60*1000);
 loadCrypto();setInterval(()=>{if(!document.hidden)loadCrypto()},5*60*1000);
 loadAsiaDirect();setInterval(()=>{if(!document.hidden)loadAsiaDirect()},5*60*1000);
 loadDaily();setInterval(()=>{if(!document.hidden)loadDaily()},5*60*1000);
+
+// ===== 吃豆腐 A+B（2026-12-23 穆穆點頭；規則公式、無AI）=====
+function tofuSettlementDays(){let tp=tpNow();let y=tp.getFullYear(),m=tp.getMonth();
+ for(let add=0;add<3;add++){let d=new Date(y,m+add,1);let off=(3-d.getDay()+7)%7;d.setDate(1+off+14);
+  let days=Math.ceil((d-new Date(tp.getFullYear(),tp.getMonth(),tp.getDate()))/864e5);
+  if(days>=0)return{days,date:d,isToday:days===0}}return{days:30,date:null,isToday:false}}
+function renderTofuBasis(){
+ let el=document.getElementById('tofuBasisBody');if(!el)return;
+ let d=window.LIVE,f=d&&d.futures,ix=d&&d.index;
+ if(!f||f.price==null||!ix||!ix.price){el.innerHTML='<small>基差尚未抓到（期貨或加權即時價缺），不編數字；抓到自動判斷。</small>';return}
+ let basis=Math.round(f.price-ix.price);
+ let sd=tofuSettlementDays();
+ let fair=Math.round(ix.price*0.02*sd.days/365);
+ let dev=basis-fair;
+ let score=0,reasons=[];
+ if(dev<=-100){score+=40;reasons.push('基差偏離'+dev+'點（≤-100）')}else if(dev<=-60){score+=25;reasons.push('基差偏離'+dev+'點（≤-60）')}else reasons.push('基差偏離'+dev+'點，未達-60');
+ if(f.chg!=null&&f.chg<=-2){score+=20;reasons.push('當日超跌'+f.chg+'%')}
+ let tp=tpNow(),isWed=tp.getDay()===3;
+ if(isWed||sd.isToday){score+=20;reasons.push('結算日（週三）')}
+ reasons.push('30分轉強：即時柱公開源未查證，不計分，看穆穆畫面');
+ let stale=f.dataTime&&(Date.now()-new Date(f.dataTime)>15*60000);
+ if(stale)score=0;
+ let level=stale?'已停滯不計分':score>=80?'🔴 豆腐出現':score>=60?'🟡 觀察':'未達門檻';
+ let when=f.dataTime?fmtTP(f.dataTime):'';
+ el.innerHTML='<p><b>'+level+'（'+score+'分）</b> 基差 <b>'+(basis>0?'+':'')+basis+'</b>・合理約'+(fair>0?'+':'')+fair+'（距結算'+sd.days+'天）・偏離 <b>'+dev+'</b> <small>'+when+'</small></p>'
+  +'<p><small>'+reasons.join('；')+'</small></p>'
+  +(score>=60?'<p>動作：買價外BC（履約挑目標反彈價附近、權利金上限先定）或微台1口；有賺就跑、漲到100點以上評估落袋。</p>':'<p><small>等偏離≤-60＋超跌/結算再評估，不追。</small></p>')
+  +'<p><small>不是無風險：權利金可能歸零，一口就好不攤平；除息月合理基差為近似。</small></p>';
+}
+function renderTofuPairs(tofu){
+ let el=document.getElementById('tofuPairsBody');if(!el)return;
+ if(!tofu||!tofu.pairs||!tofu.pairs.length){el.innerHTML='<small>股期價差榜尚未抓到（盤後更新），不編數字。</small>';return}
+ let rows=tofu.pairs.map(p=>'<tr><td><b>'+p.name+'</b> '+p.code+'<br><small>'+p.contract+' '+p.month+'</small></td>'
+  +'<td class="num">現股 '+p.spot+'<br>股期 '+p.fut+'</td>'
+  +'<td class="num"><b>'+(p.spreadPct>0?'+':'')+p.spreadPct+'%</b><br><small>淨邊際 '+p.netEdgePct+'%・量'+Number(p.volume).toLocaleString()+'</small></td>'
+  +'<td>'+(p.level==='強提示'?'🔴':'🟡')+' '+p.score+'分<br>'+p.pair+'</td></tr>').join('');
+ el.innerHTML='<p><small>'+tofu.date+' 盤後榜・|價差比|&gt;1%強提示、0.5~1%觀察（小哥公開門檻）；淨邊際扣0.45%稅費滑價估計；量&lt;50口不列。</small></p>'
+  +'<table class="keep"><tr><th>股</th><th class="num">價</th><th class="num">價差比</th><th>配對</th></tr>'+rows+'</table>'
+  +'<p><small>出場：價差縮回|價差比|&lt;0.2%雙邊平倉。盤後榜，下單前核對即時買賣價、一口股數；除權息/調整型契約可能假價差。融券回補/標借風險自負。</small></p>'
+  +'<p><small>取消明說：跨月無敵單即時、CBAS報價、權證隔日沖分點、借券費率、權證即時隱波——公開免登入源抓不到。待做：CB折價、除權息提醒、處置雙刀、結算預估、權證條款篩選。</small></p>';
+}
+
 // ---- Intraday 5-min refresh (no Muse tokens) ----
 // Browser cannot fetch TWSE/TAIFEX MIS directly (no CORS headers, verified 2026-12-21),
 // so GitHub Actions fetches public MIS every 5 min into intraday.json; page polls it.
@@ -875,6 +919,7 @@ function renderFutLive(d,fetchErr){
  else{priceEl.textContent='價格暫缺'}
  metaEl.innerHTML='<span class="t">'+when+'</span>';
  if(noteEl)noteEl.textContent=stale?'已停滯，保留最後值':'';
+ renderTofuBasis();
  renderToday();
 }
 function tpNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}))}
@@ -1050,8 +1095,8 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.23-0845')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.23-0845');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.23-0845',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.23-1530')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.23-1530');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.23-1530',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 
