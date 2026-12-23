@@ -17,7 +17,8 @@ const day = tp.getDay(); // Taipei weekday
 const daySession = day >= 1 && day <= 5 && mins >= 8 * 60 + 45 && mins <= 13 * 60 + 50;
 // Night session 15:00-05:00: Mon-Fri evenings, Tue-Sat early mornings (belongs to next trading day)
 const nightSession = (day >= 1 && day <= 5 && mins >= 15 * 60) || (day >= 2 && day <= 6 && mins <= 5 * 60);
-const session = daySession ? 'day' : nightSession ? 'night' : 'closed';
+const premarket = day>=1 && day<=5 && mins>5*60 && mins<8*60+45; // 05:00-08:45 盤前:抓夜盤收盤,不跳過(2026-12-23修)
+const session = daySession ? 'day' : nightSession ? 'night' : premarket ? 'premarket' : 'closed';
 if (session === 'closed' && !process.env.FORCE) { console.log('outside day/night session, skip'); process.exit(0); }
 
 // codes: embedded screening/tracking universe parsed from index.html
@@ -36,10 +37,10 @@ async function getJSON(url, opts) {
 }
 const num = v => { const n = parseFloat(v); return isFinite(n) ? n : null; };
 
-const out = { updatedAt: now.toISOString(), timezone: 'Asia/Taipei', session, source: session === 'night' ? '台指期近一夜盤（鉅亨/玩股網WTXP&/期交所）via GitHub Actions（個股/加權=日盤收盤保留）' : '台指期近一（期交所/鉅亨/玩股網WTXP&）＋TWSE MIS via GitHub Actions', stocks: {}, errors: [] };
+const out = { updatedAt: now.toISOString(), timezone: 'Asia/Taipei', session, source: session === 'premarket' ? '台指期近一夜盤收盤（盤前）via GitHub Actions' : session === 'night' ? '台指期近一夜盤（鉅亨/玩股網WTXP&/期交所）via GitHub Actions（個股/加權=日盤收盤保留）' : '台指期近一（期交所/鉅亨/玩股網WTXP&）＋TWSE MIS via GitHub Actions', stocks: {}, errors: [] };
 
 try {
-  if (session === 'night') throw new Error('night session: TWSE closed, day values preserved below');
+  if (session === 'night'||session==='premarket') throw new Error('night/premarket: TWSE closed, day values preserved below');
   const j = await getJSON(`https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=${ex.join('|')}&json=1&delay=0`);
   for (const m of j.msgArray || []) {
     if (!m.c) continue;
@@ -158,12 +159,12 @@ async function fetchCnyesTxf() {
   if(!q||!(num(q['6'])>10000)) throw new Error('Cnyes TXF no price');
   const epoch=num(q['200007']); const dataTime=epoch?new Date(epoch*1000).toISOString():now.toISOString();
   const tpT=new Date(dataTime).toLocaleTimeString('en-GB',{timeZone:'Asia/Taipei',hour12:false});
-  return {name:'台指期近一',code:'TXF',contract:'TXF',dispName:'鉅亨網台指期近一',price:num(q['6']),prev:num(q['21']),chg:num(q['56']),chgPoints:num(q['11']),open:num(q['19']),high:num(q['12']),low:num(q['13']),volume:num(q['800001']),time:tpT,date:tp.toLocaleDateString('en-CA').replaceAll('-',''),dataTime,fetchedAt:now.toISOString(),session,source:'鉅亨網台指期近一公開報價（Refinitiv）'+(session==='night'?'（夜盤）':''),sourceUrl:url};
+  return {name:'台指期近一',code:'TXF',contract:'TXF',dispName:'鉅亨網台指期近一',price:num(q['6']),prev:num(q['21']),chg:num(q['56']),chgPoints:num(q['11']),open:num(q['19']),high:num(q['12']),low:num(q['13']),volume:num(q['800001']),time:tpT,date:tp.toLocaleDateString('en-CA').replaceAll('-',''),dataTime,fetchedAt:now.toISOString(),session,source:'鉅亨網台指期近一公開報價（Refinitiv）'+(session==='night'?'（夜盤）':session==='premarket'?'（夜盤收盤）':''),sourceUrl:url};
 }
 
 // Sources (穆穆 2026-12-22 改台指期近一): night Cnyes -> WantGoo WTXP& -> TAIFEX MIS -> daily fallback.
 // Day TAIFEX MIS -> Cnyes -> WantGoo WTXP& -> daily. Public no-login only.
-const chain = session==='night' ? [[fetchCnyesTxf,'Cnyes TXF'],[fetchWantGooTxf,'WantGoo WTXP&'],[fetchTaifexMisTxf,'TAIFEX MIS TXF'],[fetchTaifexDailyTxf,'TAIFEX daily TXF fallback']]
+const chain = (session==='night'||session==='premarket') ? [[fetchCnyesTxf,'Cnyes TXF'],[fetchWantGooTxf,'WantGoo WTXP&'],[fetchTaifexMisTxf,'TAIFEX MIS TXF'],[fetchTaifexDailyTxf,'TAIFEX daily TXF fallback']]
   : [[fetchTaifexMisTxf,'TAIFEX MIS TXF'],[fetchCnyesTxf,'Cnyes TXF'],[fetchWantGooTxf,'WantGoo WTXP&'],[fetchTaifexDailyTxf,'TAIFEX daily TXF fallback']];
 for (const [fn,label] of chain) { try { out.futures=await fn(); break; } catch(e){ out.errors.push(label+': '+String(e.message).slice(0,160)); } }
 if (out.futures?.source) out.source = out.futures.source + ' via GitHub Actions' + (session === 'night' ? '（個股/加權=日盤收盤保留）' : '');
@@ -177,7 +178,7 @@ try { if (existsSync(new URL('../intraday.json', import.meta.url))) {
 } } catch {}
 // Night basis must use today's spot close, not a pre-close intraday index snapshot
 // (2026-12-22: Actions stopped 13:15, preserved index 38,833.91 made basis -455 vs true close 38,667.49).
-if (session === 'night') {
+if (session === 'night'||session==='premarket') {
   try {
     const daily = JSON.parse(readFileSync(new URL('../data.json', import.meta.url), 'utf8'));
     const today = tp.toLocaleDateString('en-CA');
