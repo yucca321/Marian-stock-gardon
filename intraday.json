@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T11:39:37.055Z",
+ "updatedAt": "2026-12-25T14:26:02.207Z",
  "timezone": "Asia/Taipei",
  "session": "night",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤） via GitHub Actions（個股/加權=日盤收盤保留）",
@@ -451,7 +451,7 @@
   "time": "04:59:53",
   "date": "20261225",
   "dataTime": "2026-12-24T20:59:53.000Z",
-  "fetchedAt": "2026-12-25T11:39:37.055Z",
+  "fetchedAt": "2026-12-25T14:26:02.207Z",
   "session": "night",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -467,7 +467,7 @@
    "chg": 0.44,
    "time": "2026-12-24T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-25T11:39:37.564Z",
+  "updatedAt": "2026-12-25T14:26:02.777Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -481,9 +481,9 @@
   "volume": null,
   "time": "13:33:00"
  },
- "indexStale": "2026-12-25T04:19:29.384Z",
+ "indexStale": "2026-12-25T11:39:37.055Z",
  "heartbeat": {
-  "ranAt": "2026-12-25T11:39:37.572Z",
+  "ranAt": "2026-12-25T14:26:02.783Z",
   "session": "night",
   "futuresTime": "2026-12-24T20:59:53.000Z",
   "errors": 0
