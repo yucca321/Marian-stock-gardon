@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T13:33:14.481Z",
+ "updatedAt": "2026-12-28T17:24:35.061Z",
  "timezone": "Asia/Taipei",
  "session": "night",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤） via GitHub Actions（個股/加權=日盤收盤保留）",
@@ -440,18 +440,18 @@
   "code": "TXF",
   "contract": "TXF",
   "dispName": "鉅亨網台指期近一",
-  "price": 37867,
+  "price": 38306,
   "prev": 37983,
-  "chg": -0.31,
-  "chgPoints": -116,
+  "chg": 0.85,
+  "chgPoints": 323,
   "open": 38038,
-  "high": 38053,
+  "high": 38355,
   "low": 37490,
-  "volume": 10627,
-  "time": "21:32:12",
-  "date": "20261228",
-  "dataTime": "2026-12-28T13:32:12.000Z",
-  "fetchedAt": "2026-12-28T13:33:14.481Z",
+  "volume": 26389,
+  "time": "01:24:15",
+  "date": "20261229",
+  "dataTime": "2026-12-28T17:24:15.000Z",
+  "fetchedAt": "2026-12-28T17:24:35.061Z",
   "session": "night",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -467,7 +467,7 @@
    "chg": -2.046,
    "time": "2026-12-28T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-28T13:33:14.949Z",
+  "updatedAt": "2026-12-28T17:24:35.583Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -482,11 +482,12 @@
   "time": "13:30:00",
   "date": "20261228"
  },
+ "indexStale": "2026-12-28T13:33:14.481Z",
  "heartbeat": {
-  "ranAt": "2026-12-28T13:33:14.955Z",
+  "ranAt": "2026-12-28T17:24:35.595Z",
   "session": "night",
-  "futuresTime": "2026-12-28T13:32:12.000Z",
+  "futuresTime": "2026-12-28T17:24:15.000Z",
   "errors": 0
  },
- "basis": -139
+ "basis": 300
 }
