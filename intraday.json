@@ -1,8 +1,8 @@
 {
- "updatedAt": "2026-12-28T04:25:19.618Z",
+ "updatedAt": "2026-12-28T13:33:14.481Z",
  "timezone": "Asia/Taipei",
- "session": "day",
- "source": "期交所 MIS 一般交易台指期近一 TXF via GitHub Actions",
+ "session": "night",
+ "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤） via GitHub Actions（個股/加權=日盤收盤保留）",
  "stocks": {
   "1216": {
    "name": "統一",
@@ -434,61 +434,59 @@
    "time": "13:30:00"
   }
  },
- "errors": [
-  "TWSE MIS: The operation was aborted due to timeout"
- ],
+ "errors": [],
  "futures": {
   "name": "台指期近一",
   "code": "TXF",
-  "contract": "TXFA7-F",
-  "dispName": "臺指期017",
-  "price": 38053,
-  "prev": 38287,
-  "chg": -0.61,
-  "chgPoints": -234,
-  "open": 37966,
-  "high": 38500,
-  "low": 37309,
-  "volume": 45926,
-  "time": "12:26:01",
+  "contract": "TXF",
+  "dispName": "鉅亨網台指期近一",
+  "price": 37867,
+  "prev": 37983,
+  "chg": -0.31,
+  "chgPoints": -116,
+  "open": 38038,
+  "high": 38053,
+  "low": 37490,
+  "volume": 10627,
+  "time": "21:32:12",
   "date": "20261228",
-  "dataTime": "2026-12-28T04:26:01.000Z",
-  "fetchedAt": "2026-12-28T04:25:19.618Z",
-  "session": "day",
-  "source": "期交所 MIS 一般交易台指期近一 TXF",
-  "sourceUrl": "https://mis.taifex.com.tw/futures/"
+  "dataTime": "2026-12-28T13:32:12.000Z",
+  "fetchedAt": "2026-12-28T13:33:14.481Z",
+  "session": "night",
+  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤）",
+  "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
  },
  "asia": {
   "N225": {
-   "close": 60098.67,
-   "chg": -0.243,
-   "time": "2026-12-28T04:11:00.000Z"
+   "close": 59947.27,
+   "chg": -0.494,
+   "time": "2026-12-28T06:45:03.000Z"
   },
   "KS11": {
-   "close": 5185.8,
-   "chg": -1.156,
-   "time": "2026-12-28T04:06:00.000Z"
+   "close": 5139.09,
+   "chg": -2.046,
+   "time": "2026-12-28T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-28T04:26:03.255Z",
+  "updatedAt": "2026-12-28T13:33:14.949Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
   "name": "發行量加權股價指數",
-  "price": 38040.02,
-  "prev": 37271.13,
-  "chg": 2.06,
-  "open": 37460.48,
-  "high": 38215.63,
-  "low": 37460.48,
+  "price": 38005.75,
+  "prev": 38040.02,
+  "chg": -0.09,
+  "open": null,
+  "high": 38220.84,
+  "low": 37208.29,
   "volume": null,
-  "time": "13:33:00"
+  "time": "13:30:00",
+  "date": "20261228"
  },
- "indexStale": "2026-12-25T19:59:10.249Z",
  "heartbeat": {
-  "ranAt": "2026-12-28T04:26:03.255Z",
-  "session": "day",
-  "futuresTime": "2026-12-28T04:26:01.000Z",
-  "errors": 1
+  "ranAt": "2026-12-28T13:33:14.955Z",
+  "session": "night",
+  "futuresTime": "2026-12-28T13:32:12.000Z",
+  "errors": 0
  },
- "basis": 13
+ "basis": -139
 }
