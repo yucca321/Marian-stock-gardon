@@ -1,8 +1,8 @@
 {
- "updatedAt": "2026-12-29T05:41:13.460Z",
+ "updatedAt": "2026-12-29T13:58:59.024Z",
  "timezone": "Asia/Taipei",
- "session": "day",
- "source": "期交所 MIS 一般交易台指期近一 TXF via GitHub Actions",
+ "session": "night",
+ "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤） via GitHub Actions（個股/加權=日盤收盤保留）",
  "stocks": {
   "1216": {
    "name": "統一",
@@ -435,68 +435,58 @@
   }
  },
  "errors": [],
- "index": {
-  "name": "發行量加權股價指數",
-  "price": 38774.44,
-  "prev": 37870.34,
-  "chg": 2.39,
-  "open": 38230.33,
-  "high": 38928.34,
-  "low": 38116.57,
-  "volume": null,
-  "time": "13:33:00"
- },
- "otcIndex": {
-  "name": "櫃買指數",
-  "price": 300.75,
-  "prev": 288.87,
-  "chg": 4.11,
-  "open": 289.79,
-  "high": 301.39,
-  "low": 289.79,
-  "volume": null,
-  "time": "13:33:00"
- },
  "futures": {
   "name": "台指期近一",
   "code": "TXF",
-  "contract": "TXFA7-F",
-  "dispName": "臺指期017",
-  "price": 39106,
-  "prev": 37983,
-  "chg": 2.96,
-  "chgPoints": 1123,
-  "open": 38720,
-  "high": 39279,
-  "low": 38301,
-  "volume": 46510,
-  "time": "13:41:20",
+  "contract": "TXF",
+  "dispName": "鉅亨網台指期近一",
+  "price": 38907,
+  "prev": 39079,
+  "chg": -0.44,
+  "chgPoints": -172,
+  "open": 39079,
+  "high": 39303,
+  "low": 38808,
+  "volume": 10916,
+  "time": "21:58:35",
   "date": "20261229",
-  "dataTime": "2026-12-29T05:41:20.000Z",
-  "fetchedAt": "2026-12-29T05:41:13.460Z",
-  "session": "day",
-  "source": "期交所 MIS 一般交易台指期近一 TXF",
-  "sourceUrl": "https://mis.taifex.com.tw/futures/"
+  "dataTime": "2026-12-29T13:58:35.000Z",
+  "fetchedAt": "2026-12-29T13:58:59.024Z",
+  "session": "night",
+  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤）",
+  "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
  },
  "asia": {
   "N225": {
-   "close": 60534.08,
-   "chg": 0.979,
-   "time": "2026-12-29T05:26:15.000Z"
+   "close": 60755.81,
+   "chg": 1.349,
+   "time": "2026-12-29T06:45:02.000Z"
   },
   "KS11": {
-   "close": 5233.55,
-   "chg": 1.838,
-   "time": "2026-12-29T05:21:10.000Z"
+   "close": 5238.44,
+   "chg": 1.933,
+   "time": "2026-12-29T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-29T05:41:21.130Z",
+  "updatedAt": "2026-12-29T13:58:59.386Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
+ "index": {
+  "name": "發行量加權股價指數",
+  "price": 38644.58,
+  "prev": 37870.34,
+  "chg": 2.04,
+  "open": null,
+  "high": 38928.34,
+  "low": 38116.57,
+  "volume": null,
+  "time": "13:30:00",
+  "date": "20261229"
+ },
  "heartbeat": {
-  "ranAt": "2026-12-29T05:41:21.130Z",
-  "session": "day",
-  "futuresTime": "2026-12-29T05:41:20.000Z",
+  "ranAt": "2026-12-29T13:58:59.395Z",
+  "session": "night",
+  "futuresTime": "2026-12-29T13:58:35.000Z",
   "errors": 0
  },
- "basis": 332
+ "basis": 262
 }
