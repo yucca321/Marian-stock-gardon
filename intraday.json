@@ -1,8 +1,8 @@
 {
- "updatedAt": "2026-12-28T17:24:35.061Z",
+ "updatedAt": "2026-12-29T01:10:34.085Z",
  "timezone": "Asia/Taipei",
- "session": "night",
- "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤） via GitHub Actions（個股/加權=日盤收盤保留）",
+ "session": "day",
+ "source": "期交所 MIS 一般交易台指期近一 TXF via GitHub Actions",
  "stocks": {
   "1216": {
    "name": "統一",
@@ -434,40 +434,42 @@
    "time": "13:30:00"
   }
  },
- "errors": [],
+ "errors": [
+  "TWSE MIS: The operation was aborted due to timeout"
+ ],
  "futures": {
   "name": "台指期近一",
   "code": "TXF",
-  "contract": "TXF",
-  "dispName": "鉅亨網台指期近一",
-  "price": 38306,
+  "contract": "TXFA7-F",
+  "dispName": "臺指期017",
+  "price": 38593,
   "prev": 37983,
-  "chg": 0.85,
-  "chgPoints": 323,
-  "open": 38038,
-  "high": 38355,
-  "low": 37490,
-  "volume": 26389,
-  "time": "01:24:15",
+  "chg": 1.61,
+  "chgPoints": 610,
+  "open": 38720,
+  "high": 38812,
+  "low": 38301,
+  "volume": 9101,
+  "time": "09:11:17",
   "date": "20261229",
-  "dataTime": "2026-12-28T17:24:15.000Z",
-  "fetchedAt": "2026-12-28T17:24:35.061Z",
-  "session": "night",
-  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤）",
-  "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
+  "dataTime": "2026-12-29T01:11:17.000Z",
+  "fetchedAt": "2026-12-29T01:10:34.085Z",
+  "session": "day",
+  "source": "期交所 MIS 一般交易台指期近一 TXF",
+  "sourceUrl": "https://mis.taifex.com.tw/futures/"
  },
  "asia": {
   "N225": {
-   "close": 59947.27,
-   "chg": -0.494,
-   "time": "2026-12-28T06:45:03.000Z"
+   "close": 60382.5,
+   "chg": 0.726,
+   "time": "2026-12-29T00:56:15.000Z"
   },
   "KS11": {
-   "close": 5139.09,
-   "chg": -2.046,
-   "time": "2026-12-28T11:05:40.000Z"
+   "close": 5210.15,
+   "chg": 1.383,
+   "time": "2026-12-29T00:51:10.000Z"
   },
-  "updatedAt": "2026-12-28T17:24:35.583Z",
+  "updatedAt": "2026-12-29T01:11:18.320Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -482,12 +484,12 @@
   "time": "13:30:00",
   "date": "20261228"
  },
- "indexStale": "2026-12-28T13:33:14.481Z",
+ "indexStale": "2026-12-28T17:24:35.061Z",
  "heartbeat": {
-  "ranAt": "2026-12-28T17:24:35.595Z",
-  "session": "night",
-  "futuresTime": "2026-12-28T17:24:15.000Z",
-  "errors": 0
+  "ranAt": "2026-12-29T01:11:18.320Z",
+  "session": "day",
+  "futuresTime": "2026-12-29T01:11:17.000Z",
+  "errors": 1
  },
- "basis": 300
+ "basis": 587
 }
