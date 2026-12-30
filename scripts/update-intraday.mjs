@@ -55,6 +55,53 @@ try {
     else if (price) out.stocks[m.c] = rec;
   }
 } catch (e) { if (session !== 'night' && session !== 'premarket') out.errors.push('TWSE MIS: ' + e.message); }
+// ---- 鉅亨個股批次直抓（2026-12-30 與小房間同步）：選股池全檔、只收台北今天報價 ----
+// TWSE MIS 固定名單缺檔且常空回應；Cnyes TWS:代碼:STOCK 80檔一批（上市/上櫃/ETF同格式，實測通）。
+async function fetchCnyesStocks() {
+  if (session === 'night' || session === 'premarket') return;
+  const todayTp = tp.toLocaleDateString('en-CA');
+  const syms = ['TSE:TSE01:INDEX', ...codes.map(c => `TWS:${c}:STOCK`)];
+  let got = 0;
+  for (let i = 0; i < syms.length; i += 80) {
+    const batch = syms.slice(i, i + 80);
+    const j = await getJSON('https://ws.api.cnyes.com/ws/api/v1/quote/quotes/' + batch.join(','));
+    for (const q of j.data || []) {
+      const epoch = num(q['200007']); if (!epoch) continue;
+      const dt = new Date(epoch * 1000);
+      if (dt.toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' }) !== todayTp) continue; // 只收今天，昨收不冒充盤中
+      const price = num(q['6']); if (!price) continue;
+      const rec = { name: q['200009'] || null, price, prev: num(q['21']), chg: num(q['56']),
+        open: num(q['19']), high: num(q['12']), low: num(q['13']),
+        volume: num(q['200013']) != null ? num(q['200013']) * 1000 : null,
+        time: dt.toLocaleTimeString('en-GB', { timeZone: 'Asia/Taipei', hour12: false }),
+        date: todayTp.replaceAll('-', ''), dataTime: dt.toISOString() };
+      if (String(q['0'] || '').includes('TSE01')) out.index = rec;
+      else if (q['200010']) { out.stocks[q['200010']] = rec; got++; }
+    }
+  }
+  if (!got) throw new Error('Cnyes stocks empty');
+  out.stockSource = '鉅亨個股批次報價（今天盤中）';
+}
+try { await fetchCnyesStocks(); } catch (e) { out.errors.push('Cnyes stocks: ' + String(e.message).slice(0, 120)); }
+
+// ---- 歐美期貨比較條（2026-12-30 與小房間同步）：Yahoo 公開 chart，標交易中/收盤/停住 ----
+async function fetchGlobal() {
+  const SYMS = [['ES','標普期貨','ES=F'],['NQ','那指100期貨','NQ=F'],['YM','道瓊期貨','YM=F'],['SOX','費半','^SOX'],['TSM','台積電ADR','TSM'],['DAX','德國DAX','^GDAXI'],['FTSE','英國FTSE','^FTSE'],['CAC','法國CAC40','^FCHI'],['STOXX','歐洲Stoxx50','^STOXX50E'],['DXY','美元指數','DX-Y.NYB'],['TNX','美10年債殖利率','^TNX'],['VIX','VIX','^VIX'],['BTC','比特幣','BTC-USD']];
+  const rows = await Promise.all(SYMS.map(async ([key, name, sym]) => {
+    try {
+      const j = await getJSON(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=5m&range=1d`);
+      const m = j?.chart?.result?.[0]?.meta; if (!m || m.regularMarketPrice == null) return { key, name, status: 'unverified' };
+      const t = (m.regularMarketTime || 0) * 1000, ageMin = (Date.now() - t) / 60000;
+      const per = m.currentTradingPeriod?.regular;
+      const inSession = per ? (Date.now() / 1000 >= per.start && Date.now() / 1000 <= per.end) : ageMin <= 30;
+      return { key, name, price: m.regularMarketPrice, chg: m.regularMarketChangePercent ?? null,
+        time: new Date(t).toISOString(), status: !inSession ? 'closed' : ageMin > 30 ? 'stale' : 'live' };
+    } catch (e) { return { key, name, status: 'unverified' }; }
+  }));
+  return { updatedAt: new Date().toISOString(), rows };
+}
+try { out.global = await fetchGlobal(); } catch (e) { out.errors.push('global: ' + String(e.message).slice(0, 120)); }
+
 
 
 // ---- 玩股網台指期近一 WTXP&, 穆穆 2026-12-21) ----
@@ -203,6 +250,7 @@ try { if (existsSync(new URL('../intraday.json', import.meta.url))) {
   if (prevFutOk && (!out.futures || (out.futures.fallback && prev.futures.dataTime && prev.futures.dataTime > out.futures.dataTime))) { out.futures = prev.futures; out.futuresStale = prev.futures.dataTime || prev.updatedAt; }
   if (!Object.keys(out.stocks).length && prev.stocks) out.stocks = prev.stocks;
   if (!out.asia && prev.asia?.N225 && prev.asia?.KS11) out.asia = prev.asia;
+  if (!out.global && prev.global) out.global = prev.global;
 } } catch {}
 // Night basis must use today's spot close, not a pre-close intraday index snapshot
 // (2026-12-22: Actions stopped 13:15, preserved index 38,833.91 made basis -455 vs true close 38,667.49).

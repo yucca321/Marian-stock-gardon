@@ -177,6 +177,42 @@ if(out.chipsDate&&(!out.stocksDate||out.stocksDate<out.chipsDate)){
   if(hit.size>=need)out.stocksDate=out.chipsDate;
   else out.errors.push(`MIS price overlay coverage ${hit.size}/${codes.length} <80%, stocksDate kept ${out.stocksDate}`);
  }catch(e){out.errors.push('MIS price overlay '+e.message)}}
+// 處置股/注意股官方名單（2026-12-30 與小房間同步；四來源、處置優先、期間已結束不標）
+try{
+ const reg={};const today8=ymd(new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'})));
+ const put=(code,v)=>{if(!/^\d{4}$/.test(code||''))return;const old=reg[code];if(!old||(v.kind==='disposition'&&old.kind!=='disposition'))reg[code]=v};
+ const pun=await get('https://openapi.twse.com.tw/v1/announcement/punish');
+ if(Array.isArray(pun))for(const r of pun){const per=String(r.DispositionPeriod||'');const m=per.match(/(\d{3})\/(\d{2})\/(\d{2})[～~](\d{3})\/(\d{2})\/(\d{2})/);
+  const end=m?String(+m[4]+1911)+m[5]+m[6]:null;if(end&&end<today8)continue;
+  const iv=String(r.Detail||'').match(/每[一二三四五六七八九十\d]+分鐘/);
+  put(r.Code,{kind:'disposition',label:'⛔ 處置股',period:per,interval:iv?iv[0]+'撮合':(r.DispositionMeasures||''),reason:r.ReasonsOfDisposition||'',date:normDate(r.Date)})}
+ const tpDis=await get('https://www.tpex.org.tw/openapi/v1/tpex_disposal_information');
+ if(Array.isArray(tpDis))for(const r of tpDis){const code=r.SecuritiesCompanyCode||r.Code;const perParts=String(r.DispositionPeriod||'').split('~');const end=normDate(perParts[1]||r.DispositionPeriodEnd||'');
+  if(end&&end<today8)continue;const old=reg[code];
+  const v={kind:'disposition',label:'⛔ 處置股',period:String(r.DispositionPeriod||'').replace('~','～'),interval:'約每2分鐘撮合',reason:r.DispositionReasons||r.ReasonsOfDisposition||'',date:normDate(r.Date)};
+  if(!old||(old.kind==='disposition'&&String(v.period)>String(old.period)))put(code,v)}
+ const end8=ymd(new Date()),startD=new Date();startD.setDate(startD.getDate()-10);const start8=ymd(startD);
+ const notice=await get(`https://www.twse.com.tw/rwd/zh/announcement/notice?response=json&startDate=${start8}&endDate=${end8}`);
+ if(notice?.data?.length){const latest=notice.data.map(r=>normDate(r[5])).filter(Boolean).sort().at(-1);
+  for(const r of notice.data){if(normDate(r[5])!==latest)continue;put(r[1],{kind:'attention',label:'⚠ 注意股',date:latest,reason:String(r[4]||'').replace(/<[^>]+>/g,'').slice(0,120)})}}
+ const tpWarn=await get('https://www.tpex.org.tw/openapi/v1/tpex_trading_warning_information');
+ if(Array.isArray(tpWarn)&&tpWarn.length){const latest=tpWarn.map(r=>normDate(r.Date)).filter(Boolean).sort().at(-1);
+  for(const r of tpWarn){if(normDate(r.Date)!==latest)continue;put(r.SecuritiesCompanyCode||r.Code,{kind:'attention',label:'⚠ 注意股',date:latest,reason:String(r.TradingInformation||r.Reason||'').replace(/<[^>]+>/g,'').slice(0,120)})}}
+ out.regulation={updatedAt:new Date().toISOString(),map:reg};
+ console.log('regulation',Object.keys(reg).length);
+}catch(e){out.errors.push('regulation '+e.message)}
+// 歐美期貨比較條（盤後備援；盤中由 intraday.json 每5分鐘更新）
+try{
+ const SYMS=[['ES','標普期貨','ES=F'],['NQ','那指100期貨','NQ=F'],['YM','道瓊期貨','YM=F'],['SOX','費半','^SOX'],['TSM','台積電ADR','TSM'],['DAX','德國DAX','^GDAXI'],['FTSE','英國FTSE','^FTSE'],['CAC','法國CAC40','^FCHI'],['STOXX','歐洲Stoxx50','^STOXX50E'],['DXY','美元指數','DX-Y.NYB'],['TNX','美10年債殖利率','^TNX'],['VIX','VIX','^VIX'],['BTC','比特幣','BTC-USD']];
+ const rows=await Promise.all(SYMS.map(async([key,name,sym])=>{
+  const j=await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=5m&range=1d`);
+  const m=j?.chart?.result?.[0]?.meta;if(!m||m.regularMarketPrice==null)return{key,name,status:'unverified'};
+  const t=(m.regularMarketTime||0)*1000,ageMin=(Date.now()-t)/60000,per=m.currentTradingPeriod?.regular;
+  const inSession=per?(Date.now()/1000>=per.start&&Date.now()/1000<=per.end):ageMin<=30;
+  return{key,name,price:m.regularMarketPrice,chg:m.regularMarketChangePercent??null,time:new Date(t).toISOString(),status:!inSession?'closed':ageMin>30?'stale':'live'}}));
+ out.global={updatedAt:new Date().toISOString(),rows};
+}catch(e){out.errors.push('global '+e.message)}
+
 // Pre-write monotonic guard: a regressed/failed fetch must never overwrite a newer data.json.
 let old=null,retained=false;try{old=JSON.parse(await readFile(new URL('../data.json',import.meta.url),'utf8'))}catch(e){}
 if(old){
@@ -185,6 +221,8 @@ if(old){
  if(!(out.asia.N225&&out.asia.KS11)&&old.asia?.N225&&old.asia?.KS11)out.asia=old.asia;
  if(!out.crypto.BTC&&old.crypto)out.crypto=old.crypto;
  if(!out.tofu?.pairs?.length&&old.tofu?.pairs?.length)out.tofu=old.tofu;
+ if(!out.regulation&&old.regulation)out.regulation=old.regulation;
+ if(!out.global&&old.global)out.global=old.global;
  const oldChips=Object.keys(old.chips||{}).length,newChips=Object.keys(out.chips||{}).length;
  const oldChipsDate=normDate(old.chipsDate),newChipsDate=normDate(out.chipsDate);
  if(oldChips&&(!newChips||(oldChipsDate&&(!newChipsDate||newChipsDate<oldChipsDate))||newChips<oldChips*0.5)){

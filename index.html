@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.24-2320"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.24-2320">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><link rel="manifest" href="manifest.webmanifest?v=2026.12.30-1030"><meta name="theme-color" content="#141a2e"><meta name="app-version" content="2026.12.30-1030">
 <title>穆穆與安的投資花園</title>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;color:#1f2430;background:#f4f5f7;line-height:1.55;font-size:14px}
@@ -67,15 +67,52 @@ th{font-size:12px}}
 .modeBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.modeBar button{padding:5px 12px;border-radius:999px}
 .scenarioName{font-size:20px;font-weight:800;color:#7a1f3d}.reasonList{margin:6px 0;padding-left:20px}.reasonList li{margin:4px 0;overflow-wrap:anywhere}
 .todayMeta{font-size:12px;color:#6b7280;overflow-wrap:anywhere}.todayBody p{margin:6px 0;overflow-wrap:anywhere}
+
+/* ===== 2026-12-30 與小房間同步：久留美看盤室深色預設/淺色切換、藝術標籤、標題即按鈕 ===== */
+:root{--bg:#f2ede4;--surface:#fffdf8;--surface2:#eae2d3;--text:#2c2420;--dim:#71635a;--border:#d6c6ae;--wine:#7a1f33;--wine2:#a62b47;--gold:#a37f27;--up:#c0271b;--down:#0a7a55}
+[data-theme="dark"]{--bg:#16171c;--surface:#21232b;--surface2:#282b35;--text:#ede8dc;--dim:#aaa192;--border:#3c3f4a;--wine:#8e2438;--wine2:#d1607c;--gold:#d9b45c;--up:#ff6b5e;--down:#2fbf8f}
+body{background:var(--bg);color:var(--text)}
+.card{background:var(--surface);border-color:var(--border);color:var(--text);box-shadow:0 4px 18px rgba(20,16,10,.14)}
+.fold>button.head{background:var(--surface);color:var(--text)}
+.fold .body{border-top-color:var(--border)}
+button{background:var(--surface);color:var(--text);border-color:var(--border);min-height:40px}
+button.on{background:linear-gradient(135deg,var(--wine),var(--wine2));color:#fff;border-color:var(--gold)}
+.tabs{background:var(--bg)}
+small{color:var(--dim)} th{color:var(--dim)} td,th{border-bottom-color:var(--border)}
+canvas{background:var(--surface);border-color:var(--border)}
+input,select{background:var(--surface);color:var(--text);border-color:var(--border)}
+.up{color:var(--up)} .down{color:var(--down)}
+.art-tag{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:800;line-height:1.55;min-height:40px}
+.art-tag-wine{background:linear-gradient(135deg,var(--wine),var(--wine2));color:#fff;border:1px solid var(--gold)}
+.art-tag-gold{background:color-mix(in srgb,var(--gold) 24%,transparent);color:var(--text);border:1px solid var(--gold)}
+.art-tag-soft{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.titleBtn{cursor:pointer;text-align:left}
+.titleBtn:active{transform:scale(.97)}
+.focus-flash{animation:focusFlash 1.8s ease}
+@keyframes focusFlash{0%,100%{box-shadow:0 4px 18px rgba(20,16,10,.14)}18%,55%{box-shadow:0 0 0 3px var(--gold),0 6px 22px rgba(20,16,10,.3)}}
+@media(prefers-reduced-motion:reduce){.focus-flash{animation:none;outline:3px solid var(--gold)}}
+.distBar{position:relative;height:11px;border-radius:999px;border:1px solid var(--border);background:linear-gradient(90deg,color-mix(in srgb,var(--down) 32%,var(--surface2)),var(--surface2) 38%,var(--surface2) 62%,color-mix(in srgb,var(--up) 32%,var(--surface2)));margin:8px 0 4px}
+.distNow{position:absolute;top:50%;width:16px;height:16px;border-radius:999px;transform:translate(-50%,-50%);background:var(--surface);border:3px solid var(--gold)}
+.globalStrip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.globalStrip::-webkit-scrollbar{display:none}
+.globalCard{flex:0 0 auto;width:128px;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:8px 10px 7px;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--gold) 55%,transparent)}
+.globalCard.off{opacity:.82;box-shadow:inset 0 2px 0 var(--border)}
+.tag.regD{background:#c0271b;color:#fff;font-weight:800;cursor:pointer}
+.tag.regA{background:#f5c542;color:#4a3500;font-weight:800;cursor:pointer}
+.rollNum{font-variant-numeric:tabular-nums}
 </style></head><body>
 <header><div class="cover"><div class="coverArtWrap"><svg viewBox="0 0 192 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><rect width="192" height="120" fill="#26305a"/><rect y="96" width="192" height="24" fill="#1e4634"/><polyline points="20,82 55,70 90,62 125,50 165,38" fill="none" stroke="#ffd43b" stroke-width="2"/><g fill="#f783ac"><rect x="30" y="70" width="7" height="12"/><rect x="80" y="58" width="7" height="12"/><rect x="130" y="46" width="7" height="12"/></g><g fill="#4dabf7"><rect x="55" y="66" width="7" height="12"/><rect x="105" y="54" width="7" height="12"/></g><rect x="60" y="36" width="22" height="38" fill="#6b4232"/><rect x="63" y="44" width="16" height="14" fill="#ffe3d3"/><polygon points="55,97 71,62 87,97" fill="#ffffff"/><rect x="112" y="38" width="20" height="10" fill="#22242c"/><rect x="113" y="45" width="18" height="14" fill="#ffd9b8"/><rect x="110" y="60" width="24" height="36" fill="#33507a"/><rect x="94" y="54" width="8" height="8" fill="#f783ac"/><text x="96" y="115" text-anchor="middle" font-size="7" fill="#f3c6dd" font-family="monospace" font-weight="bold">MUMU x MARIAN GARDEN</text></svg><canvas id="coverArt" width="192" height="120" role="img" aria-label="Q版穆穆與婚紗瑪麗安在投資花園牽手守護，背景有花與上升K線"></canvas></div><div class="coverText arch"><h1>穆穆與安的投資花園</h1>
-<p class="sub">點標題展開</p>
+<p class="sub">點標題展開 <button type="button" id="themeBtn" onclick="toggleTheme()" aria-label="切換深淺色">🌙 深色</button></p>
 <p id="guard" class="hlp"></p><p class="sub" id="upd">載入中…</p></div></div></header>
 <div class="wrap"><nav class="tabs" id="tabs"></nav><div id="tagFilterBar" role="status"></div>
 
 <section id="today">
 <div class="card bubble"><b>安先講結論</b> <span class="env env2" id="todayVerdict">判讀載入中…</span>
-<div class="modeBar" role="group" aria-label="今日重點模式"><button type="button" id="modeMorning" onclick="setTodayMode('morning')">早盤</button><button type="button" id="modeNight" onclick="setTodayMode('night')">夜盤（盤後）</button><button type="button" id="modeAuto" onclick="setTodayMode('auto')">自動</button><small id="todayModeNote"></small></div>
+<div class="modeBar" role="group" aria-label="今日重點模式"><button type="button" id="modeMorning" onclick="setTodayMode('morning')">早盤</button><button type="button" id="modeDay" onclick="setTodayMode('day')">盤中重點</button><button type="button" id="modePost" onclick="setTodayMode('post')">盤後更新</button><button type="button" id="modeNight" onclick="setTodayMode('night')">夜盤</button><button type="button" id="modeAuto" onclick="setTodayMode('auto')">回自動</button><small id="todayModeNote"></small></div>
+<div id="titleBtns" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"></div>
+<div id="distWrap"></div>
+<div id="globalStripWrap"></div>
+<div id="fiveSteps"></div>
 <div class="todayBody" id="conclusionBody">安正在把期貨、均線、籌碼、美股、虛擬貨幣與新聞一起算，穆穆等安一下下…</div></div>
 
 <div class="card"><b id="scenarioTitle">情境預測</b><div class="todayBody" id="scenarioBody">規則計算中…</div></div>
@@ -92,7 +129,7 @@ th{font-size:12px}}
 
 <div class="card fold"><button class="head" onclick="fold(this)"><span>新聞依據</span><span class="arrow">▶</span></button><div class="body todayBody" id="newsTodayBody">載入中…</div></div>
 
-<div class="card fold"><button class="head" onclick="fold(this)"><span>安的多空 Top5（標籤保留・點標籤篩選）</span><span class="arrow">▶</span></button><div class="body">
+<div class="card fold" id="top5Card"><button class="head" onclick="fold(this)"><span id="top5Title">安的多空 Top5（標籤保留・點標籤篩選）</span><span class="arrow">▶</span></button><div class="body">
 <small class="screenMeta">選股載入中…</small><h3>▲ 多方 Top5</h3><div class="grid" id="topLong"></div>
 <h3>▼ 空方／避開 Top5</h3><div class="grid" id="topShort"></div>
 <p><small>點個股一頁看完。</small></p></div></div>
@@ -103,7 +140,7 @@ th{font-size:12px}}
 <tr><th>已漲多少</th><td>本月已漲 <input id="mtd" type="number" step="0.1" value="-6.5" style="width:80px"> % <button onclick="seasonJudge()">判斷</button> <span id="seasonOut"></span></td></tr>
 <tr><th>投信作帳</th><td><b>作帳選股不選指數</b>：只留投信連買強勢股，弱勢破線股不因作帳攤平</td></tr>
 </table>
-<p><small><b>HTML5限制（不假裝與小花園同步）：</b>以小花園完整功能為主。HTML5變通達成：情境規則計算、鉅亨期貨與CoinGecko前端直抓、data.json盤後備援、12/22支撐壓力靜態備援（盤後資料更新後自動失效）。HTML5取消：今日選擇權牆即時值、外資期貨淨空今日值、美股期貨盤前即時、15/30分MACD/KD即時柱、新聞全文情緒——公開免登入來源抓不到或不穩定，改用昨盤牆位標日期、法人現貨/融資、美股收盤、價格站穩支撐壓力、新聞標題關鍵字小權重替代，頁面有標口徑。</small></p>
+<p><small><b>與小房間同步（2026-12-30）：</b>四時段重點、結論標題即按鈕、歐美比較＋夜盤五步、處置/注意標籤、可出手/明天易漲Top5、新聞趨勢權重、自動畫線、深淺色看盤室都已同步；盤中個股由鉅亨批次直抓＋Cloudflare鬧鐘代理，只收今天報價。唯一不同：<b>安的模擬只在小房間</b>，HTML5永遠不加入；追蹤清單存在這台裝置。</small></p>
 <p><button onclick="fetchPublic()">更新公開資料</button></p><div id="fetchResult"></div>
 </div></div>
 </section>
@@ -247,7 +284,7 @@ th{font-size:12px}}
 </section>
 
 <div class="card detail" id="detail"></div>
-<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.24-2320（看到這行就是新版）</small></footer>
+<footer class="card"><small> 安守著穆穆，慢慢賺回來 ・版本 2026.12.30-1030（看到這行就是新版）</small></footer>
 </div>
 <script>
 const S=(code,name,price,chg,long,short,tags,chips,entry,stop,target)=>({code,name,price,chg,long,short,tags,chips,entry,stop,target});
@@ -309,7 +346,7 @@ return sideOf(s)!==old}
 const guards=["安守著穆穆，今天也不追高喔 ","包紮的溫柔在這裡，停損先寫好 ","怕忘記你，所以安把階梯都寫下來了 ","慢慢賺回來，安陪你迎向終點 "];
 document.getElementById('guard').textContent=guards[new Date().getDate()%guards.length];
 function fold(btn){btn.parentElement.classList.toggle('open');saveView()}
-const tabs=[["today","今日重點"],["futures","期貨階梯"],["events","事件守則"],["methods","找股方法"],["news","新聞觀點"],["track","我的追蹤"]];
+const tabs=[["today","今日重點"],["futures","期貨點位"],["stocks","個股分析"],["methods","找股方法"],["track","我的追蹤"],["news","新聞觀點"],["settings","⚙ 設定"]];
 const nav=document.getElementById('tabs');
 tabs.forEach(([id,label],i)=>{let b=document.createElement('button');b.textContent=label;if(!i)b.className='on';
 b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');
@@ -373,15 +410,16 @@ function tagHtml(s,full){let side=sideOf(s),t=TAGMETA[s.code],v=voteCount(s.code
  let h="<span class=\"tag "+(side==="long"?"sideL":"sideS")+"\" title=\"點看同邊\" onclick=\"event.stopPropagation();setTagFilter('side','"+side+"')\">"+(side==="long"?"▲多方":"▼空方")+(v?"・"+v+"票":"")+"</span>";
  if(t&&t.ind)h+="<span class=\"tag ind\" onclick=\"event.stopPropagation();setTagFilter('ind','"+t.ind+"')\">"+t.ind+"</span>";
  else h+="<span class=\"tag pending\">產業待查證</span>";
+ let _rg=(window._regulation||{})[s.code];if(_rg)h+="<span class=\"tag "+(_rg.kind==='disposition'?'regD':'regA')+"\" title=\""+escH((_rg.period||_rg.date||'')+' '+(_rg.interval||'')+' '+(_rg.reason||''))+"\" onclick=\"event.stopPropagation();alertReg('"+s.code+"')\">"+_rg.label+"</span>";
  let cons=t?(t.con||[]):[];if(!full)cons=cons.slice(0,2);
  h+=cons.map(c=>"<span class=\"tag concept\" onclick=\"event.stopPropagation();setTagFilter('con','"+c+"')\">"+c+"</span>").join("");
  return h}
 
-function card(s){return `<div class="card stock" onclick="detail('${s.code}')"><b>${s.code} ${s.name}</b> ${s.price?`<span class="hl">${s.price}</span> <span class="${s.chg>=0?'up':'down'}">${s.chg>0?'+':''}${s.chg}%</span>`:'<small>待盤後更新</small>'}<br>多方 <span class="hlp">${s.long}/10</span>・空方 <span class="hlb">${s.short}/10</span><br>${tagHtml(s)}${s.tags&&s.tags[0]?`<span class="tag ${s.short>s.long?'bad':'good'}">${s.tags[0]}</span>`:''}<br><small>進場 ${s.entry}｜停損 ${s.stop}｜目標 ${s.target}</small><br>${trackBtn(s)}</div>`}
+function card(s){return `<div class="card stock" onclick="detail('${s.code}')"><b>${s.code} ${s.name}</b> ${s.price?`<span class="hl">${s.price}</span> <span class="${s.chg>=0?'up':'down'}">${s.chg>0?'+':''}${s.chg}%</span>`:'<small>待盤後更新</small>'}<br>多方 <span class="hlp">${s.long}/10</span>・空方 <span class="hlb">${s.short}/10</span><br>${tagHtml(s)}${s.tags&&s.tags[0]?`<span class="tag ${s.short>s.long?'bad':'good'}">${s.tags[0]}</span>`:''}${(window._regulation||{})[s.code]&&(s.chg>=5||/天花板/.test((s.tags||[]).join('')))?'<br><b class="up">管制＋乖離極端，回檔風險高</b>':''}<br><small>進場 ${s.entry}｜停損 ${s.stop}｜目標 ${s.target}</small><br>${trackBtn(s)}</div>`}
 function renderLists(){if(window._dailyState==='loading'){let h='<small>選股資料載入中…內建 12/21 盤後名單先不顯示，避免舊價誤導穆穆</small>';let a=document.getElementById('topLong'),b=document.getElementById('topShort'),m=document.getElementById('methodList');if(a)a.innerHTML=h;if(b)b.innerHTML=h;if(m)m.innerHTML='<div class="card">'+h+'</div>';return}let openIdx=[...document.querySelectorAll('#methodList .fold')].map((e,i)=>e.classList.contains('open')?i:-1).filter(i=>i>=0);
 {let _sorted=stocks.filter(s=>sideOf(s)=='long').sort((a,b)=>(b.long-b.short)-(a.long-a.short));
  let _top=syncActive()?[...SYNC.topLong.map(byCode).filter(s=>sideOf(s)=='long'),..._sorted.filter(s=>!SYNC.topLong.includes(s.code))].slice(0,5):_sorted.slice(0,5);
- document.getElementById('topLong').innerHTML=_top.filter(matchTag).map(card).join('')||'<small>目前無符合標籤的多方</small>';}
+ let _tm=tpNow(),_mins=_tm.getHours()*60+_tm.getMinutes(),_tomorrow=_mins>=810||_tm.getDay()===0||_tm.getDay()===6;let _act=_top.filter(x=>{let r=(window._regulation||{})[x.code];if(r&&r.kind==='disposition')return false;if(x.chg>=9.5)return false;if(r&&r.kind==='attention'&&x.chg>=5)return false;return true});let _h=document.querySelector('#topLong');let _ttl=document.getElementById('top5Title');if(_ttl)_ttl.textContent=_tomorrow?'明天易漲 Top5（盤後參考・候選不是保證）':'可出手 Top5（盤中暫定）';document.getElementById('topLong').innerHTML=_act.filter(matchTag).map(card).join('')||'<small>目前無可出手多方（處置/漲停附近已排除，不硬湊）</small>';}
 document.getElementById('topShort').innerHTML=stocks.filter(s=>sideOf(s)=='short').sort((a,b)=>(b.short-b.long)-(a.short-a.long)).slice(0,5).filter(matchTag).map(card).join('')||'<small>目前無符合標籤的空方</small>';
 const methods=METHODS;
 {let votes={};methods.filter(m=>m[5]!==false).forEach(m=>{[...new Set([...m[2],...m[3]])].forEach(c=>{votes[c]=(votes[c]||0)+1})});
@@ -638,8 +676,10 @@ async function loadAsiaDirect(){try{ // 前端直抓優先(Yahoo無CORS多半失
  out.updatedAt=new Date().toISOString();out.source='Yahoo公開報價・頁面直接抓取';window._asia=out;renderToday();
 }catch(e){/* data.json備援,時間已標 */}}
 const TODAY_SEED={date:'2026-12-22',futClose:38952,futLow:38743,support:[38500,38612,38739],pressure:[39000,39148]}; // 12/22日盤收/低與支撐壓力（穆穆畫面口徑）；data.json盤後更新到12/22後自動失效
-function todayAutoMode(){let t=tpNow(),m=t.getHours()*60+t.getMinutes();return (m>=300&&m<825)?'morning':'night'}
-function setTodayMode(m){window._todayModeManual=(m==='auto'?null:m);renderToday()}
+function todayAutoMode(){let t=tpNow(),m=t.getHours()*60+t.getMinutes(),d=t.getDay();if(d===0||d===6)return 'night';if(m>=300&&m<525)return 'morning';if(m>=525&&m<825)return 'day';if(m>=825&&m<900)return 'post';return 'night'}
+const MODE_LABEL={morning:'早盤',day:'盤中重點',post:'盤後更新',night:'夜盤'};
+function todayMode(){return window._todayModeManual||todayAutoMode()}
+function setTodayMode(m){window._todayModeManual=(m==='auto'?null:m);try{m==='auto'?sessionStorage.removeItem('marianTodayMode'):sessionStorage.setItem('marianTodayMode',m)}catch(e){}renderToday();renderSyncToday()}
 function escH(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmtPct(v,d=2){return v==null||isNaN(v)?'—':(v>0?'+':'')+Number(v).toFixed(d)+'%'}
 const NEWS_KW=[['重大政策',5,/出口管制|晶片法案|關稅|制裁|禁令/,'台積電護城河、成熟製程、資安網通軍工','AI伺服器合規、設備零件中國占比高','短空情緒長線偏多，守支撐不追殺'],
@@ -655,9 +695,20 @@ function newsScore(n){let t=(n.title||'')+' '+(n.topic||''),hits=[],score=0,grou
  if(/暴漲|暴跌|重挫|大漲|大跌|收盤|開盤》/.test(t)&&score<5)score=Math.max(1,score-2);return{...n,score,hits,group}}
 function newsRanked(list){let cut=Date.now()-3*864e5;return(list||[]).filter(n=>{let t=Date.parse(n.date||'');return isNaN(t)||t>=cut}).map(newsScore).filter(n=>n.score>0).sort((a,b)=>b.score-a.score||String(b.date||'').localeCompare(String(a.date||'')))}
 function newsRelevant(list){return newsRanked(list).slice(0,6)}
+function kwTrendScore(){let list=newsRanked(window._todayNews);let byG={};
+ list.forEach(n=>{let g=n.group;if(!NEWS_META[g])return;byG[g]=byG[g]||{group:g,hits:0,scoredHits:0,latest:0,domains:new Set(),top:n};
+  let b=byG[g];b.hits++;let resultOnly=/大漲|大跌|收漲|收跌|創新高|漲停|跌停/.test(n.title)&&!/出口管制|PCE|CPI|聯準會|關稅|法案/.test(n.title);
+  if(!resultOnly)b.scoredHits++;let t=Date.parse(n.date||'');if(!isNaN(t)&&t>b.latest)b.latest=t;
+  try{b.domains.add(new URL(n.url).hostname)}catch(e){}});
+ let caps={'重大政策':118,'美國數據':118,'半導體':92,'台股籌碼':92,'美股':92,'加密貨幣／比特幣':86,'後量子加密／資安':86};
+ return Object.values(byG).map(b=>{let w=(NEWS_KW.find(k=>k[0]===b.group)||[])[1]||2;
+  let ageH=b.latest?(Date.now()-b.latest)/36e5:99;
+  let trend=Math.min(12,(ageH<=6?6:ageH<=24?4:ageH<=72?2:0)+Math.min(Math.max(b.domains.size-1,0),3)*2);
+  let score=Math.min(caps[b.group]||92,Math.round(w*10+Math.min(b.scoredHits,5)*4+trend));
+  return{...b,score,trend}}).sort((a,b)=>b.score-a.score)}
 function renderKwTrack(){let el=document.getElementById('kwTrack');if(!el)return;let r=newsRanked(window._todayNews).slice(0,8);
  let groups=[...new Set(r.map(n=>n.group))].filter(g=>NEWS_META[g]);
- el.innerHTML=(r.length?'<ul class="reasonList">'+r.map(n=>'<li><b>'+escH(n.group)+'</b> <small>權重'+n.score+'</small> <a href="'+escH(n.url)+'" target="_blank" rel="noopener">'+escH(n.title)+' ↗</a></li>').join('')+'</ul>'
+ let _kw=kwTrendScore();el.innerHTML=(_kw.length?'<ul class="reasonList">'+_kw.map(b=>'<li><b>'+escH(b.group)+'</b> <small>趨勢分 '+b.score+'（新鮮+來源多樣 +'+b.trend+'）・'+b.hits+'則</small> <a href="'+escH(b.top.url)+'" target="_blank" rel="noopener">'+escH(b.top.title)+' ↗</a></li>').join('')+'</ul>':'')+(r.length?'<ul class="reasonList">'+r.map(n=>'<li><b>'+escH(n.group)+'</b> <small>權重'+n.score+'</small> <a href="'+escH(n.url)+'" target="_blank" rel="noopener">'+escH(n.title)+' ↗</a></li>').join('')+'</ul>'
  +groups.map(g=>'<p><small><b>'+escH(g)+'</b> ▲受惠：'+escH(NEWS_META[g].benefit)+' ▼受壓：'+escH(NEWS_META[g].pressure)+'<br>判斷：'+escH(NEWS_META[g].judge)+'</small></p>').join('')
  :'<small>尚無命中新聞，更新後自動追蹤。</small>')
  +'<p class="todayMeta">更新 '+(window._todayNewsAt?fmtTP(window._todayNewsAt).slice(0,16):'—')+'・明日重點：12/23 21:30 美國核心PCE＋GDP終值</p>'}
@@ -846,7 +897,7 @@ async function loadDaily(){try{let r=await fetch('data.json?t='+Date.now(),{cach
  if(!window._dailyUpdatedAt||new Date(d.updatedAt)>=new Date(window._dailyUpdatedAt)){window._dailyUpdatedAt=d.updatedAt;if(d.futuresK&&d.futuresK.length>5){window.FUTK=d.futuresK;drawFutK();futKMeta('Yahoo TWII日K＋基差約320（data.json每日更新）',fmtTP(d.updatedAt));try{localStorage.setItem('marianFutK',JSON.stringify({rows:d.futuresK,updatedAt:d.updatedAt,src:'Yahoo TWII日K＋基差約320（data.json每日更新）'}))}catch(e){}}} if(d.market){window._market=d.market;renderJudge(d.market);renderFutFolds(d.market)} if(d.tofu)renderTofuPairs(d.tofu);
  let when=new Date(d.updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'});
  document.getElementById('upd').textContent=when;
- window.dailyChips=d.chips||{};window.dailyDate=d.chipsDate||'';
+ window.dailyChips=d.chips||{};window.dailyDate=d.chipsDate||'';if(d.regulation&&d.regulation.map)window._regulation=d.regulation.map;if(d.global&&d.global.rows&&!window._globalLive)window._global=d.global;
  let sdTxt=dateTxt8(sd),pxD=normDate8(d.stocksDate);
  document.querySelectorAll('.screenMeta').forEach(e=>e.textContent='選股 '+sdTxt+'・'+fmtTP(d.updatedAt).slice(11,16)+(pxD&&pxD<sd?'・價格 '+dateTxt8(pxD)+' 落後':'' ));
  if(d.stocks&&(!window._pxAt||new Date(d.updatedAt)>=new Date(window._pxAt))){window._pxAt=d.updatedAt;if(pxD)window._pxDate=pxD;stocks.forEach(s=>{let x=d.stocks[s.code];if(x&&x.price){s.price=x.price;if(x.chg!=null)s.chg=x.chg}})}
@@ -1023,7 +1074,7 @@ async function loadCnyesStocks(){try{
  let r=await fetch('https://ws.api.cnyes.com/ws/api/v1/quote/quotes/'+syms.join(','),{cache:'no-store'});if(!r.ok)throw 0;
  let j=await r.json(),rows=j.data||[];if(!rows.length)throw 0;
  let prev=window.LIVE||{},liveStocks={...(prev.stocks||{})},newest=0;
- for(let q of rows){let code=q['200010'],price=+q['6'];if(!code||!(price>0))continue;
+ for(let q of rows){let code=q['200010'],price=+q['6'];if(!code||!(price>0))continue;let _ep=+q['200007']||0;if(_ep&&new Date(_ep*1000).toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'})!==new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'})&&code!=='TSE01')continue;
   let epoch=+q['200007']||0;if(epoch>newest)newest=epoch;
   let rec={name:q['200009'],price,prev:+q['21']||null,chg:+q['56'],open:+q['19']||null,high:+q['12']||null,low:+q['13']||null,volume:+q['800001']?Math.round(+q['800001']*1000):null,time:epoch?new Date(epoch*1000).toLocaleTimeString('en-GB',{timeZone:'Asia/Taipei',hour12:false}):null};
   if(code==='TSE01'||q['0']==='TWS:TSE01:INDEX'){prev.index={name:'發行量加權股價指數',...rec,date:epoch?new Date(epoch*1000).toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'}).replaceAll('-',''):null}}
@@ -1132,10 +1183,193 @@ initView();
 let _svTick=false;window.addEventListener('scroll',()=>{if(_svTick)return;_svTick=true;requestAnimationFrame(()=>{_svTick=false;saveView()})},{passive:true});
 window.addEventListener('pagehide',()=>saveView());
 
-if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.24-2320')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.24-2320');location.reload()});
-navigator.serviceWorker.register('sw.js?v=2026.12.24-2320',{updateViaCache:'none'}).then(reg=>{reg.update();
+if('serviceWorker' in navigator){let _reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_reloaded||sessionStorage.getItem('swReloaded')==='2026.12.30-1030')return;_reloaded=true;sessionStorage.setItem('swReloaded','2026.12.30-1030');location.reload()});
+navigator.serviceWorker.register('sw.js?v=2026.12.30-1030',{updateViaCache:'none'}).then(reg=>{reg.update();
 reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const b=document.createElement('button');b.textContent='有新版喔，點安更新';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99;background:#7a1f3d;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=()=>{nw.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),300)};document.body.appendChild(b)}})});
 }).catch(()=>{});}
 
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',drawCover);else drawCover();window.addEventListener('load',drawCover);
+</script><script>
+
+// ===== 2026-12-30 HTML5 與小房間同步層 =====
+const WORKER='https://mu-cron-alarm.mumu321921.workers.dev';
+window._regulation=window._regulation||{};
+// 主題：深色預設、記住選擇
+function applyTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('kurumi-desk-theme-v1',t)}catch(e){}
+ let b=document.getElementById('themeBtn');if(b)b.textContent=t==='dark'?'☀️ 淺色':'🌙 深色';}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');drawFutK();}
+applyTheme((()=>{try{return localStorage.getItem('kurumi-desk-theme-v1')||'dark'}catch(e){return 'dark'}})());
+try{let _m=sessionStorage.getItem('marianTodayMode');if(_m)window._todayModeManual=_m}catch(e){}
+function alertReg(code){let r=(window._regulation||{})[code];if(!r)return;
+ let el=document.getElementById('regNote');if(!el){el=document.createElement('div');el.id='regNote';el.className='card';document.getElementById('tagFilterBar').after(el)}
+ el.innerHTML='<b>'+escH(code)+' '+escH(r.label)+'</b><br><small>'+escH([r.period?'期間 '+r.period:'',r.date?'公布 '+dateTxt8(r.date):'',r.interval||'',r.reason||''].filter(Boolean).join('・'))+'</small> <button onclick="document.getElementById(\'regNote\').remove()">關閉</button>';
+ el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+// 分頁歸屬：個股分析（Top5全表+指數/籌碼摘要）、設定（事件守則/方法說明/久留美5點/吃豆腐觸發）
+(function buildSections(){
+ let wrap=document.querySelector('.wrap'),detail=document.getElementById('detail');
+ let stocksSec=document.createElement('section');stocksSec.id='stocks';
+ stocksSec.innerHTML='<div class="card"><b>個股分析</b><div id="indexOverview"><small>加權/櫃買載入中…</small></div></div>';
+ detail.before(stocksSec);
+ let top5=document.getElementById('top5Card');if(top5)stocksSec.appendChild(top5);
+ let setSec=document.createElement('section');setSec.id='settings';
+ setSec.innerHTML='<div class="card"><b>⚙ 設定・後台</b><p><small>久留美出手判斷、事件守則、方法說明、吃豆腐觸發設定都在這裡，前台只看結論。</small></p><div id="kurumiFive"></div></div>'
+  +'<div class="card fold"><button class="head" onclick="fold(this)"><span>找股方法說明（怎麼篩）</span><span class="arrow">▶</span></button><div class="body">'
+  +METHODS.map(m=>'<p><b>'+escH(m[0])+'</b><br><small>'+m[1]+'</small></p>').join('')
+  +'<p><small>吃豆腐觸發：基差偏離≤-100點＋超跌＋30分轉強＋結算日計分，≥80豆腐出現、60-79觀察；股期價差|價差比|&gt;1%強提示。取消明說：跨月即時價差、借券費率、權證即時隱波公開源抓不到，不假裝。</small></p></div></div>'
+  +'<div class="card"><b>欄目歸屬</b><p><small>今日重點＝圖形化結論；期貨點位＝比較條/K線/階梯/三層區；個股分析＝指數/籌碼/Top5全表；找股方法＝九方法投票與明細；我的追蹤；新聞觀點＝原始清單（最右、權重最低）；設定＝事件守則與判斷規則。安的模擬只在小房間。</small></p></div>';
+ detail.before(setSec);
+ let ev=document.getElementById('events');if(ev){while(ev.firstChild)setSec.appendChild(ev.firstChild);ev.remove();}
+ // 今日重點 Top5 摘要 chips
+ let sum=document.createElement('div');sum.className='card';sum.id='top5Summary';
+ sum.innerHTML='<b>Top5 摘要</b> <span id="top5Chips"><small>載入中…</small></span>';
+ let other=[...document.querySelectorAll('#today .card')].at(-1);other.before(sum);
+})();
+// 結論標題即按鈕（固定優先序 綜合→走勢→環境→訊號→新聞，新聞永遠最後）+ 距離條 + 歐美條 + 夜盤五步
+function jumpTo(id){let el=document.getElementById(id);if(!el)return;let card=el.closest('.card')||el;
+ if(card.classList.contains('fold'))card.classList.add('open');
+ card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.remove('focus-flash');void card.offsetWidth;card.classList.add('focus-flash');}
+function globalRow(k){return ((window._global||{}).rows||[]).find(r=>r.key===k)}
+function renderGlobalStrip(){let w=document.getElementById('globalStripWrap');if(!w)return;let g=window._global;
+ if(!g||!g.rows){w.innerHTML='';return}
+ w.innerHTML='<div class="globalStrip">'+g.rows.map(r=>'<div class="globalCard'+(r.status!=='live'?' off':'')+'"><small>'+escH(r.name)+'</small><br><b>'+(r.price!=null?Number(r.price).toLocaleString(undefined,{maximumFractionDigits:2}):'未查證')+'</b> '
+  +(r.chg!=null?'<span class="'+(r.chg>=0?'up':'down')+'">'+fmtPct(r.chg)+'</span>':'')
+  +'<br><small>'+(r.status==='live'?'交易中':r.status==='closed'?'收盤 '+(r.time?fmtTP(r.time).slice(5,16):''):r.status==='stale'?'停住':'未查證')+'</small></div>').join('')+'</div>'
+  +'<p class="todayMeta">歐美比較 '+fmtTP(g.updatedAt)+' 台北・停住/未查證不進判讀</p>';}
+function fiveSteps(){let el=document.getElementById('fiveSteps');if(!el)return;let mode=todayMode();
+ if(mode!=='night'&&mode!=='morning'){el.innerHTML='';return}
+ let usable=k=>{let r=globalRow(k);return r&&r.status!=='stale'&&r.status!=='unverified'&&r.chg!=null?r:null};
+ let dir=v=>v==null?'未查證':v>0.15?'偏多':v<-0.15?'偏空':'中性';
+ let fut=['ES','NQ','YM'].map(usable).filter(Boolean);
+ let futAvg=fut.length?fut.reduce((a,r)=>a+r.chg,0)/fut.length:null;
+ let futDiverge=fut.length>1&&Math.max(...fut.map(r=>r.chg))-Math.min(...fut.map(r=>r.chg))>0.6;
+ let sox=usable('SOX'),tsm=usable('TSM'),dxy=usable('DXY'),tnx=usable('TNX'),vix=usable('VIX');
+ let eu=['DAX','FTSE','CAC','STOXX'].map(usable).filter(Boolean);
+ let euAvg=eu.length?eu.reduce((a,r)=>a+r.chg,0)/eu.length:null;
+ let excluded=((window._global||{}).rows||[]).filter(r=>r.status==='stale'||r.status==='unverified').map(r=>r.name);
+ let steps=[
+  '① 期貨三兄弟一致性：'+(futAvg==null?'未查證，不進判讀':dir(futAvg)+(futDiverge?'（分歧，不平均掩蓋）':'（一致）')),
+  '② 費半＋台積電ADR：'+(sox?dir(sox.chg):'未查證')+'／'+(tsm?dir(tsm.chg):'未查證')+((sox&&futAvg!=null&&(sox.chg>0)!==(futAvg>0))?'（與期貨背離，力道打折）':''),
+  '③ 美元＋美債殖利率＋VIX：美元'+(dxy?dir(-dxy.chg):'未查證')+'、殖利率'+(tnx?(tnx.chg>0?'升（壓估值）':'降（鬆口氣）'):'未納入')+'、VIX'+(vix?(vix.chg>0?'升（避險）':'降（放鬆）'):'未查證'),
+  '④ 歐洲 DAX/FTSE/CAC/Stoxx：'+(euAvg==null?'未查證':dir(euAvg)+(eu.every(r=>r.status==='closed')?'（收盤參考，不進即時）':'')),
+  '⑤ 回台指階梯：'+(futAvg==null?'歐美未查證，先守支撐壓力區':futAvg>0.15?'偏多看壓力區、拉回支撐接':futAvg<-0.15?'偏空看支撐區、反彈壓力減/空':'區間上下巴，兩端才出手、中間不伸手')];
+ el.innerHTML='<div class="card"><b>'+(mode==='night'?'夜盤歐美五步':'盤前歐美五步')+'</b><ul class="reasonList">'
+  +steps.map(x=>'<li>'+escH(x)+'</li>').join('')+'</ul>'
+  +(excluded.length?'<p class="todayMeta">停住/未查證不進判讀：'+escH(excluded.join('、'))+'</p>':'')+'</div>';}
+function renderSyncToday(){
+ let mode=todayMode(),note=document.getElementById('todayModeNote');
+ if(note)note.textContent='目前：'+MODE_LABEL[mode]+(window._todayModeManual?'（手動）':'（自動）');
+ [['modeMorning','morning'],['modeDay','day'],['modePost','post'],['modeNight','night']].forEach(([id,m])=>{let b=document.getElementById(id);if(b)b.classList.toggle('on',mode===m)});
+ let verdict=(document.getElementById('todayVerdict')||{}).textContent||'綜合判讀';
+ let scenario=(document.getElementById('scenarioTitle')||{}).textContent||'走勢預測';
+ let env=(document.getElementById('envLabel')||{}).textContent||'大盤環境';
+ let fut=window.LIVE&&window.LIVE.futures,price=fut?fut.price:null;
+ let signal=price&&window.FUTLEVELS?(price>=(window.FUTLEVELS.res[0]||1e9)?'訊號偏多':price<=(window.FUTLEVELS.sup[0]||0)?'訊號偏空':'訊號區間'):'訊號待查證';
+ let kw=typeof kwTrendScore==='function'?kwTrendScore():[];
+ let newsTop=kw.length?('新聞 '+kw[0].group+' '+kw[0].score+'分'):'新聞追蹤中';
+ let btns=[[verdict,'envTodayBody','art-tag-wine'],[scenario.replace('情境預測','走勢預測'),'scenarioBody','art-tag-gold'],[env,'envTodayBody','art-tag-soft'],[signal,'futSummaryBody','art-tag-soft'],[newsTop,'newsTodayBody','art-tag-soft']];
+ let tb=document.getElementById('titleBtns');
+ if(tb)tb.innerHTML=btns.map(([t,id,cls])=>'<button type="button" class="art-tag titleBtn '+cls+'" onclick="jumpTo(\''+id+'\')">'+escH(t)+' ▾</button>').join('');
+ // 支撐—壓力距離條
+ let dw=document.getElementById('distWrap');
+ if(dw&&price&&window.FUTLEVELS){let sup=Math.max(...window.FUTLEVELS.sup.map(a=>a[0]).filter(v=>v<=price),window.FUTLEVELS.sup.at(-1)[0]);
+  let res=Math.min(...window.FUTLEVELS.res.map(a=>a[0]).filter(v=>v>=price),window.FUTLEVELS.res[0][0]);
+  let pct=res>sup?Math.min(100,Math.max(0,(price-sup)/(res-sup)*100)):50;
+  dw.innerHTML='<div class="distBar"><div class="distNow" style="left:'+pct+'%"></div></div><p class="todayMeta">支撐 '+sup.toLocaleString()+'（距 '+(price-sup).toLocaleString()+'）・台指期 '+Math.round(price).toLocaleString()+'・壓力 '+res.toLocaleString()+'（距 '+(res-price).toLocaleString()+'）</p>';}
+ renderGlobalStrip();fiveSteps();
+ // Top5 摘要 chips + 個股分析指數摘要
+ let chips=document.getElementById('top5Chips');
+ if(chips){let top=stocks.filter(s=>sideOf(s)==='long').sort((a,b)=>(b.long-b.short)-(a.long-a.short)).slice(0,5);
+  chips.innerHTML=top.map(s=>'<button type="button" class="art-tag art-tag-soft titleBtn" onclick="detail(\''+s.code+'\')">'+escH(s.code+' '+s.name)+'</button>').join(' ');}
+ let io=document.getElementById('indexOverview'),ix=window.LIVE&&window.LIVE.index,otc=window.LIVE&&window.LIVE.otcIndex;
+ if(io)io.innerHTML='<p>加權 <b>'+(ix&&ix.price?Number(ix.price).toLocaleString():'—')+'</b> '+(ix&&ix.chg!=null?'<span class="'+(ix.chg>=0?'up':'down')+'">'+fmtPct(ix.chg)+'</span>':'')
+  +'・櫃買 <b>'+(otc&&otc.price?Number(otc.price).toLocaleString():'—')+'</b> '+(otc&&otc.chg!=null?fmtPct(otc.chg):'')
+  +'<br><small>'+(window.LIVE?fmtTP(window.LIVE.updatedAt)+' 台北':'載入中')+'・法人/融資在今日重點籌碼卡，Top5全表在下方</small></p>';
+ // 久留美5點（設定後台，依當天盤型）
+ let kf=document.getElementById('kurumiFive');
+ if(kf){let sup=window.FUTLEVELS?window.FUTLEVELS.sup[0][0]:null,res=window.FUTLEVELS?window.FUTLEVELS.res[0][0]:null;
+  kf.innerHTML='<b>久留美 5 點出手判斷</b><ol class="reasonList">'
+  +['盤型門：先判趨勢多/趨勢空/上下巴區間，只做盤型允許的方向',
+    '支撐端接多：'+(sup?sup.toLocaleString():'支撐區')+' 守住＋15/30分轉強才接，不接刀',
+    '壓力端減/空：'+(res?res.toLocaleString():'壓力區')+' 衝不過轉弱才減/空，站穩失效',
+    '兩端才出手：中間不伸手，階梯間距拉開、留1-2口預備',
+    '換盤型就換邊：站穩壓力改趨勢多、跌破支撐改趨勢空，不戀戰'].map(x=>'<li>'+escH(x)+'</li>').join('')+'</ol>';}
+}
+// 歐美 + 盤中代理（Cloudflare鬧鐘；GitHub排程掉棒時頁面照樣即時）
+async function loadGlobal(){try{let r=await fetch(WORKER+'/global',{cache:'no-store'});if(!r.ok)throw 0;let d=await r.json();
+ if(d.rows&&d.rows.length){window._global=d;window._globalLive=true;renderSyncToday()}}catch(e){/* data.json備援已標時間 */}}
+async function loadWorkerIntraday(){try{
+ let codes=[...new Set([...stocks.map(s=>s.code),...tracked])].join(',');
+ let r=await fetch(WORKER+'/intraday?codes='+codes,{cache:'no-store'});if(!r.ok)throw 0;let d=await r.json();
+ if(!d.stocks||!Object.keys(d.stocks).length)return;
+ let prev=window.LIVE||{};
+ if(prev.futures&&prev.futures.dataTime&&d.futures&&new Date(prev.futures.dataTime)>new Date(d.futures.dataTime))d.futures=prev.futures;
+ window.LIVE={...prev,...d,stocks:{...(prev.stocks||{}),...d.stocks}};
+ Object.entries(d.stocks).forEach(([code,x])=>{let st=stocks.find(s=>s.code===code);if(st&&x.price){st.price=x.price;if(x.chg!=null)st.chg=x.chg;st.liveVol=x.volume}});
+ window._pxAt=d.updatedAt;renderLists();renderTrack();renderFutLive(window.LIVE,false);renderSyncToday();
+}catch(e){/* intraday.json/直抓備援 */}}
+// 自動畫線（小房間 autolines.ts 同算法：pivot+ATR、區間帶、趨勢線、失效淡出）
+function computeAutoLines(rows,price){let bars=rows.map(r=>({o:r[1],h:r[2],l:r[3],c:r[4]}));
+ if(bars.length<15)return{bands:[],trends:[]};
+ let trs=[];for(let i=1;i<bars.length;i++)trs.push(Math.max(bars[i].h-bars[i].l,Math.abs(bars[i].h-bars[i-1].c),Math.abs(bars[i].l-bars[i-1].c)));
+ let atr=trs.slice(-14).reduce((a,b)=>a+b,0)/Math.min(14,trs.length);if(!(atr>0))return{bands:[],trends:[]};
+ let cur=price||bars.at(-1).c,piv=[];
+ for(let i=2;i<bars.length-2;i++){let hi=true,lo=true;for(let k=i-2;k<=i+2;k++){if(k===i)continue;if(bars[k].h>bars[i].h)hi=false;if(bars[k].l<bars[i].l)lo=false}
+  if(hi)piv.push({i,price:bars[i].h,type:'high'});if(lo)piv.push({i,price:bars[i].l,type:'low'})}
+ let kept=[];for(let p of piv.sort((a,b)=>a.i-b.i)){let last=kept.at(-1);if(!last){kept.push(p);continue}
+  if(last.type===p.type){if((p.type==='high'&&p.price>last.price)||(p.type==='low'&&p.price<last.price))kept[kept.length-1]=p;continue}
+  if(Math.abs(p.price-last.price)<0.5*atr)continue;kept.push(p)}
+ let bands=[],used=new Set(),sorted=[...kept].sort((a,b)=>a.price-b.price);
+ for(let seed of sorted){if(used.has(seed))continue;let cl=sorted.filter(p=>!used.has(p)&&Math.abs(p.price-seed.price)<=0.4*atr);
+  let touches=[];for(let p of [...cl].sort((a,b)=>a.i-b.i))if(touches.every(i=>Math.abs(i-p.i)>=3))touches.push(p.i);
+  if(touches.length<2)continue;cl.forEach(p=>used.add(p));
+  let lo=Math.min(...cl.map(p=>p.price))-0.08*atr,hi=Math.max(...cl.map(p=>p.price))+0.08*atr,mid=(lo+hi)/2;
+  if(Math.abs(mid-cur)>3.5*atr)continue;
+  bands.push({lo,hi,mid,touches:touches.length,side:mid<=cur?'support':'resistance',dist:Math.abs(mid-cur)})}
+ let trends=[],tol=0.3*atr,lastIdx=bars.length-1;
+ for(let type of['low','high']){let pts=kept.filter(p=>p.type===type),side=type==='low'?'support':'resistance';
+  for(let a=0;a<pts.length;a++)for(let b=a+1;b<pts.length;b++){let p1=pts[a],p2=pts[b];if(p2.i-p1.i<4)continue;
+   let slope=(p2.price-p1.price)/(p2.i-p1.i);if(Math.abs(slope)>0.4*atr)continue;
+   let at=i=>p1.price+slope*(i-p1.i),pal=at(lastIdx);
+   if(Math.abs(pal-cur)>3*atr)continue;if(side==='support'&&pal>cur+tol)continue;if(side==='resistance'&&pal<cur-tol)continue;
+   let crossed=-1;for(let i=p2.i+1;i<bars.length;i++){if((side==='support'&&bars[i].c<at(i)-tol)||(side==='resistance'&&bars[i].c>at(i)+tol)){crossed=i;break}}
+   let invalid=crossed>=0;if(invalid&&crossed<bars.length-4)continue;
+   let tp=[];for(let p of pts){if(p.i<p1.i)continue;if(Math.abs(p.price-at(p.i))<=tol&&tp.every(t=>Math.abs(t.x-p.i)>=3))tp.push({x:p.i,y:p.price})}
+   if(tp.length<2||(invalid&&tp.length<3))continue;
+   trends.push({x1:p1.i,y1:p1.price,x2:lastIdx,y2:pal,priceAtLast:pal,touches:tp.length,confirmed:tp.length>=3&&!invalid,invalid,side,rising:slope>0,dist:Math.abs(pal-cur)})}}
+ let q=t=>(t.confirmed?100:0)+t.touches*10-t.dist/atr,ded=[];
+ for(let t of trends.sort((a,b)=>q(b)-q(a))){if(ded.some(d=>d.side===t.side&&Math.abs(d.priceAtLast-t.priceAtLast)<0.35*atr))continue;ded.push(t)}
+ let cb=[],ct=[];
+ for(let side of['support','resistance']){let pool=[...bands.filter(b=>b.side===side).map(b=>({b,eff:b.dist-0.25*atr,price:b.mid})),
+   ...ded.filter(t=>!t.invalid&&t.side===side).map(t=>({t,eff:t.dist-(t.confirmed?0.2*atr:0),price:t.priceAtLast}))].sort((a,b)=>a.eff-b.eff);
+  let prices=[];for(let it of pool){if(prices.length>=2)break;if(prices.some(p=>Math.abs(p-it.price)<0.25*atr))continue;prices.push(it.price);it.b?cb.push(it.b):ct.push(it.t)}}
+ let inv=ded.filter(t=>t.invalid).sort((a,b)=>q(b)-q(a))[0];if(inv)ct.push(inv);
+ return{atr,bands:cb,trends:ct}}
+const _drawFutK=drawFutK;
+drawFutK=function(){_drawFutK();
+ let c=document.getElementById('futKDay'),rows=window.FUTK;if(!c||!rows||rows.length<15)return;
+ let price=window.LIVE&&window.LIVE.futures?window.LIVE.futures.price:rows.at(-1)[4];
+ let al=computeAutoLines(rows,price);window._autoLines=al;
+ let x=c.getContext('2d'),W=c.width,H=c.height,L=8,R=118,T=18,B=34,pw=W-L-R,ph=H-T-B;
+ let resAll=window.FUTLEVELS.res.map(a=>a[0]),supAll=window.FUTLEVELS.sup.map(a=>a[0]);
+ let vals=rows.flatMap(r=>[r[2],r[3]]);vals.push(...resAll,...supAll);
+ let hi=Math.max(...vals),lo=Math.min(...vals),pad=Math.max(60,(hi-lo)*0.08);hi+=pad;lo-=pad;
+ let Y=v=>T+(hi-v)/(hi-lo)*ph,step=pw/Math.max(rows.length,8),X=i=>L+step*i+step/2;
+ al.bands.forEach(b=>{x.fillStyle=b.side==='support'?'rgba(25,113,194,.14)':'rgba(224,49,49,.14)';
+  x.fillRect(L,Y(b.hi),pw,Math.max(3,Y(b.lo)-Y(b.hi)));
+  x.fillStyle=b.side==='support'?'#1971c2':'#e03131';x.font='bold 19px sans-serif';
+  x.fillText((b.side==='support'?'支撐帶 ':'壓力帶 ')+Math.round(b.lo).toLocaleString()+'～'+Math.round(b.hi).toLocaleString()+' ×'+b.touches,L+pw+6,Y(b.mid))});
+ al.trends.forEach(t=>{x.strokeStyle=t.side==='support'?'#1971c2':'#e03131';x.lineWidth=t.confirmed?3:2;
+  x.globalAlpha=t.invalid?0.35:0.9;x.setLineDash(t.confirmed?[]:[8,6]);
+  x.beginPath();x.moveTo(X(t.x1),Y(t.y1));x.lineTo(X(t.x2),Y(t.y2));x.stroke();x.setLineDash([]);x.globalAlpha=1;
+  x.fillStyle=t.side==='support'?'#1971c2':'#e03131';x.font='bold 19px sans-serif';
+  x.fillText((t.rising?'上升線 ':'下降線 ')+Math.round(t.priceAtLast).toLocaleString()+(t.invalid?' 已失效':t.confirmed?' 確認':' 暫定'),L+pw+6,Y(t.priceAtLast))});
+ let lg=document.getElementById('autoLineLegend');
+ if(!lg){lg=document.createElement('small');lg.id='autoLineLegend';c.after(lg)}
+ lg.textContent=al.bands.length||al.trends.length?'自動畫線：轉折點區間帶＋趨勢線（確認實線/暫定虛線/失效淡出），與小房間同算法。':'自動畫線：轉折點不足，不畫假線。';
+};
+async function loadRegulation(){try{let r=await fetch(WORKER+'/regulation',{cache:'no-store'});if(!r.ok)throw 0;let d=await r.json();
+ if(d.map&&Object.keys(d.map).length){window._regulation=d.map;renderLists();renderTrack()}}catch(e){/* data.json備援 */}}
+loadGlobal();loadWorkerIntraday();loadRegulation();renderSyncToday();
+setInterval(()=>{if(!document.hidden){loadGlobal();loadWorkerIntraday();renderSyncToday()}},5*60*1000);
+
 </script></body></html>
