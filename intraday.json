@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T21:51:04.983Z",
+ "updatedAt": "2026-12-30T21:56:06.495Z",
  "timezone": "Asia/Taipei",
  "session": "premarket",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤） via GitHub Actions",
@@ -514,7 +514,7 @@
  },
  "errors": [],
  "global": {
-  "updatedAt": "2026-12-30T21:51:05.175Z",
+  "updatedAt": "2026-12-30T21:56:06.770Z",
   "rows": [
    {
     "key": "ES",
@@ -545,7 +545,7 @@
     "name": "費半",
     "price": 9491.351,
     "chg": -1.489,
-    "time": "2026-12-30T21:51:02.000Z",
+    "time": "2026-12-30T21:56:03.000Z",
     "status": "closed"
    },
    {
@@ -591,9 +591,9 @@
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 106.98,
-    "chg": 0.163,
-    "time": "2026-12-30T21:41:01.000Z",
+    "price": 106.981,
+    "chg": 0.164,
+    "time": "2026-12-30T21:46:04.000Z",
     "status": "live"
    },
    {
@@ -615,9 +615,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 48988.03,
-    "chg": 1.875,
-    "time": "2026-12-30T21:50:58.000Z",
+    "price": 48669.05,
+    "chg": 1.211,
+    "time": "2026-12-30T21:55:33.000Z",
     "status": "live"
    }
   ]
@@ -638,7 +638,7 @@
   "time": "04:59:59",
   "date": "20261231",
   "dataTime": "2026-12-30T20:59:59.000Z",
-  "fetchedAt": "2026-12-30T21:51:04.983Z",
+  "fetchedAt": "2026-12-30T21:56:06.495Z",
   "session": "premarket",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -654,7 +654,7 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-30T21:51:05.656Z",
+  "updatedAt": "2026-12-30T21:56:07.303Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -670,9 +670,9 @@
   "date": "20261230",
   "dataTime": "2026-12-30T05:33:15.000Z"
  },
- "indexStale": "2026-12-30T21:46:02.458Z",
+ "indexStale": "2026-12-30T21:51:04.983Z",
  "heartbeat": {
-  "ranAt": "2026-12-30T21:51:05.664Z",
+  "ranAt": "2026-12-30T21:56:07.311Z",
   "session": "premarket",
   "futuresTime": "2026-12-30T20:59:59.000Z",
   "errors": 0
