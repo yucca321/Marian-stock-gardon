@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T10:51:05.570Z",
+ "updatedAt": "2026-12-30T10:56:05.604Z",
  "timezone": "Asia/Taipei",
  "session": "night",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤） via GitHub Actions（個股/加權=日盤收盤保留）",
@@ -514,30 +514,30 @@
  },
  "errors": [],
  "global": {
-  "updatedAt": "2026-12-30T10:51:05.782Z",
+  "updatedAt": "2026-12-30T10:56:05.862Z",
   "rows": [
    {
     "key": "ES",
     "name": "標普期貨",
-    "price": 7454.75,
-    "chg": -0.003,
-    "time": "2026-12-30T10:40:59.000Z",
+    "price": 7456.25,
+    "chg": 0.017,
+    "time": "2026-12-30T10:46:03.000Z",
     "status": "live"
    },
    {
     "key": "NQ",
     "name": "那指100期貨",
-    "price": 28094.25,
-    "chg": 0.262,
-    "time": "2026-12-30T10:41:03.000Z",
+    "price": 28108.25,
+    "chg": 0.312,
+    "time": "2026-12-30T10:46:04.000Z",
     "status": "live"
    },
    {
     "key": "YM",
     "name": "道瓊期貨",
-    "price": 50779,
-    "chg": -0.065,
-    "time": "2026-12-30T10:40:59.000Z",
+    "price": 50787,
+    "chg": -0.049,
+    "time": "2026-12-30T10:45:00.000Z",
     "status": "live"
    },
    {
@@ -559,41 +559,41 @@
    {
     "key": "DAX",
     "name": "德國DAX",
-    "price": 26584.02,
-    "chg": 0.341,
-    "time": "2026-12-30T10:36:04.000Z",
+    "price": 26576.82,
+    "chg": 0.314,
+    "time": "2026-12-30T10:41:04.000Z",
     "status": "live"
    },
    {
     "key": "FTSE",
     "name": "英國FTSE",
-    "price": 10965.41,
-    "chg": 0.182,
-    "time": "2026-12-30T10:36:04.000Z",
+    "price": 10965.23,
+    "chg": 0.181,
+    "time": "2026-12-30T10:41:04.000Z",
     "status": "live"
    },
    {
     "key": "CAC",
     "name": "法國CAC40",
-    "price": 8400.7,
-    "chg": 0.055,
-    "time": "2026-12-30T10:36:00.000Z",
+    "price": 8399.85,
+    "chg": 0.045,
+    "time": "2026-12-30T10:41:00.000Z",
     "status": "live"
    },
    {
     "key": "STOXX",
     "name": "歐洲Stoxx50",
-    "price": 6312.46,
-    "chg": 0.247,
-    "time": "2026-12-30T10:36:00.000Z",
+    "price": 6311.67,
+    "chg": 0.235,
+    "time": "2026-12-30T10:41:00.000Z",
     "status": "live"
    },
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 106.907,
-    "chg": 0.095,
-    "time": "2026-12-30T10:40:53.000Z",
+    "price": 106.916,
+    "chg": 0.103,
+    "time": "2026-12-30T10:45:54.000Z",
     "status": "live"
    },
    {
@@ -609,15 +609,15 @@
     "name": "VIX",
     "price": 15.73,
     "chg": 1.158,
-    "time": "2026-12-30T10:36:01.000Z",
+    "time": "2026-12-30T10:41:01.000Z",
     "status": "live"
    },
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 48685,
-    "chg": 0.867,
-    "time": "2026-12-30T10:50:59.000Z",
+    "price": 48770.81,
+    "chg": 1.044,
+    "time": "2026-12-30T10:56:00.000Z",
     "status": "live"
    }
   ]
@@ -627,18 +627,18 @@
   "code": "TXF",
   "contract": "TXF",
   "dispName": "鉅亨網台指期近一",
-  "price": 39080,
+  "price": 39102,
   "prev": 39190,
-  "chg": -0.28,
-  "chgPoints": -110,
+  "chg": -0.22,
+  "chgPoints": -88,
   "open": 39178,
   "high": 39179,
   "low": 38990,
-  "volume": 4280,
-  "time": "18:50:52",
+  "volume": 4338,
+  "time": "18:54:12",
   "date": "20261230",
-  "dataTime": "2026-12-30T10:50:52.000Z",
-  "fetchedAt": "2026-12-30T10:51:05.570Z",
+  "dataTime": "2026-12-30T10:54:12.000Z",
+  "fetchedAt": "2026-12-30T10:56:05.604Z",
   "session": "night",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -654,7 +654,7 @@
    "chg": -1.158,
    "time": "2026-12-30T06:30:40.000Z"
   },
-  "updatedAt": "2026-12-30T10:51:06.197Z",
+  "updatedAt": "2026-12-30T10:56:06.233Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -670,12 +670,12 @@
   "date": "20261230",
   "dataTime": "2026-12-30T05:33:15.000Z"
  },
- "indexStale": "2026-12-30T10:46:06.108Z",
+ "indexStale": "2026-12-30T10:51:05.570Z",
  "heartbeat": {
-  "ranAt": "2026-12-30T10:51:06.203Z",
+  "ranAt": "2026-12-30T10:56:06.241Z",
   "session": "night",
-  "futuresTime": "2026-12-30T10:50:52.000Z",
+  "futuresTime": "2026-12-30T10:54:12.000Z",
   "errors": 0
  },
- "basis": 4
+ "basis": 26
 }
