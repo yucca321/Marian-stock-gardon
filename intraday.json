@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T08:11:05.014Z",
+ "updatedAt": "2026-12-30T08:16:12.308Z",
  "timezone": "Asia/Taipei",
  "session": "night",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤） via GitHub Actions（個股/加權=日盤收盤保留）",
@@ -514,30 +514,30 @@
  },
  "errors": [],
  "global": {
-  "updatedAt": "2026-12-30T08:11:05.235Z",
+  "updatedAt": "2026-12-30T08:16:12.448Z",
   "rows": [
    {
     "key": "ES",
     "name": "標普期貨",
-    "price": 7460,
-    "chg": 0.067,
-    "time": "2026-12-30T08:01:00.000Z",
+    "price": 7457.75,
+    "chg": 0.037,
+    "time": "2026-12-30T08:06:09.000Z",
     "status": "live"
    },
    {
     "key": "NQ",
     "name": "那指100期貨",
-    "price": 28089.25,
-    "chg": 0.244,
-    "time": "2026-12-30T08:00:58.000Z",
+    "price": 28070.25,
+    "chg": 0.177,
+    "time": "2026-12-30T08:06:10.000Z",
     "status": "live"
    },
    {
     "key": "YM",
     "name": "道瓊期貨",
-    "price": 50824,
-    "chg": 0.024,
-    "time": "2026-12-30T08:01:02.000Z",
+    "price": 50823,
+    "chg": 0.022,
+    "time": "2026-12-30T08:06:06.000Z",
     "status": "live"
    },
    {
@@ -559,41 +559,41 @@
    {
     "key": "DAX",
     "name": "德國DAX",
-    "price": 26493.6,
-    "chg": 0.147,
-    "time": "2026-12-29T16:30:00.000Z",
-    "status": "stale"
+    "price": 26569.93,
+    "chg": 0.288,
+    "time": "2026-12-30T08:01:11.000Z",
+    "status": "live"
    },
    {
     "key": "FTSE",
     "name": "英國FTSE",
-    "price": 10945.47,
-    "chg": 0,
-    "time": "2026-12-29T16:35:29.000Z",
-    "status": "stale"
+    "price": 10984.86,
+    "chg": 0.36,
+    "time": "2026-12-30T08:01:11.000Z",
+    "status": "live"
    },
    {
     "key": "CAC",
     "name": "法國CAC40",
-    "price": 8396.09,
-    "chg": -0.06,
-    "time": "2026-12-29T16:30:00.000Z",
-    "status": "stale"
+    "price": 8412.77,
+    "chg": 0.199,
+    "time": "2026-12-30T08:01:00.000Z",
+    "status": "live"
    },
    {
     "key": "STOXX",
     "name": "歐洲Stoxx50",
-    "price": 6296.88,
-    "chg": 0.099,
-    "time": "2026-12-29T17:00:00.000Z",
-    "status": "stale"
+    "price": 6308.41,
+    "chg": 0.183,
+    "time": "2026-12-30T08:01:00.000Z",
+    "status": "live"
    },
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 106.782,
-    "chg": -0.022,
-    "time": "2026-12-30T08:01:03.000Z",
+    "price": 106.763,
+    "chg": -0.04,
+    "time": "2026-12-30T08:06:10.000Z",
     "status": "live"
    },
    {
@@ -615,9 +615,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 48500,
-    "chg": -0.272,
-    "time": "2026-12-30T08:11:00.000Z",
+    "price": 48545.7,
+    "chg": -0.178,
+    "time": "2026-12-30T08:16:06.000Z",
     "status": "live"
    }
   ]
@@ -627,18 +627,18 @@
   "code": "TXF",
   "contract": "TXF",
   "dispName": "鉅亨網台指期近一",
-  "price": 39023,
+  "price": 39036,
   "prev": 39190,
-  "chg": -0.43,
-  "chgPoints": -167,
+  "chg": -0.39,
+  "chgPoints": -154,
   "open": 39178,
   "high": 39179,
   "low": 39012,
-  "volume": 1812,
-  "time": "16:10:18",
+  "volume": 1962,
+  "time": "16:16:08",
   "date": "20261230",
-  "dataTime": "2026-12-30T08:10:18.000Z",
-  "fetchedAt": "2026-12-30T08:11:05.014Z",
+  "dataTime": "2026-12-30T08:16:08.000Z",
+  "fetchedAt": "2026-12-30T08:16:12.308Z",
   "session": "night",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -654,7 +654,7 @@
    "chg": -1.158,
    "time": "2026-12-30T06:30:40.000Z"
   },
-  "updatedAt": "2026-12-30T08:11:05.569Z",
+  "updatedAt": "2026-12-30T08:16:12.762Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -670,12 +670,12 @@
   "date": "20261230",
   "dataTime": "2026-12-30T05:33:15.000Z"
  },
- "indexStale": "2026-12-30T08:06:06.010Z",
+ "indexStale": "2026-12-30T08:11:05.014Z",
  "heartbeat": {
-  "ranAt": "2026-12-30T08:11:05.578Z",
+  "ranAt": "2026-12-30T08:16:12.768Z",
   "session": "night",
-  "futuresTime": "2026-12-30T08:10:18.000Z",
+  "futuresTime": "2026-12-30T08:16:08.000Z",
   "errors": 0
  },
- "basis": -53
+ "basis": -40
 }
