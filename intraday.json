@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T15:46:07.785Z",
+ "updatedAt": "2026-12-30T15:51:03.398Z",
  "timezone": "Asia/Taipei",
  "session": "night",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤） via GitHub Actions（個股/加權=日盤收盤保留）",
@@ -514,46 +514,46 @@
  },
  "errors": [],
  "global": {
-  "updatedAt": "2026-12-30T15:46:08.011Z",
+  "updatedAt": "2026-12-30T15:51:03.649Z",
   "rows": [
    {
     "key": "ES",
     "name": "標普期貨",
-    "price": 7428.75,
-    "chg": -0.352,
-    "time": "2026-12-30T15:36:07.000Z",
+    "price": 7428,
+    "chg": -0.362,
+    "time": "2026-12-30T15:41:01.000Z",
     "status": "live"
    },
    {
     "key": "NQ",
     "name": "那指100期貨",
-    "price": 27920.25,
-    "chg": -0.359,
-    "time": "2026-12-30T15:36:07.000Z",
+    "price": 27953.75,
+    "chg": -0.239,
+    "time": "2026-12-30T15:40:59.000Z",
     "status": "live"
    },
    {
     "key": "YM",
     "name": "道瓊期貨",
-    "price": 50605,
-    "chg": -0.407,
-    "time": "2026-12-30T15:36:03.000Z",
+    "price": 50587,
+    "chg": -0.443,
+    "time": "2026-12-30T15:41:01.000Z",
     "status": "live"
    },
    {
     "key": "SOX",
     "name": "費半",
-    "price": 9549,
-    "chg": -0.89,
-    "time": "2026-12-30T15:46:01.000Z",
+    "price": 9572.467,
+    "chg": -0.647,
+    "time": "2026-12-30T15:50:58.000Z",
     "status": "live"
    },
    {
     "key": "TSM",
     "name": "台積電ADR",
-    "price": 343.195,
-    "chg": 0.177,
-    "time": "2026-12-30T15:46:07.000Z",
+    "price": 343.51,
+    "chg": 0.269,
+    "time": "2026-12-30T15:50:57.000Z",
     "status": "live"
    },
    {
@@ -561,63 +561,63 @@
     "name": "德國DAX",
     "price": 26585.06,
     "chg": 0.345,
-    "time": "2026-12-30T15:31:04.000Z",
+    "time": "2026-12-30T15:35:57.000Z",
     "status": "live"
    },
    {
     "key": "FTSE",
     "name": "英國FTSE",
-    "price": 10953.45,
-    "chg": 0.073,
-    "time": "2026-12-30T15:31:06.000Z",
+    "price": 10947.41,
+    "chg": 0.018,
+    "time": "2026-12-30T15:36:02.000Z",
     "status": "live"
    },
    {
     "key": "CAC",
     "name": "法國CAC40",
-    "price": 8404.66,
-    "chg": 0.102,
-    "time": "2026-12-30T15:31:00.000Z",
+    "price": 8401.72,
+    "chg": 0.067,
+    "time": "2026-12-30T15:36:00.000Z",
     "status": "live"
    },
    {
     "key": "STOXX",
     "name": "歐洲Stoxx50",
-    "price": 6310.91,
-    "chg": 0.223,
-    "time": "2026-12-30T15:31:00.000Z",
+    "price": 6307.63,
+    "chg": 0.171,
+    "time": "2026-12-30T15:36:00.000Z",
     "status": "live"
    },
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 106.799,
-    "chg": -0.007,
-    "time": "2026-12-30T15:36:06.000Z",
+    "price": 106.797,
+    "chg": -0.008,
+    "time": "2026-12-30T15:41:02.000Z",
     "status": "live"
    },
    {
     "key": "TNX",
     "name": "美10年債殖利率",
-    "price": 5.066,
-    "chg": 0.04,
-    "time": "2026-12-30T15:31:05.000Z",
+    "price": 5.064,
+    "chg": 0,
+    "time": "2026-12-30T15:35:54.000Z",
     "status": "live"
    },
    {
     "key": "VIX",
     "name": "VIX",
-    "price": 15.67,
-    "chg": 0.772,
-    "time": "2026-12-30T15:31:01.000Z",
+    "price": 15.96,
+    "chg": 2.638,
+    "time": "2026-12-30T15:36:01.000Z",
     "status": "live"
    },
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 48684.37,
-    "chg": 0.943,
-    "time": "2026-12-30T15:46:04.000Z",
+    "price": 48895.3,
+    "chg": 1.38,
+    "time": "2026-12-30T15:50:57.000Z",
     "status": "live"
    }
   ]
@@ -627,18 +627,18 @@
   "code": "TXF",
   "contract": "TXF",
   "dispName": "鉅亨網台指期近一",
-  "price": 38641,
+  "price": 38704,
   "prev": 39190,
-  "chg": -1.4,
-  "chgPoints": -549,
+  "chg": -1.24,
+  "chgPoints": -486,
   "open": 39178,
   "high": 39358,
   "low": 38602,
-  "volume": 17853,
-  "time": "23:45:34",
+  "volume": 18248,
+  "time": "23:50:33",
   "date": "20261230",
-  "dataTime": "2026-12-30T15:45:34.000Z",
-  "fetchedAt": "2026-12-30T15:46:07.785Z",
+  "dataTime": "2026-12-30T15:50:33.000Z",
+  "fetchedAt": "2026-12-30T15:51:03.398Z",
   "session": "night",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -654,7 +654,7 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-30T15:46:08.372Z",
+  "updatedAt": "2026-12-30T15:51:04.103Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -670,12 +670,12 @@
   "date": "20261230",
   "dataTime": "2026-12-30T05:33:15.000Z"
  },
- "indexStale": "2026-12-30T15:41:09.163Z",
+ "indexStale": "2026-12-30T15:46:07.785Z",
  "heartbeat": {
-  "ranAt": "2026-12-30T15:46:08.379Z",
+  "ranAt": "2026-12-30T15:51:04.108Z",
   "session": "night",
-  "futuresTime": "2026-12-30T15:45:34.000Z",
+  "futuresTime": "2026-12-30T15:50:33.000Z",
   "errors": 0
  },
- "basis": -435
+ "basis": -372
 }
