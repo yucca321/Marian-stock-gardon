@@ -100,6 +100,8 @@ input,select{background:var(--surface);color:var(--text);border-color:var(--bord
 .tag.regD{background:#c0271b;color:#fff;font-weight:800;cursor:pointer}
 .tag.regA{background:#f5c542;color:#4a3500;font-weight:800;cursor:pointer}
 .rollNum{font-variant-numeric:tabular-nums}
+[data-theme="dark"] .hl{background:#5c4a12;color:#ffe9a8}[data-theme="dark"] .hlp{background:#5c2436;color:#ffc7d6}[data-theme="dark"] .hlb{background:#1d3a5c;color:#bcd9ff}
+[data-theme="dark"] .tag{background:var(--surface2);color:var(--text)}[data-theme="dark"] .chip{background:var(--surface2);border-color:var(--border)}
 </style></head><body>
 <header><div class="cover"><div class="coverArtWrap"><svg viewBox="0 0 192 120" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><rect width="192" height="120" fill="#26305a"/><rect y="96" width="192" height="24" fill="#1e4634"/><polyline points="20,82 55,70 90,62 125,50 165,38" fill="none" stroke="#ffd43b" stroke-width="2"/><g fill="#f783ac"><rect x="30" y="70" width="7" height="12"/><rect x="80" y="58" width="7" height="12"/><rect x="130" y="46" width="7" height="12"/></g><g fill="#4dabf7"><rect x="55" y="66" width="7" height="12"/><rect x="105" y="54" width="7" height="12"/></g><rect x="60" y="36" width="22" height="38" fill="#6b4232"/><rect x="63" y="44" width="16" height="14" fill="#ffe3d3"/><polygon points="55,97 71,62 87,97" fill="#ffffff"/><rect x="112" y="38" width="20" height="10" fill="#22242c"/><rect x="113" y="45" width="18" height="14" fill="#ffd9b8"/><rect x="110" y="60" width="24" height="36" fill="#33507a"/><rect x="94" y="54" width="8" height="8" fill="#f783ac"/><text x="96" y="115" text-anchor="middle" font-size="7" fill="#f3c6dd" font-family="monospace" font-weight="bold">MUMU x MARIAN GARDEN</text></svg><canvas id="coverArt" width="192" height="120" role="img" aria-label="Q版穆穆與婚紗瑪麗安在投資花園牽手守護，背景有花與上升K線"></canvas></div><div class="coverText arch"><h1>穆穆與安的投資花園</h1>
 <p class="sub">點標題展開 <button type="button" id="themeBtn" onclick="toggleTheme()" aria-label="切換深淺色">🌙 深色</button></p>
@@ -714,11 +716,11 @@ function renderKwTrack(){let el=document.getElementById('kwTrack');if(!el)return
  +'<p class="todayMeta">更新 '+(window._todayNewsAt?fmtTP(window._todayNewsAt).slice(0,16):'—')+'・明日重點：12/23 21:30 美國核心PCE＋GDP終值</p>'}
 function newsSentiment(list){let pos=0,neg=0;(list||[]).forEach(n=>{let t=n.title||'';if(/買超|大漲|上漲|創高|利多|強勁|成長/.test(t))pos++;if(/賣超|大跌|下跌|利空|衰退|疲弱|警示/.test(t))neg++});return pos-neg}
 function renderToday(){try{
- let mode=window._todayModeManual||todayAutoMode(),morning=mode==='morning';
+ let mode=window._todayModeManual||todayAutoMode(),morning=(mode==='morning'||mode==='day');
  let bm=document.getElementById('modeMorning'),bn=document.getElementById('modeNight'),ba=document.getElementById('modeAuto'),note=document.getElementById('todayModeNote');
  if(bm)bm.className=morning?'on':'';if(bn)bn.className=morning?'':'on';if(ba)ba.className=window._todayModeManual?'':'on';
  let tp=tpNow(),hh=String(tp.getHours()).padStart(2,'0'),mm=String(tp.getMinutes()).padStart(2,'0');
- if(note)note.textContent=(window._todayModeManual?'手動':'自動・台北 '+hh+':'+mm)+'・'+(morning?'看隔夜美股／夜盤收／開盤情境':'看日盤收／籌碼／隔日預測');
+ if(note)note.textContent=(window._todayModeManual?'手動':'自動・台北 '+hh+':'+mm)+'・'+MODE_LABEL[mode]+'・'+({morning:'看隔夜美股／夜盤收／開盤情境',day:'看盤中變化／支撐壓力／訊號',post:'等法人/融資/選擇權牆/選股盤後齊，未齊不冒充',night:'看歐美期貨／新聞／隔日開盤'}[mode]);
  let m=window._market||null,j=window._judgeCalc||null;
  let seedActive=!m||m.date<TODAY_SEED.date;
  let sup=seedActive?TODAY_SEED.support:(j?[Math.round(j.s2F),Math.round(j.s1F)]:[]),res=seedActive?TODAY_SEED.pressure:(j?[Math.round(j.r1F)]:[]);
@@ -775,9 +777,9 @@ function renderToday(){try{
  // 結論
  let verdict=document.getElementById('todayVerdict');if(verdict)verdict.textContent=label+(score!=null?' '+(score>0?'+':'')+score:'')+'・'+scen;
  let cb=document.getElementById('conclusionBody');
- if(cb)cb.innerHTML='<p>'+(morning?'早盤先看隔夜：':'盤後先講隔日：')+'<span class="hl">'+escH(label)+'</span>，情境判讀 <span class="hlp">'+scen+'</span>。'+escH(scenSub)+'。</p>'
+ if(cb)cb.innerHTML='<p>'+({morning:'早盤先看隔夜：',day:'盤中先看變化：',post:'盤後等數據齊：',night:'夜盤先講隔日：'}[mode])+'<span class="hl">'+escH(label)+'</span>，情境判讀 <span class="hlp">'+scen+'</span>。'+escH(scenSub)+'。</p>'
   +'<p class="todayMeta">口徑：期貨 '+(livePx!=null?liveTime+' 鉅亨公開報價':'尚未抓到即時價，以'+refTxt+' '+fmtN(ref)+' 為基準')+'；均線／籌碼／選股 '+(m?m.date+' 盤後':'載入中')+(seedActive?'；支撐壓力為 '+TODAY_SEED.date+' 日盤口徑（收 '+fmtN(TODAY_SEED.futClose)+'、低 '+fmtN(TODAY_SEED.futLow)+'）':'')+'。期貨明細只在「期貨階梯」分頁。</p>';
- let st=document.getElementById('scenarioTitle');if(st)st.textContent=morning?'開盤情境預測（早盤）':'隔日情境預測（夜盤／盤後）';
+ let st=document.getElementById('scenarioTitle');if(st)st.textContent={morning:'開盤走勢預測（早盤）',day:'盤中走勢預測',post:'盤後走勢預測（等數據齊）',night:'隔日走勢預測（夜盤）'}[mode];
  let sb=document.getElementById('scenarioBody');
  if(sb)sb.innerHTML='<p><span class="scenarioName">'+scen+'</span>　'+escH(scenSub)+'。</p><ul class="reasonList">'+reasons.map(r=>'<li>'+escH(r)+'</li>').join('')+'</ul>'
   +'<p><b>失效／改判：</b>'+(scen.startsWith('開低')?'跌破支撐下緣 '+fmtN(supLo)+' 站不回，偏多失效、不攤平；站穩壓力 '+fmtN(resHi)+' 則改看偏續強。':scen.startsWith('開高')?'站穩壓力 '+fmtN(resHi)+' 且價格站穩不回落，開高走低失效、不逆勢硬空；跌破支撐 '+fmtN(supLo)+' 轉偏續弱。':'站穩壓力 '+fmtN(resHi)+' 或跌破支撐 '+fmtN(supLo)+'，走平失效、依突破方向改判。')+'</p>'
@@ -1271,10 +1273,10 @@ function renderSyncToday(){
  if(tb)tb.innerHTML=btns.map(([t,id,cls])=>'<button type="button" class="art-tag titleBtn '+cls+'" onclick="jumpTo(\''+id+'\')">'+escH(t)+' ▾</button>').join('');
  // 支撐—壓力距離條
  let dw=document.getElementById('distWrap');
- if(dw&&price&&window.FUTLEVELS){let sup=Math.max(...window.FUTLEVELS.sup.map(a=>a[0]).filter(v=>v<=price),window.FUTLEVELS.sup.at(-1)[0]);
-  let res=Math.min(...window.FUTLEVELS.res.map(a=>a[0]).filter(v=>v>=price),window.FUTLEVELS.res[0][0]);
+ if(dw&&price&&window.FUTLEVELS){let _sups=window.FUTLEVELS.sup.map(a=>a[0]).sort((a,b)=>b-a);let sup=_sups.find(v=>v<=price)??_sups.at(-1);
+  let _ress=window.FUTLEVELS.res.map(a=>a[0]).sort((a,b)=>a-b);let res=_ress.find(v=>v>=price)??_ress.at(-1);
   let pct=res>sup?Math.min(100,Math.max(0,(price-sup)/(res-sup)*100)):50;
-  dw.innerHTML='<div class="distBar"><div class="distNow" style="left:'+pct+'%"></div></div><p class="todayMeta">支撐 '+sup.toLocaleString()+'（距 '+(price-sup).toLocaleString()+'）・台指期 '+Math.round(price).toLocaleString()+'・壓力 '+res.toLocaleString()+'（距 '+(res-price).toLocaleString()+'）</p>';}
+  dw.innerHTML='<div class="distBar"><div class="distNow" style="left:'+pct+'%"></div></div><p class="todayMeta">'+(price<sup?'已跌破支撐 '+sup.toLocaleString()+'（下方 '+(sup-price).toLocaleString()+'）':'支撐 '+sup.toLocaleString()+'（距 '+(price-sup).toLocaleString()+'）')+'・台指期 '+Math.round(price).toLocaleString()+'・'+(price>res?'已站上壓力 '+res.toLocaleString():'壓力 '+res.toLocaleString()+'（距 '+(res-price).toLocaleString()+'）')+'</p>';}
  renderGlobalStrip();fiveSteps();
  // Top5 摘要 chips + 個股分析指數摘要
  let chips=document.getElementById('top5Chips');
