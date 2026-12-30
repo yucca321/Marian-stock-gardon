@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T05:30:26.317Z",
+ "updatedAt": "2026-12-30T05:35:30.269Z",
  "timezone": "Asia/Taipei",
  "session": "day",
  "source": "期交所 MIS 一般交易台指期近一 TXF via GitHub Actions",
@@ -512,9 +512,7 @@
    "dataTime": "2026-12-30T05:30:00.000Z"
   }
  },
- "errors": [
-  "TWSE MIS: The operation was aborted due to timeout"
- ],
+ "errors": [],
  "index": {
   "name": "集中市場加權指數",
   "price": 39082.23,
@@ -528,32 +526,43 @@
   "date": "20261230",
   "dataTime": "2026-12-30T05:30:00.000Z"
  },
+ "otcIndex": {
+  "name": "櫃買指數",
+  "price": 299.96,
+  "prev": 300.75,
+  "chg": -0.26,
+  "open": 300.8,
+  "high": 300.9,
+  "low": 296.8,
+  "volume": null,
+  "time": "13:33:00"
+ },
  "stockSource": "鉅亨個股批次報價（今天盤中）",
  "global": {
-  "updatedAt": "2026-12-30T05:31:09.801Z",
+  "updatedAt": "2026-12-30T05:35:33.968Z",
   "rows": [
    {
     "key": "ES",
     "name": "標普期貨",
-    "price": 7465.5,
-    "chg": 0.141,
-    "time": "2026-12-30T05:21:07.000Z",
+    "price": 7465.25,
+    "chg": 0.137,
+    "time": "2026-12-30T05:25:30.000Z",
     "status": "live"
    },
    {
     "key": "NQ",
     "name": "那指100期貨",
-    "price": 28136.25,
-    "chg": 0.412,
-    "time": "2026-12-30T05:21:08.000Z",
+    "price": 28135.5,
+    "chg": 0.41,
+    "time": "2026-12-30T05:25:30.000Z",
     "status": "live"
    },
    {
     "key": "YM",
     "name": "道瓊期貨",
-    "price": 50832,
-    "chg": 0.039,
-    "time": "2026-12-30T05:20:44.000Z",
+    "price": 50831,
+    "chg": 0.037,
+    "time": "2026-12-30T05:25:19.000Z",
     "status": "live"
    },
    {
@@ -607,9 +616,9 @@
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 106.767,
-    "chg": -0.037,
-    "time": "2026-12-30T05:21:07.000Z",
+    "price": 106.771,
+    "chg": -0.033,
+    "time": "2026-12-30T05:25:31.000Z",
     "status": "live"
    },
    {
@@ -624,16 +633,16 @@
     "key": "VIX",
     "name": "VIX",
     "price": 15.55,
-    "chg": -49.806,
+    "chg": 0.778,
     "time": "2026-12-29T21:15:01.000Z",
     "status": "closed"
    },
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 48650.72,
-    "chg": -0.683,
-    "time": "2026-12-30T05:31:07.000Z",
+    "price": 48555.76,
+    "chg": -0.877,
+    "time": "2026-12-30T05:35:28.000Z",
     "status": "live"
    }
   ]
@@ -650,34 +659,34 @@
   "open": 38856,
   "high": 39329,
   "low": 38580,
-  "volume": 40332,
-  "time": "13:31:09",
+  "volume": 40637,
+  "time": "13:35:33",
   "date": "20261230",
-  "dataTime": "2026-12-30T05:31:09.000Z",
-  "fetchedAt": "2026-12-30T05:30:26.317Z",
+  "dataTime": "2026-12-30T05:35:33.000Z",
+  "fetchedAt": "2026-12-30T05:35:30.269Z",
   "session": "day",
   "source": "期交所 MIS 一般交易台指期近一 TXF",
   "sourceUrl": "https://mis.taifex.com.tw/futures/"
  },
  "asia": {
   "N225": {
-   "close": 61036.15,
-   "chg": 0.461,
-   "time": "2026-12-30T05:16:05.000Z"
+   "close": 61012.56,
+   "chg": 0.423,
+   "time": "2026-12-30T05:20:30.000Z"
   },
   "KS11": {
-   "close": 5167.35,
-   "chg": -1.357,
-   "time": "2026-12-30T05:11:10.000Z"
+   "close": 5174.81,
+   "chg": -1.215,
+   "time": "2026-12-30T05:15:30.000Z"
   },
-  "updatedAt": "2026-12-30T05:31:10.974Z",
+  "updatedAt": "2026-12-30T05:35:35.124Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "heartbeat": {
-  "ranAt": "2026-12-30T05:31:10.975Z",
+  "ranAt": "2026-12-30T05:35:35.124Z",
   "session": "day",
-  "futuresTime": "2026-12-30T05:31:09.000Z",
-  "errors": 1
+  "futuresTime": "2026-12-30T05:35:33.000Z",
+  "errors": 0
  },
  "basis": 149
 }
