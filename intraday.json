@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T00:30:27.053Z",
+ "updatedAt": "2026-12-31T00:35:31.654Z",
  "timezone": "Asia/Taipei",
  "session": "premarket",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤） via GitHub Actions",
@@ -514,7 +514,7 @@
  },
  "errors": [],
  "global": {
-  "updatedAt": "2026-12-31T00:30:27.290Z",
+  "updatedAt": "2026-12-31T00:35:31.826Z",
   "rows": [
    {
     "key": "ES",
@@ -522,7 +522,7 @@
     "price": 7383.75,
     "chg": null,
     "time": "2026-12-31T00:04:55.000Z",
-    "status": "live"
+    "status": "stale"
    },
    {
     "key": "NQ",
@@ -530,7 +530,7 @@
     "price": 27793.75,
     "chg": null,
     "time": "2026-12-31T00:04:59.000Z",
-    "status": "live"
+    "status": "stale"
    },
    {
     "key": "YM",
@@ -538,7 +538,7 @@
     "price": 50280,
     "chg": null,
     "time": "2026-12-31T00:04:22.000Z",
-    "status": "live"
+    "status": "stale"
    },
    {
     "key": "SOX",
@@ -615,9 +615,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 50647.56,
-    "chg": 5.209,
-    "time": "2026-12-31T00:30:20.000Z",
+    "price": 50886.37,
+    "chg": 5.705,
+    "time": "2026-12-31T00:35:21.000Z",
     "status": "live"
    }
   ]
@@ -638,7 +638,7 @@
   "time": "04:59:59",
   "date": "20261231",
   "dataTime": "2026-12-30T20:59:59.000Z",
-  "fetchedAt": "2026-12-31T00:30:27.053Z",
+  "fetchedAt": "2026-12-31T00:35:31.654Z",
   "session": "premarket",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -654,7 +654,7 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-31T00:30:27.629Z",
+  "updatedAt": "2026-12-31T00:35:32.151Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -670,9 +670,9 @@
   "date": "20261230",
   "dataTime": "2026-12-30T05:33:15.000Z"
  },
- "indexStale": "2026-12-31T00:25:26.718Z",
+ "indexStale": "2026-12-31T00:30:27.053Z",
  "heartbeat": {
-  "ranAt": "2026-12-31T00:30:27.634Z",
+  "ranAt": "2026-12-31T00:35:32.157Z",
   "session": "premarket",
   "futuresTime": "2026-12-30T20:59:59.000Z",
   "errors": 0
