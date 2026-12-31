@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T07:51:02.449Z",
+ "updatedAt": "2026-12-31T07:56:05.180Z",
  "timezone": "Asia/Taipei",
  "session": "night",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤） via GitHub Actions（個股/加權=日盤收盤保留）",
@@ -514,7 +514,7 @@
  },
  "errors": [],
  "global": {
-  "updatedAt": "2026-12-31T07:51:02.704Z",
+  "updatedAt": "2026-12-31T07:56:05.418Z",
   "rows": [
    {
     "key": "ES",
@@ -591,9 +591,9 @@
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 107.11,
-    "chg": 0.103,
-    "time": "2026-12-31T07:41:01.000Z",
+    "price": 107.125,
+    "chg": 0.117,
+    "time": "2026-12-31T07:46:03.000Z",
     "status": "live"
    },
    {
@@ -615,9 +615,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 51245.47,
-    "chg": 5.513,
-    "time": "2026-12-31T07:50:56.000Z",
+    "price": 51195.69,
+    "chg": 5.41,
+    "time": "2026-12-31T07:56:03.000Z",
     "status": "live"
    }
   ]
@@ -627,18 +627,18 @@
   "code": "TXF",
   "contract": "TXF",
   "dispName": "鉅亨網台指期近一",
-  "price": 38768,
+  "price": 38737,
   "prev": 38875,
-  "chg": -0.28,
-  "chgPoints": -107,
+  "chg": -0.35,
+  "chgPoints": -138,
   "open": 38780,
   "high": 38819,
   "low": 38652,
-  "volume": 1997,
-  "time": "15:50:28",
+  "volume": 2041,
+  "time": "15:55:02",
   "date": "20261231",
-  "dataTime": "2026-12-31T07:50:28.000Z",
-  "fetchedAt": "2026-12-31T07:51:02.449Z",
+  "dataTime": "2026-12-31T07:55:02.000Z",
+  "fetchedAt": "2026-12-31T07:56:05.180Z",
   "session": "night",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -654,7 +654,7 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-31T07:51:03.152Z",
+  "updatedAt": "2026-12-31T07:56:05.789Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -670,10 +670,10 @@
   "date": "20261231"
  },
  "heartbeat": {
-  "ranAt": "2026-12-31T07:51:03.157Z",
+  "ranAt": "2026-12-31T07:56:05.796Z",
   "session": "night",
-  "futuresTime": "2026-12-31T07:50:28.000Z",
+  "futuresTime": "2026-12-31T07:55:02.000Z",
   "errors": 0
  },
- "basis": -152
+ "basis": -183
 }
