@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T07:06:04.311Z",
+ "updatedAt": "2026-12-31T07:11:06.216Z",
  "timezone": "Asia/Taipei",
  "session": "night",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤） via GitHub Actions（個股/加權=日盤收盤保留）",
@@ -514,7 +514,7 @@
  },
  "errors": [],
  "global": {
-  "updatedAt": "2026-12-31T07:06:04.519Z",
+  "updatedAt": "2026-12-31T07:11:06.421Z",
   "rows": [
    {
     "key": "ES",
@@ -591,9 +591,9 @@
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 107.051,
-    "chg": 0.048,
-    "time": "2026-12-31T06:56:02.000Z",
+    "price": 107.047,
+    "chg": 0.044,
+    "time": "2026-12-31T07:01:03.000Z",
     "status": "live"
    },
    {
@@ -615,9 +615,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 50902.21,
-    "chg": 4.806,
-    "time": "2026-12-31T07:06:01.000Z",
+    "price": 50844.09,
+    "chg": 4.686,
+    "time": "2026-12-31T07:11:00.000Z",
     "status": "live"
    }
   ]
@@ -627,18 +627,18 @@
   "code": "TXF",
   "contract": "TXF",
   "dispName": "鉅亨網台指期近一",
-  "price": 38765,
+  "price": 38750,
   "prev": 38875,
-  "chg": -0.28,
-  "chgPoints": -110,
+  "chg": -0.32,
+  "chgPoints": -125,
   "open": 38780,
   "high": 38819,
-  "low": 38736,
-  "volume": 694,
-  "time": "15:05:54",
+  "low": 38727,
+  "volume": 825,
+  "time": "15:10:51",
   "date": "20261231",
-  "dataTime": "2026-12-31T07:05:54.000Z",
-  "fetchedAt": "2026-12-31T07:06:04.311Z",
+  "dataTime": "2026-12-31T07:10:51.000Z",
+  "fetchedAt": "2026-12-31T07:11:06.216Z",
   "session": "night",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -654,7 +654,7 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-31T07:06:04.962Z",
+  "updatedAt": "2026-12-31T07:11:06.789Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -670,10 +670,10 @@
   "date": "20261231"
  },
  "heartbeat": {
-  "ranAt": "2026-12-31T07:06:04.969Z",
+  "ranAt": "2026-12-31T07:11:06.794Z",
   "session": "night",
-  "futuresTime": "2026-12-31T07:05:54.000Z",
+  "futuresTime": "2026-12-31T07:10:51.000Z",
   "errors": 0
  },
- "basis": -155
+ "basis": -170
 }
