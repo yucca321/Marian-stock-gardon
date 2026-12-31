@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T21:51:16.303Z",
+ "updatedAt": "2026-12-31T21:56:00.564Z",
  "timezone": "Asia/Taipei",
  "session": "premarket",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤） via GitHub Actions",
@@ -514,7 +514,7 @@
  },
  "errors": [],
  "global": {
-  "updatedAt": "2026-12-31T21:51:16.931Z",
+  "updatedAt": "2026-12-31T21:56:00.762Z",
   "rows": [
    {
     "key": "ES",
@@ -545,7 +545,7 @@
     "name": "費半",
     "price": 9339.921,
     "chg": -1.595,
-    "time": "2026-12-31T21:51:13.000Z",
+    "time": "2026-12-31T21:55:59.000Z",
     "status": "closed"
    },
    {
@@ -591,9 +591,9 @@
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 107.475,
-    "chg": 0.444,
-    "time": "2026-12-31T21:41:15.000Z",
+    "price": 107.467,
+    "chg": 0.436,
+    "time": "2026-12-31T21:45:58.000Z",
     "status": "live"
    },
    {
@@ -615,9 +615,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 49368.78,
-    "chg": 1.132,
-    "time": "2026-12-31T21:51:13.000Z",
+    "price": 49365.93,
+    "chg": 1.127,
+    "time": "2026-12-31T21:55:50.000Z",
     "status": "live"
    }
   ]
@@ -638,7 +638,7 @@
   "time": "05:00:00",
   "date": "20270101",
   "dataTime": "2026-12-31T21:00:00.000Z",
-  "fetchedAt": "2026-12-31T21:51:16.303Z",
+  "fetchedAt": "2026-12-31T21:56:00.564Z",
   "session": "premarket",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -654,7 +654,7 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-31T21:51:17.188Z",
+  "updatedAt": "2026-12-31T21:56:01.205Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -669,9 +669,9 @@
   "time": "13:30:00",
   "date": "20261231"
  },
- "indexStale": "2026-12-31T21:46:01.492Z",
+ "indexStale": "2026-12-31T21:51:16.303Z",
  "heartbeat": {
-  "ranAt": "2026-12-31T21:51:17.193Z",
+  "ranAt": "2026-12-31T21:56:01.212Z",
   "session": "premarket",
   "futuresTime": "2026-12-31T21:00:00.000Z",
   "errors": 0
