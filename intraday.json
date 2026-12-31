@@ -1,8 +1,8 @@
 {
- "updatedAt": "2026-12-31T05:50:28.299Z",
+ "updatedAt": "2026-12-31T07:01:05.189Z",
  "timezone": "Asia/Taipei",
- "session": "day",
- "source": "期交所 MIS 一般交易台指期近一 TXF via GitHub Actions",
+ "session": "night",
+ "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤） via GitHub Actions（個股/加權=日盤收盤保留）",
  "stocks": {
   "1216": {
    "name": "統一",
@@ -513,56 +513,31 @@
   }
  },
  "errors": [],
- "index": {
-  "name": "集中市場加權指數",
-  "price": 38835.27,
-  "prev": 39075.91,
-  "chg": -0.62,
-  "open": 38903.94,
-  "high": 39039.16,
-  "low": 38490.02,
-  "volume": 7921614000,
-  "time": "13:33:15",
-  "date": "20261231",
-  "dataTime": "2026-12-31T05:33:15.000Z"
- },
- "otcIndex": {
-  "name": "櫃買指數",
-  "price": 302.22,
-  "prev": 299.96,
-  "chg": 0.75,
-  "open": 299.12,
-  "high": 304.45,
-  "low": 297.03,
-  "volume": null,
-  "time": "13:33:00"
- },
- "stockSource": "鉅亨個股批次報價（今天盤中）",
  "global": {
-  "updatedAt": "2026-12-31T05:50:31.735Z",
+  "updatedAt": "2026-12-31T07:01:05.365Z",
   "rows": [
    {
     "key": "ES",
     "name": "標普期貨",
-    "price": 7377.5,
+    "price": 7374.75,
     "chg": null,
-    "time": "2026-12-31T05:04:29.000Z",
+    "time": "2026-12-31T06:04:56.000Z",
     "status": "stale"
    },
    {
     "key": "NQ",
     "name": "那指100期貨",
-    "price": 27813.5,
+    "price": 27770.5,
     "chg": null,
-    "time": "2026-12-31T05:04:59.000Z",
+    "time": "2026-12-31T06:04:59.000Z",
     "status": "stale"
    },
    {
     "key": "YM",
     "name": "道瓊期貨",
-    "price": 50152,
+    "price": 50146,
     "chg": null,
-    "time": "2026-12-31T05:04:51.000Z",
+    "time": "2026-12-31T06:04:52.000Z",
     "status": "stale"
    },
    {
@@ -616,16 +591,16 @@
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 107.038,
-    "chg": 0.036,
-    "time": "2026-12-31T05:40:29.000Z",
+    "price": 107.045,
+    "chg": 0.042,
+    "time": "2026-12-31T06:51:02.000Z",
     "status": "live"
    },
    {
     "key": "TNX",
     "name": "美10年債殖利率",
     "price": 5.056,
-    "chg": -0.158,
+    "chg": -50.04,
     "time": "2026-12-30T19:59:54.000Z",
     "status": "closed"
    },
@@ -640,9 +615,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 51180.36,
-    "chg": 5.25,
-    "time": "2026-12-31T05:50:26.000Z",
+    "price": 50874.81,
+    "chg": 4.661,
+    "time": "2026-12-31T07:00:59.000Z",
     "status": "live"
    }
   ]
@@ -650,23 +625,23 @@
  "futures": {
   "name": "台指期近一",
   "code": "TXF",
-  "contract": "TXFA7-F",
-  "dispName": "臺指期017",
-  "price": 38870,
-  "prev": 39190,
-  "chg": -0.82,
-  "chgPoints": -320,
-  "open": 38425,
-  "high": 39205,
-  "low": 38424,
-  "volume": 38282,
-  "time": "13:44:59",
+  "contract": "TXF",
+  "dispName": "鉅亨網台指期近一",
+  "price": 38798,
+  "prev": 38875,
+  "chg": -0.2,
+  "chgPoints": -77,
+  "open": 38780,
+  "high": 38819,
+  "low": 38780,
+  "volume": 271,
+  "time": "15:00:53",
   "date": "20261231",
-  "dataTime": "2026-12-31T05:44:59.000Z",
-  "fetchedAt": "2026-12-31T05:50:28.299Z",
-  "session": "day",
-  "source": "期交所 MIS 一般交易台指期近一 TXF",
-  "sourceUrl": "https://mis.taifex.com.tw/futures/"
+  "dataTime": "2026-12-31T07:00:53.000Z",
+  "fetchedAt": "2026-12-31T07:01:05.189Z",
+  "session": "night",
+  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤）",
+  "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
  },
  "asia": {
   "N225": {
@@ -679,14 +654,26 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-31T05:50:32.062Z",
+  "updatedAt": "2026-12-31T07:01:05.759Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
+ "index": {
+  "name": "發行量加權股價指數",
+  "price": 38919.76,
+  "prev": 39075.91,
+  "chg": -0.4,
+  "open": null,
+  "high": 38985.56,
+  "low": 38490.02,
+  "volume": null,
+  "time": "13:30:00",
+  "date": "20261231"
+ },
  "heartbeat": {
-  "ranAt": "2026-12-31T05:50:32.062Z",
-  "session": "day",
-  "futuresTime": "2026-12-31T05:44:59.000Z",
+  "ranAt": "2026-12-31T07:01:05.765Z",
+  "session": "night",
+  "futuresTime": "2026-12-31T07:00:53.000Z",
   "errors": 0
  },
- "basis": 35
+ "basis": -122
 }
