@@ -11,14 +11,22 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 20}
+      - uses: actions/checkout@v5
+        with: {ref: main}
+      - uses: actions/setup-node@v5
+        with: {node-version: 22}
       - run: node scripts/update-data.mjs
       - name: Commit data.json if changed
         run: |
           git config user.name "marian-garden-bot"
           git config user.email "actions@github.com"
           git add data.json
-          git diff --cached --quiet || git commit -m "data: daily public update $(date -u +%F)"
-          git push
+          if git diff --cached --quiet; then echo "no change, skip push"; exit 0; fi
+          git commit -m "data: daily public update $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main || { git checkout --theirs data.json; git add data.json; GIT_EDITOR=true git rebase --continue; }
+            sleep $((i * 3))
+          done
+          echo "push still failing after retries"; exit 1
