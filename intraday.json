@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T21:10:57.835Z",
+ "updatedAt": "2026-12-31T21:14:31.973Z",
  "timezone": "Asia/Taipei",
  "session": "premarket",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤） via GitHub Actions",
@@ -514,7 +514,7 @@
  },
  "errors": [],
  "global": {
-  "updatedAt": "2026-12-31T21:10:58.095Z",
+  "updatedAt": "2026-12-31T21:14:32.218Z",
   "rows": [
    {
     "key": "ES",
@@ -545,7 +545,7 @@
     "name": "費半",
     "price": 9339.921,
     "chg": -1.595,
-    "time": "2026-12-31T21:10:53.000Z",
+    "time": "2026-12-31T21:14:30.000Z",
     "status": "closed"
    },
    {
@@ -591,9 +591,9 @@
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 107.504,
-    "chg": 0.471,
-    "time": "2026-12-31T21:00:56.000Z",
+    "price": 107.493,
+    "chg": 0.461,
+    "time": "2026-12-31T21:04:30.000Z",
     "status": "live"
    },
    {
@@ -607,17 +607,17 @@
    {
     "key": "VIX",
     "name": "VIX",
-    "price": 17.78,
-    "chg": 5.738,
-    "time": "2026-12-31T20:55:46.000Z",
+    "price": 17.72,
+    "chg": 5.37,
+    "time": "2026-12-31T20:59:16.000Z",
     "status": "live"
    },
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 49114.77,
-    "chg": 0.612,
-    "time": "2026-12-31T21:10:54.000Z",
+    "price": 49193.42,
+    "chg": 0.773,
+    "time": "2026-12-31T21:14:29.000Z",
     "status": "live"
    }
   ]
@@ -638,7 +638,7 @@
   "time": "05:00:00",
   "date": "20270101",
   "dataTime": "2026-12-31T21:00:00.000Z",
-  "fetchedAt": "2026-12-31T21:10:57.835Z",
+  "fetchedAt": "2026-12-31T21:14:31.973Z",
   "session": "premarket",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -654,7 +654,7 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-31T21:10:58.702Z",
+  "updatedAt": "2026-12-31T21:14:32.561Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -669,9 +669,9 @@
   "time": "13:30:00",
   "date": "20261231"
  },
- "indexStale": "2026-12-31T21:05:56.261Z",
+ "indexStale": "2026-12-31T21:10:57.835Z",
  "heartbeat": {
-  "ranAt": "2026-12-31T21:10:58.713Z",
+  "ranAt": "2026-12-31T21:14:32.568Z",
   "session": "premarket",
   "futuresTime": "2026-12-31T21:00:00.000Z",
   "errors": 0
