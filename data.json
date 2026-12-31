@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T15:25:49.059Z",
+ "updatedAt": "2026-12-31T16:38:00.536Z",
  "timezone": "Asia/Taipei",
  "source": "TWSE/TPEx/Stooq/Yahoo/CoinGecko/GoogleNewsRSS",
  "stocks": {
@@ -46115,45 +46115,45 @@
  },
  "chipsDate": "20261231",
  "us": {
-  "SPX": {
-   "date": "2026-12-31",
-   "close": 7279.1,
-   "chg": -0.71
-  },
   "DJI": {
    "date": "2026-12-31",
-   "close": 49602.95,
-   "chg": -0.72
+   "close": 49408.3,
+   "chg": -1.11
+  },
+  "SPX": {
+   "date": "2026-12-31",
+   "close": 7242.74,
+   "chg": -1.21
   },
   "NDQ": {
    "date": "2026-12-31",
-   "close": 24508.336,
-   "chg": -0.9
+   "close": 24364.71,
+   "chg": -1.48
   },
   "SOX": {
    "date": "2026-12-31",
-   "close": 9382.986,
-   "chg": -1.14
-  },
-  "NVDA": {
-   "date": "2026-12-31",
-   "close": 135.75,
-   "chg": -0.67
-  },
-  "VIX": {
-   "date": "2026-12-31",
-   "close": 17.49,
-   "chg": 3.98
-  },
-  "MU": {
-   "date": "2026-12-31",
-   "close": 689.239,
-   "chg": -1.29
+   "close": 9320.437,
+   "chg": -1.8
   },
   "TSM": {
    "date": "2026-12-31",
-   "close": 339.226,
-   "chg": -0.63
+   "close": 338.53,
+   "chg": -0.83
+  },
+  "NVDA": {
+   "date": "2026-12-31",
+   "close": 135,
+   "chg": -1.22
+  },
+  "VIX": {
+   "date": "2026-12-31",
+   "close": 18.58,
+   "chg": 10.46
+  },
+  "MU": {
+   "date": "2026-12-31",
+   "close": 683.785,
+   "chg": -2.07
   }
  },
  "asia": {
@@ -46167,19 +46167,19 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-31T15:26:27.514Z",
+  "updatedAt": "2026-12-31T16:38:44.145Z",
   "source": "data.json備援（Yahoo公開報價）"
  },
  "crypto": {
   "BTC": {
-   "usd": 50379,
-   "chg24h": 3.095330793638533
+   "usd": 49232,
+   "chg24h": 0.9454183869305789
   },
   "ETH": {
-   "usd": 1627.38,
-   "chg24h": 2.8371146911919323
+   "usd": 1586.62,
+   "chg24h": 0.7928227287419752
   },
-  "updatedAt": "2026-12-31T15:25:23.000Z"
+  "updatedAt": "2026-12-31T16:38:04.000Z"
  },
  "news": [
   {
@@ -46289,14 +46289,28 @@
    "judge": "費半下影站穩才接多"
   },
   {
-   "title": "〈美股盤後〉AI資安風暴延燒！標普驚現死亡交叉 費半挫近2% 美光摔逾4% - 鉅亨網",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE12YVFUNWJwRFZnQW9zNW5meWo0LXNEMHd5LU50OEZadTd6Y3I1MHZfRkhmNEoyUlJnemxnNmk5WHhSTExFNjNacWdyOFhKemM?oc=5",
-   "date": "Tue, 29 Dec 2026 21:56:18 GMT",
+   "title": "【美股盤前1231】聯準會議紀要公布！還有升息必要？｜豐雲學堂 2026 年 12 月 - 永豐金證券",
+   "url": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxQODZDZWJhNnhlLUtYSnJ5QkUxM3doREl2QjBoNlFXd1FfUkVHa3RqZFRFbnppWnVtekU2QTZ0clh4NHoyRnNtd2xLOUJUd2VWbU9KQ3I0Z2ZkZUlHQ3Vhb01yWTNaVFY1b2hUTF84ZDgtOHdfRVlDZVBLUVVOaE1MTjNtZWx5LV9wTjhBT0NnWVg2RUgwS3RxcGhXcThtSkY4dWp6Q2hUbXdLUXoyZ19RMzM1ZlVhNUpfSUhUamVpaW9vaHdQeE5vNDZEdl91M2g4SU9Ncjc4ek1lUzZQMnduWDVReXZrUXpyTFZ3ekg5X1Y5czU5RGtQQWo3bzJveExCak1Uc3dISkhacWdaU1dia203c01RMS1vWW1UZkI3d2ZKb18wbkc2UTdaLWRuc25LU0VBcDN1S3dEbkdVMUctaERnallBQWZ6UWlvYVhRWV9NbU9XLWNCVFoyd1hHdkZUSFpSUjBYVQ?oc=5",
+   "date": "Thu, 31 Dec 2026 09:22:17 GMT",
+   "topic": "美股 盤後",
+   "score": 14,
+   "hits": [
+    "美國數據",
+    "美股"
+   ],
+   "group": "美國數據",
+   "benefit": "數據降溫→科技權值",
+   "pressure": "數據過熱→高估值AI、費半",
+   "judge": "公布前降槓桿，公布後看那指守5MA"
+  },
+  {
+   "title": "美股收盤》道瓊跌493點連3黑！ 台積電ADR續挫 - 自由財經",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE41UGs5THU2ektsTzhIYVB1VGRLcklSZUlhREVXZ01WeEJ4VVRFZ2xyN0dYbnlWT3J3VHNkUmtQaXdOVGtRZ1lCS3BpSm9KVmVUMjZXNkMybVdmY2pKanAw0gFkQVVfeXFMTlN2czJqaVpLUEN6dWRORW1FNlhZZkphSXR2Y3kzOHZDeHhIbHR0Z0kwSFI3VVoyQzRINkwycjlhQklCV0FaY3YzbWxoNzdxNlNjLXFRdjZvUlNET2NVSWJfbFU3NQ?oc=5",
+   "date": "Wed, 30 Dec 2026 22:02:11 GMT",
    "topic": "輝達 台積電ADR 費半",
-   "score": 15,
+   "score": 12,
    "hits": [
     "半導體",
-    "後量子加密／資安",
     "美股"
    ],
    "group": "半導體",
@@ -46305,9 +46319,9 @@
    "judge": "費半下影站穩才接多"
   },
   {
-   "title": "美股收盤》道瓊跌493點連3黑！ 台積電ADR續挫 - 自由財經",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE41UGs5THU2ektsTzhIYVB1VGRLcklSZUlhREVXZ01WeEJ4VVRFZ2xyN0dYbnlWT3J3VHNkUmtQaXdOVGtRZ1lCS3BpSm9KVmVUMjZXNkMybVdmY2pKanAw0gFkQVVfeXFMTlN2czJqaVpLUEN6dWRORW1FNlhZZkphSXR2Y3kzOHZDeHhIbHR0Z0kwSFI3VVoyQzRINkwycjlhQklCV0FaY3YzbWxoNzdxNlNjLXFRdjZvUlNET2NVSWJfbFU3NQ?oc=5",
-   "date": "Wed, 30 Dec 2026 22:02:11 GMT",
+   "title": "〈美股盤後〉Fed會議紀錄曝鷹訊！道瓊跌近500點失守5萬點大關 輝達挫逾2% - 鉅亨網",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBiQlFXMlJfZFZCaVlBNFFqNHNnQ1F5N3lPM3FtS2VfQjRXRnRrTlNMTnJPSkhKZnJkT1pBLU5IYVNDZlVwQWpnT1laXzZuTUE?oc=5",
+   "date": "Wed, 30 Dec 2026 21:57:32 GMT",
    "topic": "輝達 台積電ADR 費半",
    "score": 12,
    "hits": [
@@ -46427,9 +46441,9 @@
    "judge": "公布前降槓桿，公布後看那指守5MA"
   },
   {
-   "title": "〈美股盤後〉AI資安風暴延燒！標普驚現死亡交叉 費半挫近2% 美光摔逾4% - Yahoo股市",
-   "url": "https://news.google.com/rss/articles/CBMingNBVV95cUxPVjJ0S3dSdWdTZTZBX0NDTnZCc2xHa2FaYkNabXZPVUEzLVhYSHExeGF6bHhJYVFHdVR4a3BJNlpfa3piREMzT0puUUVvcDdGUzRUaENsaXBLQXNvNkxmc3VrcVV5MGNjQ0Rfa3R4V3ZlQzNoc0RSM2Znb2lHU2MxQk9NaTZLZExkSjJISlpaQUpWRjFjYUxQOFJtNmNFaTRpQThfZkFoMWlkckxiMGtoRWtsT3Q4cGJjcnRaaG9RZ0hBSWhIaW1uTGNxejdpYS1MMkdlaDU0dlZ1QTNBcllvS3cxRll3WTBQVHAwY21vZ1p3WVNYeXJ1WHBDQkN3SXdaM3I4dHFBdGoxNFNSRVV4QlpTNWx2RTRaMXlVU0JLODRsSmRfX3BucmVXUkxTejJhN0doTXFjUUZQN2E4UENhU1J1UkM5TmNlQ3FTRFctd0U1Sk9CVFI4YTBPaWdEWGFBbVhNeXg2Mks1U0pfWUhkQ0RKMElqSFF2VTBaTEo3WXBxTXZuVkVPOVVpUUV6U2x6bW10Yk1TVGlidlFlLVE?oc=5",
-   "date": "Tue, 29 Dec 2026 21:55:09 GMT",
+   "title": "〈美股盤後〉AI資安風暴延燒！標普驚現死亡交叉 費半挫近2% 美光摔逾4% - 鉅亨網",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9uMXRLV3NDMUxOZUMtb1AyWUhfdGYxck1kREIxTTN0VUxuQWJ6VE1tbHlWTjVJeDB2cnV1MWZFMFVrVnNKLVJmVmZkVQ?oc=5",
+   "date": "Tue, 29 Dec 2026 21:56:18 GMT",
    "topic": "美股 盤後",
    "score": 11,
    "hits": [
@@ -46503,20 +46517,6 @@
    "judge": "AI大廠發布＝題材催化，拉回守支撐再看、噴出不追"
   },
   {
-   "title": "全球經濟指標 - 鉅亨網",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5MWDczb0VIbE5YVlR6aDRlcDBqNlhFWUNZVndjczlpX2xNUmt3WTVsQXhEbmFEUGVGVUR4YjNLUTdlUUl4a3ZmTnNRWk1hSjFf?oc=5",
-   "date": "Thu, 31 Dec 2026 13:44:05 GMT",
-   "topic": "非農 GDP 美國數據",
-   "score": 10,
-   "hits": [
-    "美國數據"
-   ],
-   "group": "美國數據",
-   "benefit": "數據降溫→科技權值",
-   "pressure": "數據過熱→高估值AI、費半",
-   "judge": "公布前降槓桿，公布後看那指守5MA"
-  },
-  {
    "title": "奇瑞汽車落腳越南設廠 恐遭美歐貿易制裁波及 - 行銷人",
    "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxQUzQ2Z0J0eG5nUHh3b19lLTNCUHdBaVByazEyR3dVOWpuQ3lzanZBOHVWNGZCVVI0UnJIRElkbXl4djlWQWNVN3JRMmY2SE16eGJrMGFodTlSbEowcU05cXZib1ZWN0hJbURNaVJQem1Td0ctZ242LU83VlJDWTZPMjlTSTVQRVJSVnBuZDFLbmxMbDVWYldRTmRPUUVJMkZ2Y3lhUUd4RW4zUjg2OEd4RlhoUHkyMkd0N3RwNE5CaDlkYm5fV1NxSFpzelhjRjRMdmlnNnpTdGs5Mm5LaHBQSGFhWFJmV2FoYm4wV1JhRVdwV0Q2a0xlalJ3bXh6SlY5ai0tbm5UcGxRN3BNQWJYVF9LQ2t3TldnSkF1bVl5cUx3dUdtbFdlUnBzN242M0lDQkd2cHB3R3kxRFMySkdmX01EQ09nbGcwUzk5RGNZNUo?oc=5",
    "date": "Thu, 31 Dec 2026 09:35:26 GMT",
@@ -46531,18 +46531,19 @@
    "judge": "短空情緒長線偏多，守支撐不追殺"
   },
   {
-   "title": "紅色供應鏈難以擺脫！為何川普狂打貿易戰，美國仍離不開中國？ - 天下雜誌",
-   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFB6M3NYQ29VNlZRc1dNb2hMcGJnX1U5V3FnejkzV1VFaTVGcV9lU3FRMGpzTkxnc3dTMG5aa2FzUmVyOG9LSmhKYlJmVEFqQQ?oc=5",
-   "date": "Thu, 31 Dec 2026 09:00:00 GMT",
-   "topic": "關稅 制裁",
+   "title": "AI資安風暴擴大連谷歌都被駭2027法人必收智易、智邦等3檔最新目標價一次看- 上市櫃 - 旺得富理財網",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5jZnZsTnNhbjVTeEFuQzFqT0tHa09yYnNpRm4weTUzZVM1X1YwRkszcTdRdXRzU0VyRk4tY0ZFVFNER2wwejk3MlFaX0hSU1pwWUxpSEEzdDBsNXJiMHRJMjZQY1JudUg1aUE?oc=5",
+   "date": "Thu, 31 Dec 2026 02:17:14 GMT",
+   "topic": "後量子加密 資安 台股",
    "score": 10,
    "hits": [
-    "重大政策"
+    "後量子加密／資安",
+    "台股籌碼"
    ],
-   "group": "重大政策",
-   "benefit": "台積電護城河、成熟製程、資安網通軍工",
-   "pressure": "AI伺服器合規、設備零件中國占比高",
-   "judge": "短空情緒長線偏多，守支撐不追殺"
+   "group": "後量子加密／資安",
+   "benefit": "普鴻6590、全景8272、精誠6214、中華資安7765、安碁6690",
+   "pressure": "追高已噴出的資安股",
+   "judge": "AI大廠發布＝題材催化，拉回守支撐再看、噴出不追"
   }
  ],
  "futuresK": [
@@ -47438,7 +47439,7 @@
   ],
   "chipsYi": -248.9,
   "marginChg": 19066,
-  "usAvg": -0.92
+  "usAvg": -1.5
  },
  "etfDividend": {
   "source": "TWSE TWT48U_ALL 除權除息預告表",
@@ -47817,7 +47818,7 @@
   }
  ],
  "regulation": {
-  "updatedAt": "2026-12-31T15:26:37.944Z",
+  "updatedAt": "2026-12-31T16:38:56.727Z",
   "map": {
    "1452": {
     "kind": "attention",
@@ -48078,12 +48079,10 @@
     "reason": "最近六個營業日(含當日)之累積週轉率為117.6%，當日週轉率達19.65%(第十款)"
    },
    "7819": {
-    "kind": "disposition",
-    "label": "⛔ 處置股",
-    "period": "1151224～1151231",
-    "interval": "約每2分鐘撮合",
-    "reason": "連續3個營業日",
-    "date": "20261223"
+    "kind": "attention",
+    "label": "⚠ 注意股",
+    "date": "20261231",
+    "reason": "最近三十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達124.29%(第二款)"
    },
    "7823": {
     "kind": "disposition",
@@ -48118,46 +48117,46 @@
   }
  },
  "global": {
-  "updatedAt": "2026-12-31T15:26:38.065Z",
+  "updatedAt": "2026-12-31T16:38:56.817Z",
   "rows": [
    {
     "key": "ES",
     "name": "標普期貨",
-    "price": 7350.25,
-    "chg": -0.558,
-    "time": "2026-12-31T15:04:59.000Z",
-    "status": "live"
+    "price": 7312.75,
+    "chg": -1.065,
+    "time": "2026-12-31T16:04:59.000Z",
+    "status": "stale"
    },
    {
     "key": "NQ",
     "name": "那指100期貨",
-    "price": 27639,
-    "chg": -0.648,
-    "time": "2026-12-31T15:04:59.000Z",
-    "status": "live"
+    "price": 27434.25,
+    "chg": -1.384,
+    "time": "2026-12-31T16:04:59.000Z",
+    "status": "stale"
    },
    {
     "key": "YM",
     "name": "道瓊期貨",
-    "price": 49996,
-    "chg": -0.634,
-    "time": "2026-12-31T15:04:59.000Z",
-    "status": "live"
+    "price": 49805,
+    "chg": -1.014,
+    "time": "2026-12-31T16:04:59.000Z",
+    "status": "stale"
    },
    {
     "key": "SOX",
     "name": "費半",
-    "price": 9380.941,
-    "chg": -1.163,
-    "time": "2026-12-31T15:26:36.000Z",
+    "price": 9321.214,
+    "chg": -1.793,
+    "time": "2026-12-31T16:38:54.000Z",
     "status": "live"
    },
    {
     "key": "TSM",
     "name": "台積電ADR",
-    "price": 339.048,
-    "chg": -0.683,
-    "time": "2026-12-31T15:26:37.000Z",
+    "price": 338.535,
+    "chg": -0.833,
+    "time": "2026-12-31T16:38:53.000Z",
     "status": "live"
    },
    {
@@ -48181,53 +48180,53 @@
     "name": "法國CAC40",
     "price": 8377.92,
     "chg": -0.322,
-    "time": "2026-12-31T15:11:30.000Z",
-    "status": "live"
+    "time": "2026-12-31T16:23:45.000Z",
+    "status": "closed"
    },
    {
     "key": "STOXX",
     "name": "歐洲Stoxx50",
     "price": 6311.32,
     "chg": 0.229,
-    "time": "2026-12-31T15:11:30.000Z",
+    "time": "2026-12-31T16:23:45.000Z",
     "status": "closed"
    },
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 107.19,
-    "chg": 0.178,
-    "time": "2026-12-31T15:16:36.000Z",
+    "price": 107.282,
+    "chg": 0.264,
+    "time": "2026-12-31T16:28:48.000Z",
     "status": "live"
    },
    {
     "key": "TNX",
     "name": "美10年債殖利率",
-    "price": 5.171,
-    "chg": 2.275,
-    "time": "2026-12-31T15:11:34.000Z",
+    "price": 5.185,
+    "chg": 2.551,
+    "time": "2026-12-31T16:23:54.000Z",
     "status": "live"
    },
    {
     "key": "VIX",
     "name": "VIX",
-    "price": 17.49,
-    "chg": 3.983,
-    "time": "2026-12-31T15:11:31.000Z",
+    "price": 18.61,
+    "chg": 10.661,
+    "time": "2026-12-31T16:23:46.000Z",
     "status": "live"
    },
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 50351.1,
-    "chg": 3.107,
-    "time": "2026-12-31T15:26:31.000Z",
+    "price": 49204.23,
+    "chg": 1.173,
+    "time": "2026-12-31T16:38:53.000Z",
     "status": "live"
    }
   ]
  },
  "heartbeat": {
-  "ranAt": "2026-12-31T15:26:38.076Z",
+  "ranAt": "2026-12-31T16:38:56.824Z",
   "screenDate": "20261231",
   "errors": 0
  }
