@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T03:55:44.038Z",
+ "updatedAt": "2026-12-31T04:00:28.283Z",
  "timezone": "Asia/Taipei",
  "session": "day",
  "source": "期交所 MIS 一般交易台指期近一 TXF via GitHub Actions",
@@ -513,7 +513,7 @@
   }
  },
  "errors": [
-  "TWSE MIS: The operation was aborted due to timeout"
+  "TWSE MIS: fetch failed"
  ],
  "index": {
   "name": "集中市場加權指數",
@@ -530,7 +530,7 @@
  },
  "stockSource": "鉅亨個股批次報價（今天盤中）",
  "global": {
-  "updatedAt": "2026-12-31T03:56:27.490Z",
+  "updatedAt": "2026-12-31T04:00:34.455Z",
   "rows": [
    {
     "key": "ES",
@@ -607,9 +607,9 @@
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 107.013,
-    "chg": 0.012,
-    "time": "2026-12-31T03:46:25.000Z",
+    "price": 107.006,
+    "chg": 0.006,
+    "time": "2026-12-31T03:50:32.000Z",
     "status": "live"
    },
    {
@@ -631,9 +631,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 51053.55,
-    "chg": 6.7,
-    "time": "2026-12-31T03:56:23.000Z",
+    "price": 51106.7,
+    "chg": 6.812,
+    "time": "2026-12-31T04:00:30.000Z",
     "status": "live"
    }
   ]
@@ -643,18 +643,18 @@
   "code": "TXF",
   "contract": "TXFA7-F",
   "dispName": "臺指期017",
-  "price": 39121,
+  "price": 39144,
   "prev": 39190,
-  "chg": -0.18,
-  "chgPoints": -69,
+  "chg": -0.12,
+  "chgPoints": -46,
   "open": 38425,
   "high": 39183,
   "low": 38424,
-  "volume": 26798,
-  "time": "11:56:27",
+  "volume": 27067,
+  "time": "12:00:34",
   "date": "20261231",
-  "dataTime": "2026-12-31T03:56:27.000Z",
-  "fetchedAt": "2026-12-31T03:55:44.038Z",
+  "dataTime": "2026-12-31T04:00:34.000Z",
+  "fetchedAt": "2026-12-31T04:00:28.283Z",
   "session": "day",
   "source": "期交所 MIS 一般交易台指期近一 TXF",
   "sourceUrl": "https://mis.taifex.com.tw/futures/"
@@ -670,14 +670,14 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-31T03:56:28.608Z",
+  "updatedAt": "2026-12-31T04:00:35.607Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "heartbeat": {
-  "ranAt": "2026-12-31T03:56:28.608Z",
+  "ranAt": "2026-12-31T04:00:35.608Z",
   "session": "day",
-  "futuresTime": "2026-12-31T03:56:27.000Z",
+  "futuresTime": "2026-12-31T04:00:34.000Z",
   "errors": 1
  },
- "basis": 149
+ "basis": 172
 }
