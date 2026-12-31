@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T03:00:31.246Z",
+ "updatedAt": "2026-12-31T03:05:26.796Z",
  "timezone": "Asia/Taipei",
  "session": "day",
  "source": "期交所 MIS 一般交易台指期近一 TXF via GitHub Actions",
@@ -530,7 +530,7 @@
  },
  "stockSource": "鉅亨個股批次報價（今天盤中）",
  "global": {
-  "updatedAt": "2026-12-31T03:01:14.754Z",
+  "updatedAt": "2026-12-31T03:06:10.240Z",
   "rows": [
    {
     "key": "ES",
@@ -607,9 +607,9 @@
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 106.974,
-    "chg": -0.024,
-    "time": "2026-12-31T02:51:12.000Z",
+    "price": 106.96,
+    "chg": -0.037,
+    "time": "2026-12-31T02:56:08.000Z",
     "status": "live"
    },
    {
@@ -631,9 +631,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 50830.15,
-    "chg": 6.234,
-    "time": "2026-12-31T03:01:11.000Z",
+    "price": 50810.47,
+    "chg": 6.192,
+    "time": "2026-12-31T03:06:06.000Z",
     "status": "live"
    }
   ]
@@ -643,18 +643,18 @@
   "code": "TXF",
   "contract": "TXFA7-F",
   "dispName": "臺指期017",
-  "price": 39075,
+  "price": 39036,
   "prev": 39190,
-  "chg": -0.29,
-  "chgPoints": -115,
+  "chg": -0.39,
+  "chgPoints": -154,
   "open": 38425,
   "high": 39183,
   "low": 38424,
-  "volume": 22849,
-  "time": "11:01:14",
+  "volume": 23342,
+  "time": "11:06:08",
   "date": "20261231",
-  "dataTime": "2026-12-31T03:01:14.000Z",
-  "fetchedAt": "2026-12-31T03:00:31.246Z",
+  "dataTime": "2026-12-31T03:06:08.000Z",
+  "fetchedAt": "2026-12-31T03:05:26.796Z",
   "session": "day",
   "source": "期交所 MIS 一般交易台指期近一 TXF",
   "sourceUrl": "https://mis.taifex.com.tw/futures/"
@@ -670,14 +670,14 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-31T03:01:15.813Z",
+  "updatedAt": "2026-12-31T03:06:10.788Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "heartbeat": {
-  "ranAt": "2026-12-31T03:01:15.814Z",
+  "ranAt": "2026-12-31T03:06:10.788Z",
   "session": "day",
-  "futuresTime": "2026-12-31T03:01:14.000Z",
+  "futuresTime": "2026-12-31T03:06:08.000Z",
   "errors": 1
  },
- "basis": 134
+ "basis": 95
 }
