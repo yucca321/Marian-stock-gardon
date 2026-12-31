@@ -1,30 +1,30 @@
 {
- "updatedAt": "2026-12-31T00:50:32.056Z",
+ "updatedAt": "2026-12-31T00:55:30.114Z",
  "timezone": "Asia/Taipei",
  "session": "day",
  "source": "期交所 MIS 一般交易台指期近一 TXF via GitHub Actions",
  "stocks": {
   "1216": {
    "name": "統一",
-   "price": 77.5,
+   "price": 77.2,
    "prev": 78,
-   "chg": -0.64,
+   "chg": -1.03,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:00"
+   "time": "08:55:06"
   },
   "2221": {
    "name": "大甲",
-   "price": 117.5,
+   "price": 114,
    "prev": 116.5,
-   "chg": 0.86,
+   "chg": -2.15,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:27"
+   "time": "08:54:48"
   },
   "2308": {
    "name": "台達電",
@@ -35,7 +35,7 @@
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:03"
+   "time": "08:55:09"
   },
   "2317": {
    "name": "鴻海",
@@ -46,84 +46,84 @@
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:06"
+   "time": "08:55:12"
   },
   "2327": {
    "name": "國巨*",
-   "price": 338,
+   "price": 330.5,
    "prev": 338.5,
-   "chg": -0.15,
+   "chg": -2.36,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:01"
+   "time": "08:55:12"
   },
   "2330": {
    "name": "台積電",
-   "price": 2135,
+   "price": 2150,
    "prev": 2175,
-   "chg": -1.84,
+   "chg": -1.15,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:04"
+   "time": "08:55:20"
   },
   "2344": {
    "name": "華邦電",
-   "price": 99.6,
+   "price": 99.5,
    "prev": 101.5,
-   "chg": -1.87,
+   "chg": -1.97,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:21"
+   "time": "08:55:17"
   },
   "2352": {
    "name": "佳世達",
-   "price": 26.8,
+   "price": 27.25,
    "prev": 27.45,
-   "chg": -2.37,
+   "chg": -0.73,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:58"
+   "time": "08:54:49"
   },
   "2376": {
    "name": "技嘉",
-   "price": 235,
+   "price": 260,
    "prev": 259,
-   "chg": -9.27,
+   "chg": 0.39,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:04"
+   "time": "08:55:05"
   },
   "2382": {
    "name": "廣達",
-   "price": 288.5,
+   "price": 285.5,
    "prev": 289,
-   "chg": -0.17,
+   "chg": -1.21,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:56"
+   "time": "08:55:07"
   },
   "2408": {
    "name": "南亞科",
-   "price": 278,
+   "price": 274,
    "prev": 283.5,
-   "chg": -1.94,
+   "chg": -3.35,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:04"
+   "time": "08:55:25"
   },
   "2451": {
    "name": "創見",
@@ -134,18 +134,18 @@
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:58"
+   "time": "08:55:24"
   },
   "2454": {
    "name": "聯發科",
-   "price": 3715,
+   "price": 3720,
    "prev": 3720,
-   "chg": -0.13,
+   "chg": 0,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:30"
+   "time": "08:55:06"
   },
   "2548": {
    "name": "華固",
@@ -156,73 +156,73 @@
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:55"
+   "time": "08:54:46"
   },
   "2609": {
    "name": "陽明",
-   "price": 62.4,
+   "price": 62.2,
    "prev": 62.5,
-   "chg": -0.16,
+   "chg": -0.48,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:01"
+   "time": "08:55:17"
   },
   "2851": {
    "name": "中再保",
-   "price": 48.25,
+   "price": 49,
    "prev": 48.7,
-   "chg": -0.92,
+   "chg": 0.62,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:39"
+   "time": "08:55:05"
   },
   "2892": {
    "name": "第一金",
-   "price": 32.35,
+   "price": 32.15,
    "prev": 32.35,
-   "chg": 0,
+   "chg": -0.62,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:58"
+   "time": "08:55:19"
   },
   "2912": {
    "name": "統一超",
-   "price": 201,
+   "price": 202,
    "prev": 203,
-   "chg": -0.99,
+   "chg": -0.49,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:22"
+   "time": "08:55:08"
   },
   "3036": {
    "name": "文曄",
-   "price": 207.5,
+   "price": 200.5,
    "prev": 207,
-   "chg": 0.24,
+   "chg": -3.14,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:25"
+   "time": "08:55:06"
   },
   "3037": {
    "name": "欣興",
-   "price": 660,
+   "price": 620,
    "prev": 631,
-   "chg": 4.6,
+   "chg": -1.74,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:59"
+   "time": "08:55:20"
   },
   "3045": {
    "name": "台灣大",
@@ -233,18 +233,18 @@
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:01"
+   "time": "08:55:11"
   },
   "3260": {
    "name": "威剛",
-   "price": 295,
+   "price": 294,
    "prev": 302,
-   "chg": -2.32,
+   "chg": -2.65,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:20"
+   "time": "08:55:06"
   },
   "3532": {
    "name": "台勝科",
@@ -255,7 +255,7 @@
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:10"
+   "time": "08:54:51"
   },
   "3702": {
    "name": "大聯大",
@@ -266,7 +266,7 @@
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:24"
+   "time": "08:55:20"
   },
   "4904": {
    "name": "遠傳",
@@ -277,7 +277,7 @@
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:59"
+   "time": "08:55:05"
   },
   "5013": {
    "name": "強新",
@@ -292,58 +292,58 @@
   },
   "5314": {
    "name": "世紀*",
-   "price": 20,
+   "price": 19.05,
    "prev": 19.1,
-   "chg": 4.71,
+   "chg": -0.26,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:27"
+   "time": "08:55:03"
   },
   "6213": {
    "name": "聯茂",
-   "price": 419,
+   "price": 421,
    "prev": 432,
-   "chg": -3.01,
+   "chg": -2.55,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:22"
+   "time": "08:55:03"
   },
   "6488": {
    "name": "環球晶",
-   "price": 591,
+   "price": 588,
    "prev": 571,
-   "chg": 3.5,
+   "chg": 2.98,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:58"
+   "time": "08:55:09"
   },
   "6669": {
    "name": "緯穎",
-   "price": 1630,
+   "price": 1590,
    "prev": 1650,
-   "chg": -1.21,
+   "chg": -3.64,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:58"
+   "time": "08:55:19"
   },
   "6770": {
    "name": "力積電",
-   "price": 47.5,
+   "price": 47.4,
    "prev": 47.9,
-   "chg": -0.84,
+   "chg": -1.04,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:13"
+   "time": "08:55:24"
   },
   "8926": {
    "name": "台汽電",
@@ -354,18 +354,18 @@
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:32"
+   "time": "08:54:02"
   },
   "0050": {
    "name": "元大台灣50",
-   "price": 90.8,
+   "price": 90.5,
    "prev": 91.5,
-   "chg": -0.77,
+   "chg": -1.09,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:04"
+   "time": "08:55:10"
   },
   "0056": {
    "name": "元大高股息",
@@ -376,7 +376,7 @@
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:09"
+   "time": "08:55:10"
   },
   "00878": {
    "name": "國泰永續高股息",
@@ -387,18 +387,18 @@
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:06"
+   "time": "08:55:01"
   },
   "00919": {
    "name": "群益台灣精選高息",
-   "price": 26.3,
+   "price": 26.18,
    "prev": 26.37,
-   "chg": -0.27,
+   "chg": -0.72,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:50:02"
+   "time": "08:55:03"
   },
   "00713": {
    "name": "元大台灣高息低波",
@@ -409,7 +409,7 @@
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:58"
+   "time": "08:55:29"
   },
   "00918": {
    "name": "大華優利高填息30",
@@ -420,18 +420,18 @@
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:52"
+   "time": "08:55:18"
   },
   "006208": {
    "name": "富邦台50",
-   "price": 205.9,
+   "price": 205.5,
    "prev": 205.9,
-   "chg": 0,
+   "chg": -0.19,
    "open": null,
    "high": null,
    "low": null,
    "volume": 0,
-   "time": "08:49:38"
+   "time": "08:55:14"
   }
  },
  "errors": [
@@ -460,7 +460,7 @@
   "time": "07:50:00"
  },
  "global": {
-  "updatedAt": "2026-12-31T00:50:36.075Z",
+  "updatedAt": "2026-12-31T00:55:32.129Z",
   "rows": [
    {
     "key": "ES",
@@ -537,10 +537,10 @@
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 106.981,
-    "chg": -0.018,
-    "time": "2026-12-30T23:04:56.000Z",
-    "status": "stale"
+    "price": 106.951,
+    "chg": -0.046,
+    "time": "2026-12-31T00:45:29.000Z",
+    "status": "live"
    },
    {
     "key": "TNX",
@@ -561,9 +561,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 50827.2,
-    "chg": 5.583,
-    "time": "2026-12-31T00:50:34.000Z",
+    "price": 50964.4,
+    "chg": 5.868,
+    "time": "2026-12-31T00:55:25.000Z",
     "status": "live"
    }
   ]
@@ -573,18 +573,18 @@
   "code": "TXF",
   "contract": "TXFA7-F",
   "dispName": "臺指期017",
-  "price": 38671,
+  "price": 38628,
   "prev": 39190,
-  "chg": -1.32,
-  "chgPoints": -519,
+  "chg": -1.43,
+  "chgPoints": -562,
   "open": 38425,
   "high": 38690,
   "low": 38424,
-  "volume": 1976,
-  "time": "08:50:30",
+  "volume": 2375,
+  "time": "08:55:31",
   "date": "20261231",
-  "dataTime": "2026-12-31T00:50:30.000Z",
-  "fetchedAt": "2026-12-31T00:50:32.056Z",
+  "dataTime": "2026-12-31T00:55:31.000Z",
+  "fetchedAt": "2026-12-31T00:55:30.114Z",
   "session": "day",
   "source": "期交所 MIS 一般交易台指期近一 TXF",
   "sourceUrl": "https://mis.taifex.com.tw/futures/"
@@ -600,13 +600,13 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-31T00:50:37.290Z",
+  "updatedAt": "2026-12-31T00:55:33.473Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "heartbeat": {
-  "ranAt": "2026-12-31T00:50:37.290Z",
+  "ranAt": "2026-12-31T00:55:33.473Z",
   "session": "day",
-  "futuresTime": "2026-12-31T00:50:30.000Z",
+  "futuresTime": "2026-12-31T00:55:31.000Z",
   "errors": 1
  }
 }
