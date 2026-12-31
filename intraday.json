@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T21:14:31.973Z",
+ "updatedAt": "2026-12-31T21:15:56.850Z",
  "timezone": "Asia/Taipei",
  "session": "premarket",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤） via GitHub Actions",
@@ -514,7 +514,7 @@
  },
  "errors": [],
  "global": {
-  "updatedAt": "2026-12-31T21:14:32.218Z",
+  "updatedAt": "2026-12-31T21:15:57.195Z",
   "rows": [
    {
     "key": "ES",
@@ -545,15 +545,15 @@
     "name": "費半",
     "price": 9339.921,
     "chg": -1.595,
-    "time": "2026-12-31T21:14:30.000Z",
+    "time": "2026-12-31T21:15:54.000Z",
     "status": "closed"
    },
    {
     "key": "TSM",
     "name": "台積電ADR",
-    "price": 339.305,
-    "chg": -0.608,
-    "time": "2026-12-31T20:59:58.000Z",
+    "price": 339.09,
+    "chg": -0.671,
+    "time": "2026-12-31T21:00:02.000Z",
     "status": "closed"
    },
    {
@@ -591,9 +591,9 @@
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 107.493,
-    "chg": 0.461,
-    "time": "2026-12-31T21:04:30.000Z",
+    "price": 107.491,
+    "chg": 0.459,
+    "time": "2026-12-31T21:05:55.000Z",
     "status": "live"
    },
    {
@@ -607,17 +607,17 @@
    {
     "key": "VIX",
     "name": "VIX",
-    "price": 17.72,
-    "chg": 5.37,
-    "time": "2026-12-31T20:59:16.000Z",
-    "status": "live"
+    "price": 17.7,
+    "chg": 5.235,
+    "time": "2026-12-31T21:00:46.000Z",
+    "status": "closed"
    },
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 49193.42,
-    "chg": 0.773,
-    "time": "2026-12-31T21:14:29.000Z",
+    "price": 49207.63,
+    "chg": 0.802,
+    "time": "2026-12-31T21:15:55.000Z",
     "status": "live"
    }
   ]
@@ -638,7 +638,7 @@
   "time": "05:00:00",
   "date": "20270101",
   "dataTime": "2026-12-31T21:00:00.000Z",
-  "fetchedAt": "2026-12-31T21:14:31.973Z",
+  "fetchedAt": "2026-12-31T21:15:56.850Z",
   "session": "premarket",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -654,7 +654,7 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-31T21:14:32.561Z",
+  "updatedAt": "2026-12-31T21:15:57.593Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -669,9 +669,9 @@
   "time": "13:30:00",
   "date": "20261231"
  },
- "indexStale": "2026-12-31T21:10:57.835Z",
+ "indexStale": "2026-12-31T21:14:31.973Z",
  "heartbeat": {
-  "ranAt": "2026-12-31T21:14:32.568Z",
+  "ranAt": "2026-12-31T21:15:57.602Z",
   "session": "premarket",
   "futuresTime": "2026-12-31T21:00:00.000Z",
   "errors": 0
