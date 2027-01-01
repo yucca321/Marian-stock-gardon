@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T21:56:00.564Z",
+ "updatedAt": "2027-01-01T00:00:25.187Z",
  "timezone": "Asia/Taipei",
  "session": "premarket",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤） via GitHub Actions",
@@ -514,30 +514,30 @@
  },
  "errors": [],
  "global": {
-  "updatedAt": "2026-12-31T21:56:00.762Z",
+  "updatedAt": "2027-01-01T00:00:25.352Z",
   "rows": [
    {
     "key": "ES",
     "name": "標普期貨",
-    "price": 7313.75,
-    "chg": -1.052,
-    "time": "2026-12-31T21:04:59.000Z",
+    "price": 7306,
+    "chg": null,
+    "time": "2026-12-31T21:59:58.000Z",
     "status": "stale"
    },
    {
     "key": "NQ",
     "name": "那指100期貨",
-    "price": 27500.75,
-    "chg": -1.145,
-    "time": "2026-12-31T21:04:59.000Z",
+    "price": 27471,
+    "chg": null,
+    "time": "2026-12-31T21:59:57.000Z",
     "status": "stale"
    },
    {
     "key": "YM",
     "name": "道瓊期貨",
-    "price": 49779,
-    "chg": -1.065,
-    "time": "2026-12-31T21:04:59.000Z",
+    "price": 49730,
+    "chg": null,
+    "time": "2026-12-31T21:59:58.000Z",
     "status": "stale"
    },
    {
@@ -545,7 +545,7 @@
     "name": "費半",
     "price": 9339.921,
     "chg": -1.595,
-    "time": "2026-12-31T21:55:59.000Z",
+    "time": "2026-12-31T22:15:59.000Z",
     "status": "closed"
    },
    {
@@ -591,10 +591,10 @@
    {
     "key": "DXY",
     "name": "美元指數",
-    "price": 107.467,
-    "chg": 0.436,
-    "time": "2026-12-31T21:45:58.000Z",
-    "status": "live"
+    "price": 107.447,
+    "chg": 0.418,
+    "time": "2026-12-31T23:00:03.000Z",
+    "status": "stale"
    },
    {
     "key": "TNX",
@@ -615,9 +615,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 49365.93,
-    "chg": 1.127,
-    "time": "2026-12-31T21:55:50.000Z",
+    "price": 49329.99,
+    "chg": -1.242,
+    "time": "2027-01-01T00:00:19.000Z",
     "status": "live"
    }
   ]
@@ -638,7 +638,7 @@
   "time": "05:00:00",
   "date": "20270101",
   "dataTime": "2026-12-31T21:00:00.000Z",
-  "fetchedAt": "2026-12-31T21:56:00.564Z",
+  "fetchedAt": "2027-01-01T00:00:25.187Z",
   "session": "premarket",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤收盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -654,7 +654,7 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2026-12-31T21:56:01.205Z",
+  "updatedAt": "2027-01-01T00:00:25.682Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -669,9 +669,9 @@
   "time": "13:30:00",
   "date": "20261231"
  },
- "indexStale": "2026-12-31T21:51:16.303Z",
+ "indexStale": "2026-12-31T21:56:00.564Z",
  "heartbeat": {
-  "ranAt": "2026-12-31T21:56:01.212Z",
+  "ranAt": "2027-01-01T00:00:25.689Z",
   "session": "premarket",
   "futuresTime": "2026-12-31T21:00:00.000Z",
   "errors": 0
