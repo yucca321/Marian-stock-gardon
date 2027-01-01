@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T03:15:21.346Z",
+ "updatedAt": "2027-01-01T03:20:24.075Z",
  "timezone": "Asia/Taipei",
  "session": "day",
  "source": "鉅亨網台指期近一公開報價（Refinitiv） via GitHub Actions",
@@ -435,12 +435,33 @@
   }
  },
  "errors": [
-  "TWSE MIS: Expected property name or '}' in JSON at position 10 (line 2 column 9)",
   "Cnyes stocks: Cnyes stocks empty",
   "TAIFEX MIS TXF: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
  ],
+ "index": {
+  "name": "發行量加權股價指數",
+  "price": 38835.27,
+  "prev": 39075.91,
+  "chg": -0.62,
+  "open": 38903.94,
+  "high": 39039.16,
+  "low": 38490.02,
+  "volume": null,
+  "time": "13:33:00"
+ },
+ "otcIndex": {
+  "name": "櫃買指數",
+  "price": 302.22,
+  "prev": 299.96,
+  "chg": 0.75,
+  "open": 299.12,
+  "high": 304.45,
+  "low": 297.03,
+  "volume": null,
+  "time": "13:33:00"
+ },
  "global": {
-  "updatedAt": "2027-01-01T03:15:26.241Z",
+  "updatedAt": "2027-01-01T03:20:25.957Z",
   "rows": [
    {
     "key": "ES",
@@ -541,9 +562,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 49264.38,
-    "chg": -3.538,
-    "time": "2027-01-01T03:15:20.000Z",
+    "price": 49252.95,
+    "chg": -3.56,
+    "time": "2027-01-01T03:20:21.000Z",
     "status": "live"
    }
   ]
@@ -564,7 +585,7 @@
   "time": "05:00:00",
   "date": "20270101",
   "dataTime": "2026-12-31T21:00:00.000Z",
-  "fetchedAt": "2027-01-01T03:15:21.346Z",
+  "fetchedAt": "2027-01-01T03:20:24.075Z",
   "session": "day",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -580,26 +601,14 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2027-01-01T03:15:38.725Z",
+  "updatedAt": "2027-01-01T03:20:38.625Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
- "index": {
-  "name": "發行量加權股價指數",
-  "price": 38835.27,
-  "prev": 39075.91,
-  "chg": -0.62,
-  "open": 38903.94,
-  "high": 39039.16,
-  "low": 38490.02,
-  "volume": null,
-  "time": "13:33:00"
- },
- "indexStale": "2027-01-01T03:10:23.450Z",
  "heartbeat": {
-  "ranAt": "2027-01-01T03:15:38.726Z",
+  "ranAt": "2027-01-01T03:20:38.625Z",
   "session": "day",
   "futuresTime": "2026-12-31T21:00:00.000Z",
-  "errors": 3
+  "errors": 2
  },
  "basis": -469
 }
