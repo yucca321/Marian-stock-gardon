@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T04:20:39.856Z",
+ "updatedAt": "2027-01-01T04:25:33.104Z",
  "timezone": "Asia/Taipei",
  "session": "day",
  "source": "鉅亨網台指期近一公開報價（Refinitiv） via GitHub Actions",
@@ -461,7 +461,7 @@
   "time": "13:33:00"
  },
  "global": {
-  "updatedAt": "2027-01-01T04:20:49.259Z",
+  "updatedAt": "2027-01-01T04:25:38.000Z",
   "rows": [
    {
     "key": "ES",
@@ -524,7 +524,7 @@
     "name": "法國CAC40",
     "price": 8377.92,
     "chg": -0.322,
-    "time": "2026-12-31T16:30:00.000Z",
+    "time": "2026-12-31T17:05:02.000Z",
     "status": "closed"
    },
    {
@@ -556,15 +556,15 @@
     "name": "VIX",
     "price": 17.69,
     "chg": 5.172,
-    "time": "2026-12-31T21:15:00.000Z",
+    "time": "2026-12-31T21:15:01.000Z",
     "status": "closed"
    },
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 49163.45,
-    "chg": -4.16,
-    "time": "2027-01-01T04:20:39.000Z",
+    "price": 49177.17,
+    "chg": -4.133,
+    "time": "2027-01-01T04:25:32.000Z",
     "status": "live"
    }
   ]
@@ -585,7 +585,7 @@
   "time": "05:00:00",
   "date": "20270101",
   "dataTime": "2026-12-31T21:00:00.000Z",
-  "fetchedAt": "2027-01-01T04:20:39.856Z",
+  "fetchedAt": "2027-01-01T04:25:33.104Z",
   "session": "day",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -601,11 +601,11 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2027-01-01T04:21:01.652Z",
+  "updatedAt": "2027-01-01T04:25:50.683Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "heartbeat": {
-  "ranAt": "2027-01-01T04:21:01.652Z",
+  "ranAt": "2027-01-01T04:25:50.683Z",
   "session": "day",
   "futuresTime": "2026-12-31T21:00:00.000Z",
   "errors": 2
