@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T09:10:56.209Z",
+ "updatedAt": "2027-01-01T09:15:59.702Z",
  "timezone": "Asia/Taipei",
  "session": "night",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤） via GitHub Actions（個股/加權=日盤收盤保留）",
@@ -436,7 +436,7 @@
  },
  "errors": [],
  "global": {
-  "updatedAt": "2027-01-01T09:10:56.802Z",
+  "updatedAt": "2027-01-01T09:16:00.375Z",
   "rows": [
    {
     "key": "ES",
@@ -537,9 +537,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 49458.8,
-    "chg": -2.677,
-    "time": "2027-01-01T09:10:43.000Z",
+    "price": 49433.24,
+    "chg": -2.727,
+    "time": "2027-01-01T09:15:54.000Z",
     "status": "live"
    }
   ]
@@ -560,7 +560,7 @@
   "time": "05:00:00",
   "date": "20270101",
   "dataTime": "2026-12-31T21:00:00.000Z",
-  "fetchedAt": "2027-01-01T09:10:56.209Z",
+  "fetchedAt": "2027-01-01T09:15:59.702Z",
   "session": "night",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -576,7 +576,7 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2027-01-01T09:10:57.183Z",
+  "updatedAt": "2027-01-01T09:16:00.764Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -590,9 +590,9 @@
   "volume": null,
   "time": "13:33:00"
  },
- "indexStale": "2027-01-01T09:05:56.412Z",
+ "indexStale": "2027-01-01T09:10:56.209Z",
  "heartbeat": {
-  "ranAt": "2027-01-01T09:10:57.190Z",
+  "ranAt": "2027-01-01T09:16:00.771Z",
   "session": "night",
   "futuresTime": "2026-12-31T21:00:00.000Z",
   "errors": 0
