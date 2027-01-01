@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T08:31:00.747Z",
+ "updatedAt": "2027-01-01T16:51:59.187Z",
  "timezone": "Asia/Taipei",
  "source": "TWSE/TPEx/Stooq/Yahoo/CoinGecko/GoogleNewsRSS",
  "stocks": {
@@ -46157,7 +46157,7 @@
   },
   "DJI": {
    "date": "2026-12-31",
-   "close": 49520.8,
+   "close": 49520.78,
    "chg": -0.88
   },
   "SOX": {
@@ -46170,15 +46170,15 @@
    "close": 24493.168,
    "chg": -0.96
   },
-  "TSM": {
-   "date": "2026-12-31",
-   "close": 339.09,
-   "chg": -0.67
-  },
   "NVDA": {
    "date": "2026-12-31",
    "close": 134.85,
    "chg": -1.33
+  },
+  "TSM": {
+   "date": "2026-12-31",
+   "close": 339.09,
+   "chg": -0.67
   },
   "VIX": {
    "date": "2026-12-31",
@@ -46192,35 +46192,35 @@
   }
  },
  "asia": {
-  "N225": {
-   "close": 61060.46,
-   "chg": 0.501,
-   "time": "2026-12-30T06:45:03.000Z"
-  },
   "KS11": {
    "close": 5177.8,
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2027-01-01T08:31:52.355Z",
+  "N225": {
+   "close": 61060.46,
+   "chg": 0.501,
+   "time": "2026-12-30T06:45:03.000Z"
+  },
+  "updatedAt": "2027-01-01T16:52:40.133Z",
   "source": "data.json備援（Yahoo公開報價）"
  },
  "crypto": {
   "BTC": {
-   "usd": 49373,
-   "chg24h": -3.3974140902961665
+   "usd": 49054,
+   "chg24h": -0.05461270240159447
   },
   "ETH": {
-   "usd": 1601.38,
-   "chg24h": -2.384683408231801
+   "usd": 1613.29,
+   "chg24h": 1.8756191768897508
   },
-  "updatedAt": "2027-01-01T08:30:41.000Z"
+  "updatedAt": "2027-01-01T16:51:32.000Z"
  },
  "news": [
   {
-   "title": "史上最嚴晶片出口管制將上路 經長：對台影響中性、訂單仍看增 - 自由財經",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAxX2NOOGFwM2VkU2tJMHhhN2NZTlVfaFhfYk9uckZkUURjWnZQQndxZy1NREY1T2hxLVJLS254Sjl4ZkFRd1FsWGhfMEFScUxja2NJX3NOVXU1RGxOTVlV0gFkQVVfeXFMTjZqcm9ENWZQS214R1VGaEtsOVEzdXlTUGFkWl9yazVLeC1yZDlNeEtwX0FYRmI1eUxGNVg0MzFKaVRYc1dMdmFEODAtTlg2LUV5N1FyMDRVejJVRTBoSVplSlA2cA?oc=5",
-   "date": "Tue, 29 Dec 2026 10:35:40 GMT",
+   "title": "川普放行新晶片出口管制法案｜新聞事件整理與重點摘要 - Yahoo新聞",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1RS3dJYXN4dzNKd01RWllReXJ2X285S21od2FPSWwxaU9IdjJOZ1FSZUxWUnRIZG9VdGR1QjRETEJKaHQzLVNtaUlZR0FtYXBTeEpCdHpha1lMMm5OMFlSOHJTbzd6eWsybV9Xd1JMV190VFFNOHBDaU13clZWdw?oc=5",
+   "date": "Wed, 30 Dec 2026 03:02:36 GMT",
    "topic": "出口管制 晶片法案",
    "score": 18,
    "hits": [
@@ -46233,9 +46233,9 @@
    "judge": "短空情緒長線偏多，守支撐不追殺"
   },
   {
-   "title": "整理包／美晶片管制法將生效！台積電衝擊程度曝光一表掌握對台影響| 全球財經| 全球 - UDN",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9uSzJuaDd5ZkZmanBqZTlfMFV5UUZ5R3laWkZETjdsOVQtQnRONkhxVVFvMzNxc2tPaUU5UVQ3dW5taXYtSXpBcEJpcEdyY3BM?oc=5",
-   "date": "Tue, 29 Dec 2026 09:48:44 GMT",
+   "title": "美國晶片出口管制法案即將生效 中國先小規模反制、恐鎖定台積電材料 - Yahoo新聞",
+   "url": "https://news.google.com/rss/articles/CBMivgNBVV95cUxNOHdLNUdIZllqWGpJbGNQWi05MkFjTVpqVlZaTW5pRFN5QVJaVXhpbDI4Z3haZWphVFpSMVYyNF8xblFVMUctTW5KRk96cFBfTlM3TW5leTlDajhDeExkcHJCbXRCeG5pQlVxY2tiNjl0U2JOTWFzcHllOUtBQjNFM3pxbmhod3hCVzFFZ0F1bVYwY2pnSHdWUkY3VGxpbFpjYmRrcTdOcEtMRkphTDZrVDlxb1NsUFpiXzVrenJmLXE1MkxmUno4ZlBDQTJ0N3BUUUFqdkdTalZiSzhVaDV0eGRlbE5oZ3d6SHZzWk5telVKcDVNSl9mMXM2VWtLZUFJbFZMNjdDY0J6TDVMMHE3OFI4NnJzcWN1UUM0S2hGTzZBVTM5d0kwZE9aM3ptaEpmMy1NeFRRTHp4b2xJWHFMWUl1TjRndXVZbjRWNkV2NmxfNWFBMDB3RHRBbGtMVjdqcEQ0QTItOVZTNDE0X1I1dGF1eEN5SjhnREtOM0RyNGd6QUlhUkJROWV1MzBoOVliWTNQQUF0RjEzXzBzVS1Ja3Bib1ZQa3g2d3RwQUhGbTNNeUJjVjlhcnBCalQxZw?oc=5",
+   "date": "Thu, 31 Dec 2026 07:00:00 GMT",
    "topic": "出口管制 晶片法案",
    "score": 18,
    "hits": [
@@ -46248,9 +46248,24 @@
    "judge": "短空情緒長線偏多，守支撐不追殺"
   },
   {
-   "title": "黃仁勳的晶片很難管制？哈佛教授史兆威：這並不是愛國者飛彈 - 遠見雜誌",
-   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5VbU5QR2NKUGItbEZVRlBJX2NZalRyUVNOblBKdUE5WHBILW42QVVHeVgzY0ZmdGRnQjYxeUIzR2VoNWNSbDFGeUctUVpRQQ?oc=5",
-   "date": "Thu, 31 Dec 2026 20:31:31 GMT",
+   "title": "標題 : 美國擬強化對中國晶片出口管制成法在即 恐引爆新一輪貿易反制與供應鏈震盪 - CMoney投資網誌",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNUpUUlNTOHVkei1CbWtDTnlkRDRQc0FYT0R0OUhXM2JfLXBjenFqLUtfRFZmQzRFMXlCRi0zNEU5LWw1M0x6RGlIbHBoUldaWjNldHV0eGtvOGt0QncwUjczcUxqRUtqNjFDLU1YaUJxa1NQOGJ2NnhTVEF6QmllY0xYb0dRZlQzYU01TjV3?oc=5",
+   "date": "Fri, 01 Jan 2027 15:07:08 GMT",
+   "topic": "出口管制 晶片法案",
+   "score": 18,
+   "hits": [
+    "重大政策",
+    "半導體"
+   ],
+   "group": "重大政策",
+   "benefit": "台積電護城河、成熟製程、資安網通軍工",
+   "pressure": "AI伺服器合規、設備零件中國占比高",
+   "judge": "短空情緒長線偏多，守支撐不追殺"
+  },
+  {
+   "title": "【即時新聞】美中晶片戰升溫！出口禁令將生效，恐衝擊輝達(NVDA)等4大半導體廠 - CMoney投資網誌",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZzBhelktLVdpbTV0UDhPa3UxN0UzNTl3YkNlV1RaUDVDc2d1R1liWUhBc1BwbDAzSDZweExSTXhacm95czNUVUluc1NLZG5VcS0xNUd1aThKRjBlWHFESlg1c0RWOE5kZWNYS2FVRW1BTTBZYnFRZGh1UGtjMDZmY1F1ekJVQndiS1FMZVBvbk0?oc=5",
+   "date": "Fri, 01 Jan 2027 15:06:57 GMT",
    "topic": "出口管制 晶片法案",
    "score": 18,
    "hits": [
@@ -46293,19 +46308,20 @@
    "judge": "短空情緒長線偏多，守支撐不追殺"
   },
   {
-   "title": "川普沒簽的晶片法案，連雲端租用都要管｜Neatread sharing - vocus.cc",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5EQmlTRXl4WFMwV09kMXFvQ0VpTFl0VDV1NENrZXNMMWJxU0kzVzBQQ3d3NmVPODB6LUlpWEM2N3FjQlVvX1dlbU1TamZWM1IzbTlWbVdTQTU1XzZmbHc?oc=5",
-   "date": "Fri, 01 Jan 2027 02:50:29 GMT",
-   "topic": "出口管制 晶片法案",
-   "score": 18,
+   "title": "【市場趨勢】台股加密設備概念股系列 (下)：上游安全晶片與矽智財 (IP)，長線爆發力最強的底層信任根。 - vocus.cc",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBWZy05VFN2RjhWUkFKRmZ3SlBXTktFNVR6ODlUWkdLYnlfY1JhMHJpYlExOUU3UW5oaVZDR0d2a1NWR0MxY19temlkWGptakVwQS1Ca3pnS1BrZWxLZmfSAWNBVV95cUxOY2lYdE9nWGNnS1luSEhyVzBhWC1hNUlvNHhDbTU0eU1tVHhFWkFNWTY1MnVRM2xVVE1hQXFZeHo3c29DbGkzYU41U19WRGlGNExtTkhjaG1sVGdRbmU0OEZYdGs?oc=5",
+   "date": "Fri, 01 Jan 2027 12:01:17 GMT",
+   "topic": "後量子加密 資安 台股",
+   "score": 14,
    "hits": [
-    "重大政策",
-    "半導體"
+    "半導體",
+    "後量子加密／資安",
+    "台股籌碼"
    ],
-   "group": "重大政策",
-   "benefit": "台積電護城河、成熟製程、資安網通軍工",
-   "pressure": "AI伺服器合規、設備零件中國占比高",
-   "judge": "短空情緒長線偏多，守支撐不追殺"
+   "group": "半導體",
+   "benefit": "台積電、散熱、ABF/CCL龍頭",
+   "pressure": "中國曝險設備、弱勢AI零組件",
+   "judge": "費半下影站穩才接多"
   },
   {
    "title": "AI 搶走了比特幣的敘事，卻可能成為加密貨幣最大的用戶 - PANews",
@@ -46321,6 +46337,21 @@
    "benefit": "後量子加密／資安先看普鴻6590、全景8272、精誠6214、中華資安7765、安碁6690；板卡撼訊6150、青雲2492、映泰2399次層情緒跟漲",
    "pressure": "追高已噴出的幣與概念股",
    "judge": "BTC大動先找新聞原因，題材股等回檔守支撐、不追噴出"
+  },
+  {
+   "title": "美股收盤》道瓊跌493點連3黑！ 台積電ADR續挫 - 自由財經",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE41UGs5THU2ektsTzhIYVB1VGRLcklSZUlhREVXZ01WeEJ4VVRFZ2xyN0dYbnlWT3J3VHNkUmtQaXdOVGtRZ1lCS3BpSm9KVmVUMjZXNkMybVdmY2pKanAw0gFkQVVfeXFMTlN2czJqaVpLUEN6dWRORW1FNlhZZkphSXR2Y3kzOHZDeHhIbHR0Z0kwSFI3VVoyQzRINkwycjlhQklCV0FaY3YzbWxoNzdxNlNjLXFRdjZvUlNET2NVSWJfbFU3NQ?oc=5",
+   "date": "Wed, 30 Dec 2026 22:02:11 GMT",
+   "topic": "輝達 台積電ADR 費半",
+   "score": 12,
+   "hits": [
+    "半導體",
+    "美股"
+   ],
+   "group": "半導體",
+   "benefit": "台積電、散熱、ABF/CCL龍頭",
+   "pressure": "中國曝險設備、弱勢AI零組件",
+   "judge": "費半下影站穩才接多"
   },
   {
    "title": "越南正式開放加密貨幣！首家持牌交易所明年上線，意在納管境內投資人 - 鏈新聞 ABMedia",
@@ -46353,60 +46384,14 @@
    "judge": "BTC大動先找新聞原因，題材股等回檔守支撐、不追噴出"
   },
   {
-   "title": "快訊／美股開盤費半、那指、台積電ADR小跌 台指期夜盤39K拉鋸戰 - 三立新聞",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBEZkd0VnF5dlFpZUUzZTN4Q0ozYjRBTEd6NVowWko5S21LX3ZqQnlBaDYtNFh5Z3JrTzNZZ012SC1rUVZkTmw0Q1BuYw?oc=5",
-   "date": "Tue, 29 Dec 2026 14:42:40 GMT",
-   "topic": "輝達 台積電ADR 費半",
+   "title": "美股盤後｜市場關注輝達聽證案進展，費半漲勢暫歇，道瓊連7漲 1203｜豐雲學堂2026 年 12 月 - 永豐金證券",
+   "url": "https://news.google.com/rss/articles/CBMivANBVV95cUxOZF91aEdrSU84MzJUaTR2Q2NhODNvVWpYM1UxRW1vRW1yakVoVEV5LXppWXlqXzhKcjFGNDFWSlBxaXlORzVJdDR0b0d0UFFtdUdYMnlxSlRZQjBkSHBOQmRLamY3b21iekFzdzUxeXFkVkV2d29NVHBPZjN2ZGhXU3lvNS1CYmxHc3NsVTdTQzAwX29NMmh2WWtzbjgwV2pFRGlZalk5S3I5QVJMRG9nVnpUa2NYWVFpMTRrTW10d21mamVMX1daeFh4LVpzVlNDVnZGVXYyZVByRl9WRFA0MFZHMU8wclVoM1VrWm54bWdLWjZnX3RZcGM2cGxyTTVxc0FBSXZncEZqX1JoYTZ6dVBGekZ6V2x1TkVWT1pOWVkyQnFoUS1sZE5pQzN5UkprWEtCaWpKbEVreHVMYS12M0g5ODNQQk9YUWNrQ05SdFp1aWhMbUFoalBaWlc0Q0ZNekVnX0ZXRjVhbXgtbV9wbktZQWFFRWxXcG92aDJYeXRCZ1FaXzEtMmpRLXlmWVFMSEEtVkNTMjlUVVlLWFVzRzJqd2FfYzgxaFJyQTVxWjlPc0VmUjhmRjNvb0o?oc=5",
+   "date": "Fri, 01 Jan 2027 09:32:46 GMT",
+   "topic": "美股 盤後",
    "score": 12,
    "hits": [
     "半導體",
     "美股"
-   ],
-   "group": "半導體",
-   "benefit": "台積電、散熱、ABF/CCL龍頭",
-   "pressure": "中國曝險設備、弱勢AI零組件",
-   "judge": "費半下影站穩才接多"
-  },
-  {
-   "title": "Anthropic道歉誠意遭質疑：Claude設備掃描機制加密且具備反分析能力，用戶難以知情 - 鉅亨網",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBjTmREZVhWa2ZjcGNxNlA0YXRDdWVQT3VwUDlzNVZuWEt3TVRqOGtLLUxhVXVZbGpRTUNmU2ctSmgzSGQxTTZBb1MtOFNhZ3M?oc=5",
-   "date": "Tue, 29 Dec 2026 12:00:11 GMT",
-   "topic": "Anthropic Claude 加密貨幣 比特幣",
-   "score": 12,
-   "hits": [
-    "加密貨幣／比特幣",
-    "後量子加密／資安"
-   ],
-   "group": "加密貨幣／比特幣",
-   "benefit": "後量子加密／資安先看普鴻6590、全景8272、精誠6214、中華資安7765、安碁6690；板卡撼訊6150、青雲2492、映泰2399次層情緒跟漲",
-   "pressure": "追高已噴出的幣與概念股",
-   "judge": "BTC大動先找新聞原因，題材股等回檔守支撐、不追噴出"
-  },
-  {
-   "title": "美股收盤》封關日連4黑！道瓊跌441點 台積電ADR走低 - 自由時報",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB4bG5DSlZuZnpzbXhSc2dKTmdDNEZna1libGRXRGdUeDhfQ3UwdHIyZ3JORFZCbS05dDFzWUYtTlM5ZWhiYm1PMkJ4OERlZTh0dW5jNnI0Wmo?oc=5",
-   "date": "Thu, 31 Dec 2026 22:04:05 GMT",
-   "topic": "輝達 台積電ADR 費半",
-   "score": 12,
-   "hits": [
-    "半導體",
-    "美股"
-   ],
-   "group": "半導體",
-   "benefit": "台積電、散熱、ABF/CCL龍頭",
-   "pressure": "中國曝險設備、弱勢AI零組件",
-   "judge": "費半下影站穩才接多"
-  },
-  {
-   "title": "後量子加密換機：真正要換的，是哪幾顆晶片？ - vocus.cc",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5DWnlpVFFZWEtCTFA1U1lmN2llY2R2LUVDb0dGcWg4WlM1cVBtX1V0REQtNHpxNkhadVhzUFZGM1RWTW5OdFg5cHp2MlBQelc2cU13R3QzZnFFQkRMa1HSAWNBVV95cUxNV1E2ak9rdjNYWHlqaU02ZWZwR1dSYk9lWmQyZGlpZ2ZLRjZ1NFA1cUE3bGVFVnZDczhEUVBQdEdrSWkxa2pGYTFpUG1EM0p3SW5CcHJIY3Rtd1ROLWx0dW94akE?oc=5",
-   "date": "Thu, 31 Dec 2026 02:02:00 GMT",
-   "topic": "後量子加密 資安 台股",
-   "score": 12,
-   "hits": [
-    "半導體",
-    "後量子加密／資安",
-    "台股籌碼"
    ],
    "group": "半導體",
    "benefit": "台積電、散熱、ABF/CCL龍頭",
@@ -46445,6 +46430,21 @@
    "judge": "費半下影站穩才接多"
   },
   {
+   "title": "輝達與特斯拉雙殺拖累大盤！美股費半跌破9000點、台積電ADR重挫4.91％ - 聚財網",
+   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAzNTVDUE9YZ0JzRmpCaDg0S2JpSFhHOGltYjk2bTgxa1RzbzZxck9xSWNsVkZIUFd3bHpYZXRUbXI1Sm80a294bFZtM2w?oc=5",
+   "date": "Wed, 30 Dec 2026 13:58:41 GMT",
+   "topic": "輝達 台積電ADR 費半",
+   "score": 10,
+   "hits": [
+    "半導體",
+    "美股"
+   ],
+   "group": "半導體",
+   "benefit": "台積電、散熱、ABF/CCL龍頭",
+   "pressure": "中國曝險設備、弱勢AI零組件",
+   "judge": "費半下影站穩才接多"
+  },
+  {
    "title": "【美股盤勢】費半急殺近2%，年末科技股補跌收場（2026.12.30） - CMoney投資網誌",
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQamtoY1QyWlZrOVg0bU9xQm1Cd3VDUDFPbEg3R0ktclBHU19ReC1mLXg5Y25yZ3czSUxHdF9qU05hdms0NDJyQ3V1c1ZfcnJBZ1pPamFXWDE2U3NyZWxYbWV6SWRlOGIxMm9nbFpsTGtzWjVNc19QRXhYSTF2bF9KaTNheUxDS1k3d3JuY2lB?oc=5",
    "date": "Tue, 29 Dec 2026 23:02:16 GMT",
@@ -46460,6 +46460,20 @@
    "judge": "費半下影站穩才接多"
   },
   {
+   "title": "紅色供應鏈難以擺脫！為何川普狂打貿易戰，美國仍離不開中國？ - 天下雜誌",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFB6M3NYQ29VNlZRc1dNb2hMcGJnX1U5V3FnejkzV1VFaTVGcV9lU3FRMGpzTkxnc3dTMG5aa2FzUmVyOG9LSmhKYlJmVEFqQQ?oc=5",
+   "date": "Thu, 31 Dec 2026 09:00:00 GMT",
+   "topic": "關稅 制裁",
+   "score": 10,
+   "hits": [
+    "重大政策"
+   ],
+   "group": "重大政策",
+   "benefit": "台積電護城河、成熟製程、資安網通軍工",
+   "pressure": "AI伺服器合規、設備零件中國占比高",
+   "judge": "短空情緒長線偏多，守支撐不追殺"
+  },
+  {
    "title": "奇瑞汽車落腳越南設廠 恐遭美歐貿易制裁波及 - 蕃新聞",
    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5qUEFQS2RpVEFjd2Q3bFVFdUMyMWpiWWV3cUZ0WWtJdmpTTVJIVlU1MEFlR3g1VzNJVHItdGpGejhzT3lnZ21aSkFNQ3VNVWxpalE?oc=5",
    "date": "Thu, 31 Dec 2026 08:31:34 GMT",
@@ -46472,6 +46486,22 @@
    "benefit": "台積電護城河、成熟製程、資安網通軍工",
    "pressure": "AI伺服器合規、設備零件中國占比高",
    "judge": "短空情緒長線偏多，守支撐不追殺"
+  },
+  {
+   "title": "美股資安ETF有哪些？CIBR、HACK、BUG三檔ETF差異與四大龍頭一次看｜豐雲學堂2026 年 12 月 - 永豐金證券",
+   "url": "https://news.google.com/rss/articles/CBMi-gJBVV95cUxOVW5OYmpHeVNod0NIUWR3WTFFeExNYXBzb0Z1U21MblR5YnB5RU1VUTB4dHlPdTMzNnVwTTVIOUZ1d2s5alBBam82UHc5N1UySGowTjFsZzVEV09QOTE2UldHUEJCQ1JrTUtBT29FbDY0QkQycEl3RW9rNF9CU3RDbTJQWFI3cWpIWHZjaUZINU1wcFJmeklRaEpnbEtOM0FUMzlYeWczREhnOEdhTlJJS001N1VBeVhNc015Z2pzQmtnV1BGWlJEWEVJT2RqR1NHYTZSd3Mtd3NyQjBLLTJibWxaWGM1cGhGekpoZXJXRkhXODZsWnZSRExhTVR5b2x5dWFscFdpQktEUnNkRzY3cTY3OUNBeXc4Q0tseC11Y0dLM2pXN0kta3F0Q0NVcllJTlBhSnhFTGVxSlhhcXFGa3RIN1B1X1YwUDk4ZmpaSVBhdUpGdnpEZmVqMVRsbkJpSmVSTkdXWjMtc3AxRk4yZXFCWmhiRnRNZVE?oc=5",
+   "date": "Thu, 31 Dec 2026 08:00:00 GMT",
+   "topic": "後量子加密 資安 台股",
+   "score": 10,
+   "hits": [
+    "後量子加密／資安",
+    "台股籌碼",
+    "美股"
+   ],
+   "group": "後量子加密／資安",
+   "benefit": "普鴻6590、全景8272、精誠6214、中華資安7765、安碁6690",
+   "pressure": "追高已噴出的資安股",
+   "judge": "AI大廠發布＝題材催化，拉回守支撐再看、噴出不追"
   },
   {
    "title": "AI資安風暴擴大連谷歌都被駭2027法人必收智易、智邦等3檔最新目標價一次看- 上市櫃 - 旺得富理財網",
@@ -46504,53 +46534,9 @@
    "judge": "費半下影站穩才接多"
   },
   {
-   "title": "全球經濟指標 - 鉅亨網",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5MWDczb0VIbE5YVlR6aDRlcDBqNlhFWUNZVndjczlpX2xNUmt3WTVsQXhEbmFEUGVGVUR4YjNLUTdlUUl4a3ZmTnNRWk1hSjFf?oc=5",
-   "date": "Fri, 01 Jan 2027 00:31:42 GMT",
-   "topic": "非農 GDP 美國數據",
-   "score": 10,
-   "hits": [
-    "美國數據"
-   ],
-   "group": "美國數據",
-   "benefit": "數據降溫→科技權值",
-   "pressure": "數據過熱→高估值AI、費半",
-   "judge": "公布前降槓桿，公布後看那指守5MA"
-  },
-  {
-   "title": "IMF拆解穩定幣三明治：穩定幣跨境轉賬的成本 - 鉅亨網",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAxV0NlYTBKMWwzQ3FBTWR3eHZRaHBqSUpKMzNGY3RiemxDbTc3eXd1cjFjUFdPa3U1RUZabGt5TGZqbDhDS19rRGUtUGtJVk0?oc=5",
-   "date": "Wed, 30 Dec 2026 11:31:51 GMT",
-   "topic": "穩定幣 交易所 加密貨幣",
-   "score": 9,
-   "hits": [
-    "加密貨幣／比特幣",
-    "後量子加密／資安"
-   ],
-   "group": "加密貨幣／比特幣",
-   "benefit": "後量子加密／資安先看普鴻6590、全景8272、精誠6214、中華資安7765、安碁6690；板卡撼訊6150、青雲2492、映泰2399次層情緒跟漲",
-   "pressure": "追高已噴出的幣與概念股",
-   "judge": "BTC大動先找新聞原因，題材股等回檔守支撐、不追噴出"
-  },
-  {
-   "title": "Anthropic未告知用戶掃描設備，Claude重度用戶不滿退訂 - 鉅亨網",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9EMFFrMllicUNXX2s3Qk9JRUdtWU5GX1lWQ3Bmalk4N1JfdHdVOG1FQWdpZE5nVDJORHVQZDd1WlM4YlpOSllhT0NMN2MtWUk?oc=5",
-   "date": "Tue, 29 Dec 2026 14:30:07 GMT",
-   "topic": "Anthropic Claude 加密貨幣 比特幣",
-   "score": 9,
-   "hits": [
-    "加密貨幣／比特幣",
-    "後量子加密／資安"
-   ],
-   "group": "加密貨幣／比特幣",
-   "benefit": "後量子加密／資安先看普鴻6590、全景8272、精誠6214、中華資安7765、安碁6690；板卡撼訊6150、青雲2492、映泰2399次層情緒跟漲",
-   "pressure": "追高已噴出的幣與概念股",
-   "judge": "BTC大動先找新聞原因，題材股等回檔守支撐、不追噴出"
-  },
-  {
-   "title": "Polygon 2026年交易量达24亿笔，稳定币规模超1万亿美元 - TradingView",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE52QkpwZEltaTk4M0RkQWdQTG1aQXJHZE9MOTNsOURnenpVZktWRUVFeTF1TGhlS1J1dXdOMDNlVmlXYzhaNVdKZTVBUFhyeXc4aW9IR3FoS0dONW9SejhhdHFGNi1uQQ?oc=5",
-   "date": "Tue, 29 Dec 2026 14:25:10 GMT",
+   "title": "紐約州更新穩定幣上幣指引，獲批公司可自我認證合格及可比境外發行商穩定幣 - 鉅亨網",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5icWFJQWZOUGhVQ2pnMWF2czJubTVYNEFsQ0tpbVAyenZjWDFzNENJdks1VlFRdG9iSV90SlhoYXc5T1Zoc19iNk8wTEl6YjA?oc=5",
+   "date": "Wed, 30 Dec 2026 20:02:53 GMT",
    "topic": "穩定幣 交易所 加密貨幣",
    "score": 9,
    "hits": [
@@ -46567,6 +46553,21 @@
    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1EZGl5SmlELUVLUEVUbTFwdUJwNVJjb2daSDl1SG95WllvWklkTC1FaHdSUGhheGhtQXgxVVlxbENnMmlJNWpveGFWUU12bXM?oc=5",
    "date": "Thu, 31 Dec 2026 08:05:08 GMT",
    "topic": "Anthropic Claude 加密貨幣 比特幣",
+   "score": 9,
+   "hits": [
+    "加密貨幣／比特幣",
+    "後量子加密／資安"
+   ],
+   "group": "加密貨幣／比特幣",
+   "benefit": "後量子加密／資安先看普鴻6590、全景8272、精誠6214、中華資安7765、安碁6690；板卡撼訊6150、青雲2492、映泰2399次層情緒跟漲",
+   "pressure": "追高已噴出的幣與概念股",
+   "judge": "BTC大動先找新聞原因，題材股等回檔守支撐、不追噴出"
+  },
+  {
+   "title": "113 億美元換股案遭封殺！南韓否決 Naver 收購 Upbit 母公司，憂壟斷韓元穩定幣通路 - 區塊客",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQdUZSNjNKV1JmTWFBaWlsVEcxYjNiUmtjdVdNY1Bfb0hNb2UwVEZBbG9YT1JSNi1pNzJYNmJLb3dXb3Z1OXNLNHMyYUhoVEpVZGNfcjk5b2xSNm1yMTN0eUVjWnN4OVRGZkllcDdvTkIyVEFubUM4cVRMbjdNd3JVWHcyRQ?oc=5",
+   "date": "Thu, 31 Dec 2026 07:04:22 GMT",
+   "topic": "穩定幣 交易所 加密貨幣",
    "score": 9,
    "hits": [
     "加密貨幣／比特幣",
@@ -47852,7 +47853,7 @@
   }
  ],
  "regulation": {
-  "updatedAt": "2027-01-01T08:32:03.769Z",
+  "updatedAt": "2027-01-01T16:53:06.977Z",
   "map": {
    "1452": {
     "kind": "attention",
@@ -48151,13 +48152,13 @@
   }
  },
  "global": {
-  "updatedAt": "2027-01-01T08:32:03.898Z",
+  "updatedAt": "2027-01-01T16:53:07.176Z",
   "rows": [
    {
     "key": "ES",
     "name": "標普期貨",
     "price": 7306,
-    "chg": null,
+    "chg": -1.157,
     "time": "2026-12-31T21:59:58.000Z",
     "status": "closed"
    },
@@ -48165,7 +48166,7 @@
     "key": "NQ",
     "name": "那指100期貨",
     "price": 27471,
-    "chg": null,
+    "chg": -1.252,
     "time": "2026-12-31T21:59:57.000Z",
     "status": "closed"
    },
@@ -48173,7 +48174,7 @@
     "key": "YM",
     "name": "道瓊期貨",
     "price": 49730,
-    "chg": null,
+    "chg": -1.163,
     "time": "2026-12-31T21:59:58.000Z",
     "status": "closed"
    },
@@ -48252,15 +48253,15 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 49334.19,
-    "chg": -3.142,
-    "time": "2027-01-01T08:32:01.000Z",
+    "price": 49054.47,
+    "chg": -0.097,
+    "time": "2027-01-01T16:53:05.000Z",
     "status": "live"
    }
   ]
  },
  "heartbeat": {
-  "ranAt": "2027-01-01T08:32:03.905Z",
+  "ranAt": "2027-01-01T16:53:07.185Z",
   "screenDate": "20261231",
   "errors": 1
  }
