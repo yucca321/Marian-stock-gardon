@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T05:15:37.917Z",
+ "updatedAt": "2027-01-01T05:20:22.188Z",
  "timezone": "Asia/Taipei",
  "session": "day",
  "source": "鉅亨網台指期近一公開報價（Refinitiv） via GitHub Actions",
@@ -461,7 +461,7 @@
   "time": "13:33:00"
  },
  "global": {
-  "updatedAt": "2027-01-01T05:15:43.027Z",
+  "updatedAt": "2027-01-01T05:20:32.084Z",
   "rows": [
    {
     "key": "ES",
@@ -555,16 +555,16 @@
     "key": "VIX",
     "name": "VIX",
     "price": 17.69,
-    "chg": 5.172,
+    "chg": -48.739,
     "time": "2026-12-31T21:15:01.000Z",
     "status": "closed"
    },
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 49106.4,
-    "chg": -4.37,
-    "time": "2027-01-01T05:15:39.000Z",
+    "price": 49081.62,
+    "chg": -4.418,
+    "time": "2027-01-01T05:20:25.000Z",
     "status": "live"
    }
   ]
@@ -585,7 +585,7 @@
   "time": "05:00:00",
   "date": "20270101",
   "dataTime": "2026-12-31T21:00:00.000Z",
-  "fetchedAt": "2027-01-01T05:15:37.917Z",
+  "fetchedAt": "2027-01-01T05:20:22.188Z",
   "session": "day",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -601,11 +601,11 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2027-01-01T05:15:55.565Z",
+  "updatedAt": "2027-01-01T05:20:44.788Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "heartbeat": {
-  "ranAt": "2027-01-01T05:15:55.565Z",
+  "ranAt": "2027-01-01T05:20:44.789Z",
   "session": "day",
   "futuresTime": "2026-12-31T21:00:00.000Z",
   "errors": 2
