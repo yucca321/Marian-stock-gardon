@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T12:56:11.199Z",
+ "updatedAt": "2027-01-01T13:00:58.249Z",
  "timezone": "Asia/Taipei",
  "session": "night",
  "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤） via GitHub Actions（個股/加權=日盤收盤保留）",
@@ -436,13 +436,13 @@
  },
  "errors": [],
  "global": {
-  "updatedAt": "2027-01-01T12:56:11.777Z",
+  "updatedAt": "2027-01-01T13:00:58.477Z",
   "rows": [
    {
     "key": "ES",
     "name": "標普期貨",
     "price": 7306,
-    "chg": null,
+    "chg": -1.157,
     "time": "2026-12-31T21:59:58.000Z",
     "status": "closed"
    },
@@ -450,7 +450,7 @@
     "key": "NQ",
     "name": "那指100期貨",
     "price": 27471,
-    "chg": null,
+    "chg": -1.252,
     "time": "2026-12-31T21:59:57.000Z",
     "status": "closed"
    },
@@ -458,7 +458,7 @@
     "key": "YM",
     "name": "道瓊期貨",
     "price": 49730,
-    "chg": null,
+    "chg": -1.163,
     "time": "2026-12-31T21:59:58.000Z",
     "status": "closed"
    },
@@ -537,9 +537,9 @@
    {
     "key": "BTC",
     "name": "比特幣",
-    "price": 49294.87,
-    "chg": -3.213,
-    "time": "2027-01-01T12:56:09.000Z",
+    "price": 49339.63,
+    "chg": -3.125,
+    "time": "2027-01-01T13:00:54.000Z",
     "status": "live"
    }
   ]
@@ -560,7 +560,7 @@
   "time": "05:00:00",
   "date": "20270101",
   "dataTime": "2026-12-31T21:00:00.000Z",
-  "fetchedAt": "2027-01-01T12:56:11.199Z",
+  "fetchedAt": "2027-01-01T13:00:58.249Z",
   "session": "night",
   "source": "鉅亨網台指期近一公開報價（Refinitiv）（夜盤）",
   "sourceUrl": "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/TWF:TXF:FUTURES"
@@ -576,7 +576,7 @@
    "chg": -1.158,
    "time": "2026-12-30T11:05:40.000Z"
   },
-  "updatedAt": "2027-01-01T12:56:12.061Z",
+  "updatedAt": "2027-01-01T13:00:58.910Z",
   "source": "intraday.json每5分鐘更新（Yahoo公開報價）"
  },
  "index": {
@@ -590,9 +590,9 @@
   "volume": null,
   "time": "13:33:00"
  },
- "indexStale": "2027-01-01T12:50:55.762Z",
+ "indexStale": "2027-01-01T12:56:11.199Z",
  "heartbeat": {
-  "ranAt": "2027-01-01T12:56:12.066Z",
+  "ranAt": "2027-01-01T13:00:58.916Z",
   "session": "night",
   "futuresTime": "2026-12-31T21:00:00.000Z",
   "errors": 0
